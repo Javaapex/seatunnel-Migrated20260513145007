@@ -32,13 +32,13 @@ public class OtherDriver implements Driver {
         try {
             DriverManager.registerDriver(new OtherDriver());
         } catch (SQLException e) {
-            throw new RuntimeException("register other driver error", e);
+            throw new RuntimeException
         }
     }
 
     @Override
     public Connection connect(String url, Properties info) throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -68,6 +68,6 @@ public class OtherDriver implements Driver {
 
     @Override
     public Logger getParentLogger() throws SQLFeatureNotSupportedException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

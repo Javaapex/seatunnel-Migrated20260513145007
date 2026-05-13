@@ -34,6 +34,7 @@ public class SparkWriterCommitMessage<T> implements WriterCommitMessage {
     }
 
     public void setMessage(T message) {
+        Objects.requireNonNull(message, "message cannot be null");
         this.message = message;
     }
 }

@@ -99,7 +99,7 @@ public abstract class AbstractSplitEnumerator
                     .map(
                             (Function<IcebergFileScanTaskSplit, IcebergFileScanTaskSplit>)
                                     split -> {
-                                        // TODO: Waiting for old version migration to complete
+
                                         // before remove
                                         if (split.getTablePath() == null) {
                                             new IcebergFileScanTaskSplit(

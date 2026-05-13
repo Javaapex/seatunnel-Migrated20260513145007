@@ -58,6 +58,7 @@ public class PulsarSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new PulsarSink(context.getOptions(), context.getCatalogTable());
     }
 }

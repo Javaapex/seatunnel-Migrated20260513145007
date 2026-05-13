@@ -35,7 +35,7 @@ public class IcebergSinkConfigTest {
         configs.put(IcebergCommonOptions.CATALOG_PROPS.key(), new HashMap<String, String>());
         configs.put(
                 IcebergSinkOptions.TABLE_DEFAULT_PARTITION_KEYS.key(),
-                "bucket(id, 16),truncate(col, 8),dt");
+                "bucket(id, 16
 
         IcebergSinkConfig config = new IcebergSinkConfig(ReadonlyConfig.fromMap(configs));
         Assertions.assertEquals(

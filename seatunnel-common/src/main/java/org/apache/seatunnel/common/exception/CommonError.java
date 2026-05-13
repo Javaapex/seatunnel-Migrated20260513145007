@@ -172,7 +172,7 @@ public class CommonError {
         try {
             params.put("fieldWithDataTypes", OBJECT_MAPPER.writeValueAsString(fieldWithDataTypes));
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         return new SeaTunnelRuntimeException(GET_CATALOG_TABLE_WITH_UNSUPPORTED_TYPE_ERROR, params);
     }
@@ -186,7 +186,7 @@ public class CommonError {
                     "tableUnsupportedTypes",
                     OBJECT_MAPPER.writeValueAsString(tableUnsupportedTypes));
         } catch (JsonProcessingException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         return new SeaTunnelRuntimeException(
                 GET_CATALOG_TABLES_WITH_UNSUPPORTED_TYPE_ERROR, params);

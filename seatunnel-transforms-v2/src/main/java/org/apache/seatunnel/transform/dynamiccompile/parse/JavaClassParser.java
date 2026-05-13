@@ -43,7 +43,7 @@ public class JavaClassParser extends AbstractParser {
             return cbe.getClazz();
 
         } catch (CompileException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

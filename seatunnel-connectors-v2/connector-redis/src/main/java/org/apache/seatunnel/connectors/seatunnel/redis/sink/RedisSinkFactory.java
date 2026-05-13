@@ -38,6 +38,7 @@ public class RedisSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CatalogTable catalogTable = context.getCatalogTable();
         return () -> new RedisSink(context.getOptions(), catalogTable);
     }

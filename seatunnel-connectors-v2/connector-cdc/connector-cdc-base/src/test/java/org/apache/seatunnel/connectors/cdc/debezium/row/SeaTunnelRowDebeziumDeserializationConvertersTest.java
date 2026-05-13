@@ -146,7 +146,7 @@ public class SeaTunnelRowDebeziumDeserializationConvertersTest {
         Schema geometrySchema = Geometry.builder().optional().build();
         Schema recordSchema = SchemaBuilder.struct().field("geo", geometrySchema).build();
 
-        Struct geometryValue = Geometry.createValue(geometrySchema, wkb, 4549);
+        Struct geometryValue = Geometry.createValue(geometrySchema, wkb, 4549
         Struct recordValue = new Struct(recordSchema);
         recordValue.put("geo", geometryValue);
 

@@ -134,6 +134,7 @@ public class SourceSeaTunnelTask<T, SplitT extends SourceSplit> extends SeaTunne
     }
 
     public void receivedSourceSplit(List<SplitT> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         ((SourceFlowLifeCycle<T, SplitT>) startFlowLifeCycle).receivedSplits(splits);
     }
 

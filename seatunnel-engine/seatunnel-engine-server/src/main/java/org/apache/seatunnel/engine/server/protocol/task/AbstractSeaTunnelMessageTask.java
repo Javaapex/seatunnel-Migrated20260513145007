@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2008-2021, Hazelcast, Inc. All Rights Reserved.
+ * Copyright (c) 2008
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -64,12 +64,12 @@ abstract class AbstractSeaTunnelMessageTask<P, R> extends AbstractInvocationMess
 
     @Override
     public Permission getRequiredPermission() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getDistributedObjectName() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     protected <V> Data toData(V v) {

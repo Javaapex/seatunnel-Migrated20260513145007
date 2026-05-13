@@ -35,6 +35,7 @@ public class MultiTableSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         if (context instanceof MultiTableFactoryContext) {
             return () -> new MultiTableSink((MultiTableFactoryContext) context);
         } else {

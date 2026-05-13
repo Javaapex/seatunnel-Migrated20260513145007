@@ -77,6 +77,7 @@ public class TaskCallTimer extends Thread {
     }
 
     public void timerStart(TaskTracker taskTracker) {
+        Objects.requireNonNull(taskTracker, "taskTracker cannot be null");
         wait0.set(false);
         this.taskTracker = taskTracker;
         nextExecutionTime = System.currentTimeMillis() + delay;

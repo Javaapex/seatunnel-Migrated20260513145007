@@ -31,7 +31,7 @@ import org.apache.seatunnel.connectors.seatunnel.file.source.split.FileSourceSpl
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
@@ -71,6 +71,7 @@ public class MultipleTableFileSourceReader implements SourceReader<SeaTunnelRow,
 
     @Override
     public void pollNext(Collector<SeaTunnelRow> output) {
+        Objects.requireNonNull(output, "output cannot be null");
         FileSourceSplit split;
         synchronized (output.getCheckpointLock()) {
             split = sourceSplits.poll();
@@ -121,11 +122,12 @@ public class MultipleTableFileSourceReader implements SourceReader<SeaTunnelRow,
 
     @Override
     public List<FileSourceSplit> snapshotState(long checkpointId) {
-        return new ArrayList<>(sourceSplits);
+        return new ArrayList
     }
 
     @Override
     public void addSplits(List<FileSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceSplits.addAll(splits);
     }
 

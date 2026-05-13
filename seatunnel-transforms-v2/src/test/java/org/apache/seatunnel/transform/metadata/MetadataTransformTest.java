@@ -133,7 +133,7 @@ public class MetadataTransformTest {
                         "comment",
                         "test",
                         MetadataSchema.builder().columns(metadata).build());
-        values = new Object[] {"value1", 1, 896657703886127105L, 3.1415916, 3.14};
+        values = new Object[] {"value1", 1, 896657703886127105L, 3.1415916
         inputRow = new SeaTunnelRow(values);
         inputRow.setTableId(TablePath.DEFAULT.getFullName());
         eventTime = LocalDateTime.now().toInstant(ZoneOffset.UTC).toEpochMilli();

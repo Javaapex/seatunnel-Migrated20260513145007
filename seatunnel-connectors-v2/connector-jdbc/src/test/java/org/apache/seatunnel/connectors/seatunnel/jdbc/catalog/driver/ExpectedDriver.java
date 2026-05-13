@@ -47,7 +47,7 @@ public class ExpectedDriver implements Driver {
         try {
             DriverManager.registerDriver(new ExpectedDriver());
         } catch (SQLException e) {
-            throw new RuntimeException("register expected driver error", e);
+            throw new RuntimeException
         }
     }
 
@@ -56,22 +56,22 @@ public class ExpectedDriver implements Driver {
         return new Connection() {
             @Override
             public Statement createStatement() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public PreparedStatement prepareStatement(String sql) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public CallableStatement prepareCall(String sql) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public String nativeSQL(String sql) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -98,7 +98,7 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public DatabaseMetaData getMetaData() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -114,7 +114,7 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public String getCatalog() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -127,7 +127,7 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public SQLWarning getWarnings() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -136,24 +136,24 @@ public class ExpectedDriver implements Driver {
             @Override
             public Statement createStatement(int resultSetType, int resultSetConcurrency)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public PreparedStatement prepareStatement(
                     String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public CallableStatement prepareCall(
                     String sql, int resultSetType, int resultSetConcurrency) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Map<String, Class<?>> getTypeMap() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -169,12 +169,12 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public Savepoint setSavepoint() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Savepoint setSavepoint(String name) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -187,7 +187,7 @@ public class ExpectedDriver implements Driver {
             public Statement createStatement(
                     int resultSetType, int resultSetConcurrency, int resultSetHoldability)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -197,7 +197,7 @@ public class ExpectedDriver implements Driver {
                     int resultSetConcurrency,
                     int resultSetHoldability)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -207,45 +207,45 @@ public class ExpectedDriver implements Driver {
                     int resultSetConcurrency,
                     int resultSetHoldability)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public PreparedStatement prepareStatement(String sql, int autoGeneratedKeys)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public PreparedStatement prepareStatement(String sql, int[] columnIndexes)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public PreparedStatement prepareStatement(String sql, String[] columnNames)
                     throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Clob createClob() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Blob createBlob() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public NClob createNClob() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public SQLXML createSQLXML() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -261,22 +261,22 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public String getClientInfo(String name) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Properties getClientInfo() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Array createArrayOf(String typeName, Object[] elements) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public Struct createStruct(String typeName, Object[] attributes) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -284,7 +284,7 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public String getSchema() throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -301,7 +301,7 @@ public class ExpectedDriver implements Driver {
 
             @Override
             public <T> T unwrap(Class<T> iface) throws SQLException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -338,6 +338,6 @@ public class ExpectedDriver implements Driver {
 
     @Override
     public Logger getParentLogger() throws SQLFeatureNotSupportedException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

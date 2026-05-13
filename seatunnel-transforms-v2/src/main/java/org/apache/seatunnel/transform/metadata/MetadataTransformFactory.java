@@ -44,6 +44,7 @@ public class MetadataTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new MetadataMultiCatalogTransform(context.getCatalogTables(), context.getOptions());
     }

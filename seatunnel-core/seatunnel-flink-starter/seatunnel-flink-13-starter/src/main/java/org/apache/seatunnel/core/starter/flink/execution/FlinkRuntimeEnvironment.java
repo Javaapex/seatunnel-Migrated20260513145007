@@ -33,6 +33,7 @@ public class FlinkRuntimeEnvironment extends AbstractFlinkRuntimeEnvironment
 
     @Override
     public FlinkRuntimeEnvironment setConfig(Config config) {
+        Objects.requireNonNull(config, "config cannot be null");
         this.config = config;
         return this;
     }
@@ -48,6 +49,7 @@ public class FlinkRuntimeEnvironment extends AbstractFlinkRuntimeEnvironment
 
     @Override
     public FlinkRuntimeEnvironment setJobMode(JobMode jobMode) {
+        Objects.requireNonNull(jobMode, "jobMode cannot be null");
         this.jobMode = jobMode;
         return this;
     }

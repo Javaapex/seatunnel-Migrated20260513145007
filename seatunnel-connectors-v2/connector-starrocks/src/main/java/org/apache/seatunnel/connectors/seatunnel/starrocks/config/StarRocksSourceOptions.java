@@ -21,7 +21,7 @@ import org.apache.seatunnel.api.configuration.Option;
 import org.apache.seatunnel.api.configuration.Options;
 
 public class StarRocksSourceOptions extends StarRocksBaseOptions {
-    private static final long DEFAULT_SCAN_MEM_LIMIT = 1024 * 1024 * 1024L;
+    private static final long DEFAULT_SCAN_MEM_LIMIT = 1024
 
     public static final Option<Integer> QUERY_TABLET_SIZE =
             Options.key("request_tablet_size")

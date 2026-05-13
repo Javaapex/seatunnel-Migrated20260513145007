@@ -52,7 +52,7 @@ public class RabbitmqSourceTest {
     public void testMultiTableInitialization() {
         Map<String, Object> configMap = new HashMap<>();
         configMap.put(RabbitmqBaseOptions.HOST.key(), "localhost");
-        configMap.put(RabbitmqBaseOptions.PORT.key(), 5672);
+        configMap.put(RabbitmqBaseOptions.PORT.key(), 5672
 
         // 1. Table A Config (User Table)
         Map<String, Object> table1 = new HashMap<>();

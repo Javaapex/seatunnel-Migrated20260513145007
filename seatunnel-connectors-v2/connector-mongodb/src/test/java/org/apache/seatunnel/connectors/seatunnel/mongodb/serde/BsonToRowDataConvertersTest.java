@@ -63,7 +63,7 @@ public class BsonToRowDataConvertersTest {
         BsonToRowDataConverters.BsonToRowDataConverter converter =
                 converterFactory.createConverter(BasicType.LONG_TYPE);
 
-        Assertions.assertEquals(123456L, converter.convert(new BsonInt32(123456)));
+        Assertions.assertEquals(123456L, converter.convert(new BsonInt32(123456
 
         Assertions.assertEquals(
                 (long) Integer.MAX_VALUE, converter.convert(new BsonInt64(Integer.MAX_VALUE)));

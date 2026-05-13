@@ -94,6 +94,7 @@ public class LsnOffset extends Offset {
 
     @Override
     public int compareTo(Offset o) {
+        Objects.requireNonNull(o, "o cannot be null");
         LsnOffset that = (LsnOffset) o;
         if (NO_STOPPING_OFFSET.equals(that) && NO_STOPPING_OFFSET.equals(this)) {
             return 0;

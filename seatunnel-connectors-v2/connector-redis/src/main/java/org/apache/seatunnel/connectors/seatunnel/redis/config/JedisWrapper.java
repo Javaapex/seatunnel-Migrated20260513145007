@@ -54,6 +54,7 @@ public class JedisWrapper extends Jedis {
 
     @Override
     public long hset(final String key, final Map<String, String> hash) {
+        Objects.requireNonNull(hash, "hash cannot be null");
         return jedisCluster.hset(key, hash);
     }
 
@@ -116,6 +117,7 @@ public class JedisWrapper extends Jedis {
 
     @Override
     public String type(String key) {
+        Objects.requireNonNull(key, "key cannot be null");
         return jedisCluster.type(key);
     }
 
@@ -136,6 +138,7 @@ public class JedisWrapper extends Jedis {
     }
 
     public Jedis getJedis(String node) {
+        Objects.requireNonNull(node, "node cannot be null");
         Jedis jedis = jedisPoolMap.get(node);
         if (jedis != null) {
             return jedis;

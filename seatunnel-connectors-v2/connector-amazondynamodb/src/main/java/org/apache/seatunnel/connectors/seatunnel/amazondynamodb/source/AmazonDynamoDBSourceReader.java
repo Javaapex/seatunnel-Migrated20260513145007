@@ -34,7 +34,7 @@ import software.amazon.awssdk.services.dynamodb.model.ScanRequest;
 import software.amazon.awssdk.services.dynamodb.paginators.ScanIterable;
 
 import java.net.URI;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 import java.util.Objects;
 import java.util.Queue;
@@ -106,11 +106,12 @@ public class AmazonDynamoDBSourceReader
 
     @Override
     public List<AmazonDynamoDBSourceSplit> snapshotState(long checkpointId) {
-        return new ArrayList<>(pendingSplits);
+        return new ArrayList
     }
 
     @Override
     public void addSplits(List<AmazonDynamoDBSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         this.pendingSplits.addAll(splits);
     }
 

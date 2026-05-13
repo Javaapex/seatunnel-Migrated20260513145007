@@ -74,6 +74,7 @@ public class SourceRegisterOperation extends TracingOperation
                                                     .setContextClassLoader(classLoader);
                                             task.receivedReader(readerTaskID, readerAddress);
                                         } catch (Exception e) {
+
                                             task.getExecutionContext()
                                                     .sendToMaster(
                                                             new CheckpointErrorReportOperation(
@@ -83,7 +84,7 @@ public class SourceRegisterOperation extends TracingOperation
                                                     .setContextClassLoader(oldClassLoader);
                                         }
                                     });
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

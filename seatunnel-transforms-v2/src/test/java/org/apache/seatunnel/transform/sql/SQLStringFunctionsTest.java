@@ -61,7 +61,7 @@ public class SQLStringFunctionsTest {
                         rowType,
                         "Ab");
 
-        Assertions.assertEquals(65, outRow.getField(0));
+        Assertions.assertEquals(65
         Assertions.assertEquals(2L, outRow.getField(1));
         Assertions.assertEquals("ab", outRow.getField(2));
         Assertions.assertEquals("AB", outRow.getField(3));
@@ -119,7 +119,7 @@ public class SQLStringFunctionsTest {
                                 + " REGEXP_LIKE(text, '[A-Z ]*', 'i') as r2,"
                                 + " REGEXP_SUBSTR(text, '[0-9]{4}') as r3"
                                 + " from dual",
-                        rowType, "2020    YEAR");
+                        rowType, "2020
 
         Assertions.assertEquals("2020 YEAR", outRow.getField(0));
         Assertions.assertEquals(true, outRow.getField(1));

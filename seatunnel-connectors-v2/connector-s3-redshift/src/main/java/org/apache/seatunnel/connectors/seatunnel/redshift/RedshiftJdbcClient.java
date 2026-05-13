@@ -66,6 +66,7 @@ public class RedshiftJdbcClient {
     }
 
     public boolean checkTableExists(String tableName) {
+        Objects.requireNonNull(tableName, "tableName cannot be null");
         boolean flag = false;
         try {
             DatabaseMetaData meta = connection.getMetaData();

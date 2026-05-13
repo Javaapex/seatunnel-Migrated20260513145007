@@ -49,7 +49,7 @@ public class TestKeyOrValueIsNullRows {
                     5.3d,
                     BigDecimal.valueOf(6.3).setScale(1),
                     null,
-                    LocalDateTime.parse("2020-02-02T02:02:02")
+                    LocalDateTime.parse("2020
                 });
     }
 

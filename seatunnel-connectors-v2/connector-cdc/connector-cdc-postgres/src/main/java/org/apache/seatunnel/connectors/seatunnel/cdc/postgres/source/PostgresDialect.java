@@ -155,7 +155,7 @@ public class PostgresDialect implements JdbcDataSourceDialect {
                         "postgres-source-fetch-task");
 
         List<TableChanges.TableChange> tableChangeList = new ArrayList<>();
-        // TODO: support save table schema
+
         if (sourceSplitBase instanceof SnapshotSplit) {
             SnapshotSplit snapshotSplit = (SnapshotSplit) sourceSplitBase;
             tableChangeList.add(queryTableSchema(jdbcConnection, snapshotSplit.getTableId()));

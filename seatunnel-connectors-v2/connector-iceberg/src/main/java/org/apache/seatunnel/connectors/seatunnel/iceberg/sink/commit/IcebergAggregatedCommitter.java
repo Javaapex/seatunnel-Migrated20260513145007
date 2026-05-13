@@ -79,6 +79,7 @@ public class IcebergAggregatedCommitter
 
     @Override
     public IcebergAggregatedCommitInfo combine(List<IcebergCommitInfo> commitInfos) {
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
         return new IcebergAggregatedCommitInfo(commitInfos);
     }
 

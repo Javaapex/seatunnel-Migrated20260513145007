@@ -48,7 +48,7 @@ public class JdbcSourceOptions extends JdbcCommonOptions {
     public static final Option<Integer> SPLIT_SIZE =
             Options.key("split.size")
                     .intType()
-                    .defaultValue(8096)
+                    .defaultValue(8096
                     .withDescription(
                             "The split size (number of rows) of table snapshot, captured tables are split into multiple splits when read     of table.");
 

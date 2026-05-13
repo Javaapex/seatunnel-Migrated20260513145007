@@ -32,7 +32,7 @@ public class EmbeddingTransformConfig extends ModelTransformConfig {
                     .intType()
                     .defaultValue(1)
                     .withDescription(
-                            "The number of single vectorized inputs, default is 1 , which means 1 inputs will be vectorized in one request , eg: qianfan only allows a maximum of 16 simultaneous messages, depending on your own settings, etc");
+                            "The number of single vectorized inputs, default is 1 , which means 1 inputs will be vectorized in one request , eg: qianfan only allows a maximum of 16
 
     public static final Option<Map<String, Object>> VECTORIZATION_FIELDS =
             Options.key("vectorization_fields")

@@ -143,6 +143,7 @@ public class HdfsFileSinkFactory extends BaseMultipleTableFileSinkFactory {
     }
 
     public HadoopConf initHadoopConf(ReadonlyConfig readonlyConfig) {
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
         Config pluginConfig = readonlyConfig.toConfig();
         CheckResult result =
                 CheckConfigUtil.checkAllExists(readonlyConfig.toConfig(), FS_DEFAULT_NAME_KEY);

@@ -33,6 +33,8 @@ public class MultipleTableHdfsFileSourceConfig extends BaseMultipleTableFileSour
     @Override
     public BaseFileSourceConfig getBaseSourceConfig(
             ReadonlyConfig readonlyConfig, CatalogTable catalogTableFromConfig) {
+        Objects.requireNonNull(catalogTableFromConfig, "catalogTableFromConfig cannot be null");
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
         return new HdfsFileSourceConfig(readonlyConfig, catalogTableFromConfig);
     }
 }

@@ -50,7 +50,7 @@ public interface Task
     default void setTaskExecutionContext(TaskExecutionContext taskExecutionContext) {}
 
     default TaskExecutionContext getExecutionContext() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     default void triggerBarrier(Barrier barrier) throws Exception {}
@@ -59,7 +59,7 @@ public interface Task
     default void restoreState(List<ActionSubtaskState> actionStateList) throws Exception {}
 
     default MetricsContext getMetricsContext() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

@@ -90,6 +90,7 @@ public class JdbcSinkAggregatedCommitter
 
     @Override
     public JdbcAggregatedCommitInfo combine(List<XidInfo> commitInfos) {
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
         return new JdbcAggregatedCommitInfo(commitInfos);
     }
 

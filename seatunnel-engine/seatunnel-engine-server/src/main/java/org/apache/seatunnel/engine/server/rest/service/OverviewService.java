@@ -38,6 +38,7 @@ public class OverviewService extends BaseService {
     }
 
     public OverviewInfo getOverviewInfo(Map<String, String> tags) {
+        Objects.requireNonNull(tags, "tags cannot be null");
         Version version = EnvironmentUtil.getVersion();
         OverviewInfo overviewInfo;
 

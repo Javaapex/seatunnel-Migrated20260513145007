@@ -51,12 +51,14 @@ public class DataTypeChangeEventDispatcher implements DataTypeChangeEventHandler
 
     @Override
     public DataTypeChangeEventHandler reset(SeaTunnelRowType dataType) {
+        Objects.requireNonNull(dataType, "dataType cannot be null");
         this.dataType = dataType;
         return this;
     }
 
     @Override
     public SeaTunnelRowType apply(SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         DataTypeChangeEventHandler handler = handlers.get(event.getClass());
         if (handler == null) {
             log.warn("No DataTypeChangeEventHandler for event: {}", event.getClass());

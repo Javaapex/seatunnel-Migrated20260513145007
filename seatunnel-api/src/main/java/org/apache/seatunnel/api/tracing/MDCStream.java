@@ -85,6 +85,7 @@ public class MDCStream<T> implements Stream<T> {
 
     @Override
     public void forEach(Consumer<? super T> action) {
+        Objects.requireNonNull(action, "action cannot be null");
         delegate.forEach(new MDCConsumer<>(() -> MDCContext.of(context), action));
     }
 
@@ -105,6 +106,7 @@ public class MDCStream<T> implements Stream<T> {
 
     @Override
     public boolean anyMatch(Predicate<? super T> predicate) {
+        Objects.requireNonNull(predicate, "predicate cannot be null");
         return delegate.anyMatch(new MDCPredicate<>(() -> MDCContext.of(context), predicate));
     }
 
@@ -160,6 +162,8 @@ public class MDCStream<T> implements Stream<T> {
 
     @Override
     public IntStream flatMapToInt(Function<? super T, ? extends IntStream> mapper) {
+        Objects.requireNonNull(mapper, "mapper cannot be null");
+        Objects.requireNonNull(T, "T cannot be null");
         return delegate.flatMapToInt(new MDCFunction<>(() -> MDCContext.of(context), mapper));
     }
 
@@ -200,6 +204,8 @@ public class MDCStream<T> implements Stream<T> {
 
     @Override
     public T reduce(T identity, BinaryOperator<T> accumulator) {
+        Objects.requireNonNull(accumulator, "accumulator cannot be null");
+        Objects.requireNonNull(identity, "identity cannot be null");
         return delegate.reduce(identity, accumulator);
     }
 

@@ -37,6 +37,7 @@ public class ActivemqSinkWriter extends AbstractSinkWriter<SeaTunnelRow, Void> {
 
     @Override
     public void write(SeaTunnelRow element) {
+        Objects.requireNonNull(element, "element cannot be null");
         activeMQClient.write(serializationSchema.serialize(element));
     }
 

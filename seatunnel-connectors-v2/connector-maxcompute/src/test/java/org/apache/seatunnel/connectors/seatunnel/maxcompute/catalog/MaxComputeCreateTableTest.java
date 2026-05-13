@@ -65,7 +65,7 @@ public class MaxComputeCreateTableTest {
                                 + ") ENGINE=OLAP  \n"
                                 + "PRIMARY KEY(${rowtype_primary_key},`create_time`)  \n"
                                 + "PARTITION BY RANGE (`create_time`)(  \n"
-                                + "   PARTITION p20230329 VALUES LESS THAN (\"2023-03-29\")                                                                                                                                                           \n"
+                                + "   PARTITION p20230329 VALUES LESS THAN (\"2023
                                 + ")                                      \n"
                                 + "DISTRIBUTED BY HASH (${rowtype_primary_key})  \n"
                                 + "PROPERTIES (\n"

@@ -53,7 +53,7 @@ import java.util.stream.Collectors;
  *
  * // complex conditional rule
  * // moot expression
- * Expression expression = Expression.of(TOPIC_DISCOVERY_INTERVAL, 200)
+ * Expression expression = Expression.of(TOPIC_DISCOVERY_INTERVAL, 200
  *     .and(Expression.of(Condition.of(CURSOR_STARTUP_MODE, StartMode.EARLIEST)
  *         .or(CURSOR_STARTUP_MODE, StartMode.LATEST)))
  *     .or(Expression.of(Condition.of(TOPIC_DISCOVERY_INTERVAL, 100)))
@@ -115,6 +115,7 @@ public class OptionRule {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) {
             return true;
         }
@@ -152,6 +153,7 @@ public class OptionRule {
          * <p>This is used by the web-UI to show what options are available.
          */
         public Builder optional(@NonNull Option<?>... options) {
+        Objects.requireNonNull(options, "options cannot be null");
             for (Option<?> option : options) {
                 verifyOptionOptionsDuplicate(option, "OptionsOption");
             }
@@ -228,6 +230,7 @@ public class OptionRule {
 
         /** Bundled options, must be present or absent together. */
         public Builder bundled(@NonNull Option<?>... requiredOptions) {
+        Objects.requireNonNull(requiredOptions, "requiredOptions cannot be null");
             RequiredOption.BundledRequiredOptions bundledRequiredOption =
                     RequiredOption.BundledRequiredOptions.of(requiredOptions);
             verifyRequiredOptionDuplicate(bundledRequiredOption);

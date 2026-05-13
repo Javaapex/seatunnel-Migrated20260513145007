@@ -65,6 +65,7 @@ public class ParallelReaderContext implements SourceReader.Context {
 
     @Override
     public void sendSourceEventToEnumerator(SourceEvent sourceEvent) {
+        Objects.requireNonNull(sourceEvent, "sourceEvent cannot be null");
         throw new UnsupportedOperationException(
                 "Flink ParallelSource don't support sending SourceEvent. "
                         + "Please implement the `SupportCoordinate` marker interface on the SeaTunnel source.");

@@ -29,6 +29,7 @@ public enum MongodbClientProvider {
     INSTANCE;
 
     public MongoClient createMongoClient(MongodbSourceConfig sourceConfig) {
+        Objects.requireNonNull(sourceConfig, "sourceConfig cannot be null");
         ConnectionString connectionString =
                 new ConnectionString(sourceConfig.getConnectionString());
         log.info(

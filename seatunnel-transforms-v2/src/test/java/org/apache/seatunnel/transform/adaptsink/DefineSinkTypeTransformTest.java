@@ -119,7 +119,7 @@ public class DefineSinkTypeTransformTest {
                                                                         "column",
                                                                         "col1",
                                                                         "type",
-                                                                        "varchar(11)"))))));
+                                                                        "varchar(11
         DefineSinkTypeTransformFactory factory = new DefineSinkTypeTransformFactory();
         TableTransformFactoryContext context =
                 new TableTransformFactoryContext(

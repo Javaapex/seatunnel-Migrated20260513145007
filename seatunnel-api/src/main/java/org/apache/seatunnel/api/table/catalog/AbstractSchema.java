@@ -69,6 +69,7 @@ public class AbstractSchema implements Serializable {
     }
 
     public int indexOf(String columnName) {
+        Objects.requireNonNull(columnName, "columnName cannot be null");
         return columnNames.indexOf(columnName);
     }
 

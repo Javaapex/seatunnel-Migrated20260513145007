@@ -92,7 +92,7 @@ class RowKindExtractorTransformTest {
                         new HashMap<>(),
                         new ArrayList<>(),
                         "comment");
-        values = new Object[] {"value1", 1, 896657703886127105L, 3.1415916, 3.14};
+        values = new Object[] {"value1", 1, 896657703886127105L, 3.1415916
         inputRow = new SeaTunnelRow(values);
     }
 
@@ -104,7 +104,7 @@ class RowKindExtractorTransformTest {
         rowKindExtractorTransform.initRowContainerGenerator();
         SeaTunnelRow insertRow = inputRow.copy();
         Assertions.assertEquals(
-                "SeaTunnelRow{tableId=, kind=+I, fields=[value1, 1, 896657703886127105, 3.1415916, 3.14, +I]}",
+                "SeaTunnelRow{tableId=, kind=+I, fields=[value1, 1, 896657703886127105
                 rowKindExtractorTransform.transformRow(insertRow).toString());
         SeaTunnelRow updateBeforeRow = inputRow.copy();
         updateBeforeRow.setRowKind(RowKind.UPDATE_BEFORE);

@@ -37,6 +37,7 @@ public class IntInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return "Int8".equals(fieldType)
                 || "UInt8".equals(fieldType)
                 || "Int16".equals(fieldType)

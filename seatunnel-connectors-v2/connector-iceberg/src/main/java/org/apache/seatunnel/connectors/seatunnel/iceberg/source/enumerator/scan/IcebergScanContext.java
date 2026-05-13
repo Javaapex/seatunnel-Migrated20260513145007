@@ -61,6 +61,7 @@ public class IcebergScanContext {
 
     public IcebergScanContext copyWithAppendsBetween(
             Long newStartSnapshotId, long newEndSnapshotId) {
+        Objects.requireNonNull(newStartSnapshotId, "newStartSnapshotId cannot be null");
         return this.toBuilder()
                 .useSnapshotId(null)
                 .useSnapshotTimestamp(null)

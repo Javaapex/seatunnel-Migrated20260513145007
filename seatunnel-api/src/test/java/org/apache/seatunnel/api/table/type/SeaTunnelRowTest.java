@@ -37,7 +37,7 @@ public class SeaTunnelRowTest {
                 "key1",
                 new SeaTunnelRow(
                         new Object[] {
-                            1, "test", 1L, new BigDecimal("3333.333"),
+                            1, "test", 1L, new BigDecimal("3333
                         }));
         map.put(
                 "key2",

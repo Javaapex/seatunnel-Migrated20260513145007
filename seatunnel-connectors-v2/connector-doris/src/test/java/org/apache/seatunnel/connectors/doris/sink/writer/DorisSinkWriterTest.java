@@ -57,7 +57,7 @@ public class DorisSinkWriterTest {
         when(frontendLoad.stopLoad()).thenReturn(successRespContent(11L));
 
         RecordingStreamLoadFactory factory = new RecordingStreamLoadFactory();
-        factory.register("fe1:8030", frontendLoad);
+        factory.register("fe1:8030
 
         DorisSinkWriter writer = null;
         try {
@@ -86,7 +86,7 @@ public class DorisSinkWriterTest {
         when(backendLoad.stopLoad()).thenReturn(successRespContent(12L));
 
         RecordingStreamLoadFactory factory = new RecordingStreamLoadFactory();
-        factory.register("be1:8040", backendLoad);
+        factory.register("be1:8040
 
         DorisSinkWriter writer = null;
         try {
@@ -260,6 +260,10 @@ public class DorisSinkWriterTest {
                 TablePath tablePath,
                 DorisSinkConfig dorisSinkConfig,
                 LabelGenerator labelGenerator) {
+        Objects.requireNonNull(labelGenerator, "labelGenerator cannot be null");
+        Objects.requireNonNull(dorisSinkConfig, "dorisSinkConfig cannot be null");
+        Objects.requireNonNull(tablePath, "tablePath cannot be null");
+        Objects.requireNonNull(hostPort, "hostPort cannot be null");
             createdHosts.add(hostPort);
             RuntimeException createFailure = createFailures.get(hostPort);
             if (createFailure != null) {

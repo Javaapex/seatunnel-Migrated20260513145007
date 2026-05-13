@@ -35,7 +35,7 @@ public class SeaTunnelBatchPartitionReader implements PartitionReader<InternalRo
         try {
             return partitionReader.next();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

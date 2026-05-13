@@ -33,6 +33,7 @@ public class BigDecimalInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return PATTERN.matcher(fieldType).matches();
     }
 }

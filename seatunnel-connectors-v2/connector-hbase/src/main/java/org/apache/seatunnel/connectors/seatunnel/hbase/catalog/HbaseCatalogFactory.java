@@ -32,6 +32,8 @@ public class HbaseCatalogFactory implements CatalogFactory {
 
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         // Create an instance of HbaseCatalog, passing in the catalog name, namespace, and Hbase
         // parameters
         HbaseParameters hbaseParameters = HbaseParameters.buildWithConfig(options);

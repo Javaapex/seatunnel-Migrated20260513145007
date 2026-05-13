@@ -36,6 +36,7 @@ public class ResourceManagerFactory {
     }
 
     public ResourceManager getResourceManager(DeployType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         if (DeployType.STANDALONE.equals(type)) {
             return new StandaloneResourceManager(nodeEngine, engineConfig);
         } else if (DeployType.KUBERNETES.equals(type)) {

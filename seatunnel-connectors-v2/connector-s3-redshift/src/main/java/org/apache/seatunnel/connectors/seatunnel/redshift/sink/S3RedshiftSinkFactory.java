@@ -76,6 +76,7 @@ public class S3RedshiftSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new S3RedshiftSink(context.getOptions(), context.getCatalogTable());
     }
 }

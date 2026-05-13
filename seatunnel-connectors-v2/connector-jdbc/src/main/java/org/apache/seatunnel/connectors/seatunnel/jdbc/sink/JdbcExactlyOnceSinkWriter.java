@@ -152,6 +152,7 @@ public class JdbcExactlyOnceSinkWriter extends AbstractJdbcSinkWriter<Void> {
 
     @Override
     public void write(SeaTunnelRow element) {
+        Objects.requireNonNull(element, "element cannot be null");
         if (element.getArity() == 0) {
             return;
         }

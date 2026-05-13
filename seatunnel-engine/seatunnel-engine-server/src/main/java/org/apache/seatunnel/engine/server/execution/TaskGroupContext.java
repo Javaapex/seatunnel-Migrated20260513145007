@@ -36,7 +36,7 @@ public class TaskGroupContext {
         if (classLoaders != null) {
             return classLoaders.get(taskId);
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

@@ -39,6 +39,7 @@ public class MDCPredicate<T> implements Predicate<T> {
 
     @Override
     public boolean test(T t) {
+        Objects.requireNonNull(t, "t cannot be null");
         try (MDCContext ignored = contextSupplier.get().activate()) {
             return delegate.test(t);
         }

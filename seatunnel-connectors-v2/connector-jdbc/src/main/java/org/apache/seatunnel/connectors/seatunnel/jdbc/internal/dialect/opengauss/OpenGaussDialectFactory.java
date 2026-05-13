@@ -35,11 +35,14 @@ public class OpenGaussDialectFactory extends PostgresDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:opengauss:");
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(@Nonnull String compatibleMode, String fieldIde) {
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         return new OpenGaussDialect();
     }
 

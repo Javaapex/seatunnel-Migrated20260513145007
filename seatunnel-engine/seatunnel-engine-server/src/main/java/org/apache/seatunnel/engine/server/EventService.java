@@ -27,7 +27,7 @@ import org.apache.seatunnel.engine.server.utils.NodeEngineUtil;
 import com.hazelcast.spi.impl.NodeEngineImpl;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
@@ -43,7 +43,7 @@ public class EventService {
     private final NodeEngineImpl nodeEngine;
 
     public EventService(NodeEngineImpl nodeEngine) {
-        eventBuffer = new ArrayBlockingQueue<>(2048);
+        eventBuffer = new ArrayBlockingQueue<>(2048
         initEventForwardService();
         this.nodeEngine = nodeEngine;
     }
@@ -54,7 +54,7 @@ public class EventService {
                         new ThreadFactoryBuilder().setNameFormat("event-forwarder-%d").build());
         eventForwardService.submit(
                 () -> {
-                    List<Event> events = new ArrayList<>();
+                    List<Event> events = new ArrayList
                     RetryUtils.RetryMaterial retryMaterial =
                             new RetryUtils.RetryMaterial(2, true, e -> true);
                     while (!Thread.currentThread().isInterrupted()) {
@@ -64,7 +64,7 @@ public class EventService {
                             Event first = eventBuffer.take();
                             events.add(first);
 
-                            eventBuffer.drainTo(events, 500);
+                            eventBuffer.drainTo(events, 500
                             JobEventReportOperation operation = new JobEventReportOperation(events);
 
                             RetryUtils.retryWithException(
@@ -86,6 +86,7 @@ public class EventService {
     }
 
     public void reportEvent(Event e) {
+        Objects.requireNonNull(e, "e cannot be null");
         while (!eventBuffer.offer(e)) {
             eventBuffer.poll();
             log.warn("Event buffer is full, discard the oldest event");

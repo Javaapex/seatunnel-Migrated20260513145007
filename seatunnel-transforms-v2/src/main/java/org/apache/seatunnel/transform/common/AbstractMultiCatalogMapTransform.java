@@ -35,6 +35,7 @@ public abstract class AbstractMultiCatalogMapTransform extends AbstractMultiCata
 
     @Override
     public SeaTunnelRow map(SeaTunnelRow row) {
+        Objects.requireNonNull(row, "row cannot be null");
         if (transformMap.size() == 1) {
             return ((SeaTunnelMapTransform<SeaTunnelRow>) transformMap.values().iterator().next())
                     .map(row);

@@ -59,6 +59,7 @@ public class RocketMqSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new RocketMqSink(context.getOptions(), context.getCatalogTable());
     }
 }

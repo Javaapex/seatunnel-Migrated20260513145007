@@ -49,7 +49,7 @@ public class SQLHashFunctionsTest {
 
     private static Long murmur64Direct(String input) {
         if (input == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return Hashing.murmur3_128().hashString(input, StandardCharsets.UTF_8).asLong();
     }

@@ -37,14 +37,14 @@ import org.testcontainers.utility.DockerLoggerFactory;
 
 import lombok.extern.slf4j.Slf4j;
 
-import javax.sql.XADataSource;
-import javax.transaction.xa.XAException;
-import javax.transaction.xa.XAResource;
-import javax.transaction.xa.Xid;
+import jakarta.sql.XADataSource;
+import jakarta.transaction.xa.XAException;
+import jakarta.transaction.xa.XAResource;
+import jakarta.transaction.xa.Xid;
 
 import java.util.stream.Stream;
 
-import static javax.transaction.xa.XAResource.TMSTARTRSCAN;
+import static jakarta.transaction.xa.XAResource.TMSTARTRSCAN;
 
 @Slf4j
 @Disabled(

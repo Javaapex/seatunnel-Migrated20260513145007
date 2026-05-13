@@ -45,6 +45,7 @@ public class FieldMapperTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         ReadonlyConfig options = context.getOptions();
         return () -> new FieldMapperMultiCatalogTransform(context.getCatalogTables(), options);
     }

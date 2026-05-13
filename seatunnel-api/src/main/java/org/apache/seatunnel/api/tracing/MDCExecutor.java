@@ -31,6 +31,7 @@ public class MDCExecutor implements Executor {
 
     @Override
     public void execute(Runnable command) {
+        Objects.requireNonNull(command, "command cannot be null");
         delegate.execute(new MDCRunnable(MDCContext.of(context), command));
     }
 }

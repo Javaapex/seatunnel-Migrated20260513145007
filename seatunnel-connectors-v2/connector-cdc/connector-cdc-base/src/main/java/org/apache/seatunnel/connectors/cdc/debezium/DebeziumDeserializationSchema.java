@@ -45,7 +45,7 @@ public interface DebeziumDeserializationSchema<T> extends Serializable {
     default void restoreCheckpointProducedType(List<CatalogTable> checkpointDataType) {}
 
     default SchemaChangeResolver getSchemaChangeResolver() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     Map<TableId, byte[]> getHistoryTableChanges();

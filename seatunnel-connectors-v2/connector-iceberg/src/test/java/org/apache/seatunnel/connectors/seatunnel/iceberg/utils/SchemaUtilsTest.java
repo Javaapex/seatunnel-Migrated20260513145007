@@ -207,7 +207,7 @@ class SchemaUtilsTest {
      * overload 1 falls back to the CatalogTable's own primary key when {@code
      * iceberg.table.primary-keys} is not in config. This is intentionally different from the CDC
      * sink path ({@code toIcebergSchema(TableSchema, ReadonlyConfig)}) which must NOT inherit the
-     * source PK (see apache/seatunnel#10747).
+     * source PK (see apache/seatunnel#10747
      *
      * <p>This test exercises the schema-building half of that overload directly via the
      * package-visible {@code toIcebergSchema(TableSchema, List)} overload to verify that the PK

@@ -42,7 +42,7 @@ public class ExtractFunctionTest {
                         new String[] {"event_time"},
                         new SeaTunnelDataType[] {LocalTimeType.LOCAL_DATE_TIME_TYPE});
 
-        LocalDateTime testDateTime = LocalDateTime.of(2025, 5, 20, 14, 30, 45, 123456789);
+        LocalDateTime testDateTime = LocalDateTime.of(2025
         SeaTunnelRow inputRow = new SeaTunnelRow(new Object[] {testDateTime});
 
         sqlEngine.init(

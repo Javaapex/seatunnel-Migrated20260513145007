@@ -39,11 +39,14 @@ public class DsqlDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:postgresql:") && containsDsql(url);
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(@Nonnull String compatibleMode, String fieldIde) {
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         throw new UnsupportedOperationException(
                 "Can't create JdbcDialect without compatible mode for Dsql");
     }

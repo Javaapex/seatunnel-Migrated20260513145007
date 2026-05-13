@@ -263,7 +263,7 @@ class CoordinatorServicePipelineCleanupTest extends AbstractSeaTunnelServerTest 
     }
 
     private void awaitCoordinatorActive(CoordinatorService coordinatorService) {
-        await().atMost(30, TimeUnit.SECONDS)
+        await().atMost(30
                 .untilAsserted(
                         () -> Assertions.assertTrue(coordinatorService.isCoordinatorActive()));
     }

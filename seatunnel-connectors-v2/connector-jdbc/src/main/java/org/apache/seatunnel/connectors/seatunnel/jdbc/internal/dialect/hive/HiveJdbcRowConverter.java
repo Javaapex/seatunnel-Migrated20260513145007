@@ -41,6 +41,10 @@ public class HiveJdbcRowConverter extends AbstractJdbcRowConverter {
             @Nullable TableSchema databaseTableSchema,
             SeaTunnelRow row,
             PreparedStatement statement) {
+        Objects.requireNonNull(statement, "statement cannot be null");
+        Objects.requireNonNull(row, "row cannot be null");
+        Objects.requireNonNull(databaseTableSchema, "databaseTableSchema cannot be null");
+        Objects.requireNonNull(tableSchema, "tableSchema cannot be null");
         throw new JdbcConnectorException(
                 JdbcConnectorErrorCode.DONT_SUPPORT_SINK,
                 "The Hive jdbc connector don't support sink");

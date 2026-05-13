@@ -32,6 +32,7 @@ public class OSSStorage extends AbstractStorage {
 
     @Override
     public HadoopConf buildHadoopConfWithReadOnlyConfig(ReadonlyConfig readonlyConfig) {
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
         Configuration configuration = loadHiveBaseHadoopConfig(readonlyConfig);
         Config config = fillBucket(readonlyConfig, configuration);
         HadoopConf hadoopConf = OssHadoopConf.buildWithConfig(ReadonlyConfig.fromConfig(config));

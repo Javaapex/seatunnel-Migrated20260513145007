@@ -34,7 +34,7 @@ public class StarRocksSinkOptions extends StarRocksBaseOptions {
                     .stringType()
                     .noDefaultValue()
                     .withDescription(
-                            "The JDBC URL like \"jdbc:mysql://localhost:9030/\" or"
+                            "The JDBC URL like \"jdbc:mysql://localhost:9030
                                     + "\"jdbc:mysql://localhost:9030/\" or \"jdbc:mysql://localhost:9030/db\"");
     public static final Option<String> LABEL_PREFIX =
             Options.key("labelPrefix")

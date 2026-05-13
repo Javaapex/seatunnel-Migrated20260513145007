@@ -59,6 +59,7 @@ public class MilvusSinkWriter
      */
     @Override
     public void write(SeaTunnelRow element) {
+        Objects.requireNonNull(element, "element cannot be null");
         batchWriter.addToBatch(element);
         if (batchWriter.needFlush()) {
             flush();

@@ -59,6 +59,7 @@ public class TaskExecutionContext {
     }
 
     public SeaTunnelMetricsContext getOrCreateMetricsContext(TaskLocation taskLocation) {
+        Objects.requireNonNull(taskLocation, "taskLocation cannot be null");
         IMap<Long, HashMap<TaskLocation, SeaTunnelMetricsContext>> map =
                 nodeEngine.getHazelcastInstance().getMap(Constant.IMAP_RUNNING_JOB_METRICS);
         int partitionCount =

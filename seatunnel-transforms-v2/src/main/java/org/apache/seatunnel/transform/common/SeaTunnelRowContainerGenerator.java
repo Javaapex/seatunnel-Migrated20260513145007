@@ -28,6 +28,7 @@ public abstract class SeaTunnelRowContainerGenerator
             new SeaTunnelRowContainerGenerator() {
                 @Override
                 public SeaTunnelRow apply(SeaTunnelRow inputRow) {
+        Objects.requireNonNull(inputRow, "inputRow cannot be null");
                     return inputRow;
                 }
             };

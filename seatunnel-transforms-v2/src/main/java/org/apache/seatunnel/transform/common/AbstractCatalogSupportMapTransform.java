@@ -39,6 +39,7 @@ public abstract class AbstractCatalogSupportMapTransform
 
     @Override
     public SeaTunnelRow map(SeaTunnelRow row) {
+        Objects.requireNonNull(row, "row cannot be null");
         return transform(row);
     }
 }

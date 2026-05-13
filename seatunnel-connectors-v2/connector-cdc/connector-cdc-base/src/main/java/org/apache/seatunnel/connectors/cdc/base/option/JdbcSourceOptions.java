@@ -37,7 +37,7 @@ public class JdbcSourceOptions extends SourceOptions {
     public static final Option<Integer> PORT =
             Options.key("port")
                     .intType()
-                    .defaultValue(3306)
+                    .defaultValue(3306
                     .withDescription("Integer port number of the database server.");
 
     public static final Option<String> USERNAME =
@@ -73,7 +73,7 @@ public class JdbcSourceOptions extends SourceOptions {
                     .noDefaultValue()
                     .withDescription(
                             "A numeric ID or a numeric ID range of this database client, "
-                                    + "The numeric ID syntax is like '5400', the numeric ID range syntax "
+                                    + "The numeric ID syntax is like '5400
                                     + "is like '5400-5408'. Every ID must be unique across all "
                                     + "currently-running database processes in the MySQL cluster. This connector"
                                     + " joins the MySQL  cluster as another server (with this unique ID) "

@@ -97,6 +97,7 @@ public class ObsFileSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new ObsFileSink(context.getOptions(), context.getCatalogTable());
     }
 }

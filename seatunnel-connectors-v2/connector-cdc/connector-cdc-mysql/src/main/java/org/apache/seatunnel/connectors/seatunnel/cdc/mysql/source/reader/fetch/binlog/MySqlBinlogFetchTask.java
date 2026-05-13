@@ -108,12 +108,13 @@ public class MySqlBinlogFetchTask implements FetchTask<SourceSplitBase> {
                         new BinaryLogClient.AbstractLifecycleListener() {
                             @Override
                             public void onConnect(BinaryLogClient client) {
+        Objects.requireNonNull(client, "client cannot be null");
                                 try {
                                     sourceFetchContext.getConnection().close();
                                     log.info(
                                             "Binlog client connected, closed idle jdbc connection.");
                                 } catch (SQLException e) {
-                                    throw new RuntimeException(e);
+                                    throw new RuntimeException
                                 }
                             }
                         });
@@ -235,7 +236,7 @@ public class MySqlBinlogFetchTask implements FetchTask<SourceSplitBase> {
         private final Long targetTimestamp;
         private long logTimestamp;
         private boolean loggedWaitingMessage;
-        private final long LOG_INTERVAL_MS = 10000;
+        private final long LOG_INTERVAL_MS = 10000
 
         public TimestampFilterMySqlStreamingChangeEventSource(
                 MySqlConnectorConfig connectorConfig,

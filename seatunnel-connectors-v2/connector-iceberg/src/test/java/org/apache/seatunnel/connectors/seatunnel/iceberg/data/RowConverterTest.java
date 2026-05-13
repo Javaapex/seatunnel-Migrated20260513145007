@@ -77,7 +77,7 @@ public class RowConverterTest {
                         Types.NestedField.required(8, "uuid_field", Types.UUIDType.get()),
                         Types.NestedField.required(9, "binary_field", Types.BinaryType.get()),
                         Types.NestedField.required(10, "date_field", Types.DateType.get()),
-                        Types.NestedField.required(11, "time_field", Types.TimeType.get()),
+                        Types.NestedField.required(11
                         Types.NestedField.required(
                                 12, "timestamp_field", Types.TimestampType.withoutZone()));
 

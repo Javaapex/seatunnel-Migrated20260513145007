@@ -55,6 +55,7 @@ public class HudiClientManager {
     }
 
     public boolean containsClient(String tableName, int index) {
+        Objects.requireNonNull(tableName, "tableName cannot be null");
         return hoodieJavaWriteClientMap.containsKey(tableName)
                 && hoodieJavaWriteClientMap.get(tableName).containsKey(index);
     }

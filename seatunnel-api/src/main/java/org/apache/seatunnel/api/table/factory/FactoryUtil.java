@@ -419,7 +419,7 @@ public final class FactoryUtil {
 
         Class<? extends SeaTunnelSource> sourceClass = factory.getSourceClass();
         if (factory instanceof SupportParallelism
-                // TODO: Implement SupportParallelism in the TableSourceFactory instead of the
+
                 // SeaTunnelSource
                 || SupportParallelism.class.isAssignableFrom(sourceClass)) {
             OptionRule sourceCommonOptionRule =

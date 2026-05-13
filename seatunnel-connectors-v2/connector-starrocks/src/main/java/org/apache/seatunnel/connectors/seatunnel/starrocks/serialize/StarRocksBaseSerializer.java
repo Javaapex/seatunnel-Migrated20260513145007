@@ -45,7 +45,7 @@ public class StarRocksBaseSerializer {
 
     protected Object convert(SeaTunnelDataType dataType, Object val) {
         if (val == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         switch (dataType.getSqlType()) {
             case TINYINT:

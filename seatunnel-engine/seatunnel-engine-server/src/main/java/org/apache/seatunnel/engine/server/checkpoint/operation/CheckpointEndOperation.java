@@ -96,7 +96,7 @@ public class CheckpointEndOperation extends TaskOperation {
                     } catch (Exception e) {
                         throw new SeaTunnelEngineException(ExceptionUtils.getMessage(e));
                     }
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

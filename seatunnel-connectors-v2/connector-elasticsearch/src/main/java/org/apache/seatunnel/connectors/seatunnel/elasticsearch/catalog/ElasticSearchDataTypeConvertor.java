@@ -59,6 +59,9 @@ public class ElasticSearchDataTypeConvertor implements DataTypeConvertor<String>
             String field,
             SeaTunnelDataType<?> seaTunnelDataType,
             Map<String, Object> dataTypeProperties) {
+        Objects.requireNonNull(dataTypeProperties, "dataTypeProperties cannot be null");
+        Objects.requireNonNull(seaTunnelDataType, "seaTunnelDataType cannot be null");
+        Objects.requireNonNull(field, "field cannot be null");
         checkNotNull(seaTunnelDataType, "seaTunnelDataType can not be null");
         Column column =
                 PhysicalColumn.builder()

@@ -39,6 +39,6 @@ public class FlinkConfValidateCommand implements Command<FlinkCommandArgs> {
     @Override
     public void execute() throws ConfigCheckException {
         Path configPath = FileUtils.getConfigPath(flinkCommandArgs);
-        // TODO: validate the config by new api
+
     }
 }

@@ -93,7 +93,7 @@ public class HiveSaveModeHandlerTest {
 
         Map<String, Object> configMap = new HashMap<>();
         configMap.put(HiveSinkOptions.TABLE_NAME.key(), "test_db.user_table");
-        configMap.put(HiveSinkOptions.METASTORE_URI.key(), "thrift://localhost:9083");
+        configMap.put(HiveSinkOptions.METASTORE_URI.key(), "thrift://localhost:9083
         configMap.put(HiveSinkOptions.SCHEMA_SAVE_MODE.key(), "CREATE_SCHEMA_WHEN_NOT_EXIST");
 
         readonlyConfig = ReadonlyConfig.fromMap(configMap);

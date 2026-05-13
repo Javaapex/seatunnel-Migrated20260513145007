@@ -29,6 +29,8 @@ public class SavePointFailedException extends SeaTunnelEngineException {
 
     @Override
     public Throwable createException(String s, Throwable throwable) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
+        Objects.requireNonNull(s, "s cannot be null");
         return new SavePointFailedException(s, throwable);
     }
 }

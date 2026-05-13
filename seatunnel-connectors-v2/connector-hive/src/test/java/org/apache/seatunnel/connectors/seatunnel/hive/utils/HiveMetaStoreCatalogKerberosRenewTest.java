@@ -128,7 +128,7 @@ class HiveMetaStoreCatalogKerberosRenewTest {
                     try {
                         invoke(catalog, "getClient");
                     } catch (Exception e) {
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 });
         verify(ugi, times(1)).checkTGTAndReloginFromKeytab();

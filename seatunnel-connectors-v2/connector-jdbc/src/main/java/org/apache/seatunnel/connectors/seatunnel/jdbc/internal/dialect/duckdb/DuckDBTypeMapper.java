@@ -25,6 +25,7 @@ public class DuckDBTypeMapper implements JdbcDialectTypeMapper {
 
     @Override
     public Column mappingColumn(BasicTypeDefine typeDefine) {
+        Objects.requireNonNull(typeDefine, "typeDefine cannot be null");
         return new DuckDBTypeConverter().convert(typeDefine);
     }
 }

@@ -35,7 +35,7 @@ public class JdbcDialectLoaderTest {
     @Test
     public void shouldFindMysqlDialect() throws Exception {
         JdbcDialect jdbcDialect =
-                JdbcDialectLoader.load("jdbc:mysql://localhost:3306/test", null, "");
+                JdbcDialectLoader.load("jdbc:mysql://localhost:3306
         Assertions.assertInstanceOf(MysqlDialect.class, jdbcDialect);
     }
 

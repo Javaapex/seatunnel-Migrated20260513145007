@@ -31,6 +31,7 @@ public class JobEventProcessor implements EventProcessor {
 
     @Override
     public void process(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         handlers.forEach(listener -> listener.handle(event));
     }
 

@@ -74,7 +74,7 @@ public class SimpleJdbcConnectionProvider implements JdbcConnectionProvider, Ser
         }
 
         // We could reach here for reasons:
-        // * Class loader hell of DriverManager(see JDK-8146872).
+        // * Class loader hell of DriverManager(see JDK-8146872
         // * driver is not installed as a service provider.
         Class<?> clazz =
                 Class.forName(driverName, true, Thread.currentThread().getContextClassLoader());

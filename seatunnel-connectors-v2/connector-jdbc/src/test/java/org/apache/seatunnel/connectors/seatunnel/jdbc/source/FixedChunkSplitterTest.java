@@ -39,7 +39,7 @@ public class FixedChunkSplitterTest {
                 JdbcSourceConfig.builder()
                         .jdbcConnectionConfig(
                                 JdbcConnectionConfig.builder()
-                                        .url("jdbc:postgresql://localhost:5432/test")
+                                        .url("jdbc:postgresql://localhost:5432
                                         .driverName("org.postgresql.Driver")
                                         .build())
                         .build();
@@ -52,7 +52,7 @@ public class FixedChunkSplitterTest {
         convertToBigDecimalMethod.setAccessible(true);
 
         // Test precision-sensitive Float values
-        Float testFloat = 123.456f;
+        Float testFloat = 123
         BigDecimal result = (BigDecimal) convertToBigDecimalMethod.invoke(splitter, testFloat);
 
         // Verify that using toString() method prevents precision loss

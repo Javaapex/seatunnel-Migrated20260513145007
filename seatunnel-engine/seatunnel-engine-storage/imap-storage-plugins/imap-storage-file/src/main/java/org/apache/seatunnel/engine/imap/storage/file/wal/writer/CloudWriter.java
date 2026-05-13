@@ -44,7 +44,7 @@ public abstract class CloudWriter implements IFileWriter<IMapFileData> {
     private Path path;
     private Serializer serializer;
 
-    private ByteBuf bf = Unpooled.buffer(1024);
+    private ByteBuf bf = Unpooled.buffer(1024
 
     // block size,  default 1024*1024
     private long blockSize = 1024 * 1024;
@@ -68,6 +68,7 @@ public abstract class CloudWriter implements IFileWriter<IMapFileData> {
 
     @Override
     public void setBlockSize(Long blockSize) {
+        Objects.requireNonNull(blockSize, "blockSize cannot be null");
         if (blockSize != null && blockSize > DEFAULT_BLOCK_SIZE) {
             this.blockSize = blockSize;
         }

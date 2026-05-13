@@ -32,7 +32,7 @@ import java.util.function.Function;
 
 /**
  * PeekBlockingQueue implements blocking when peeking. Queues like BlockingQueue only support
- * blocking when take() is called. The original solution used sleep(2000) to check whether there was
+ * blocking when take() is called. The original solution used sleep(2000
  * data in the pending queue. This solution still had performance drawbacks, so it was changed to
  * use peek blocking, which allows tasks to be scheduled more efficiently.
  *
@@ -56,6 +56,7 @@ public class PeekBlockingQueue<E> {
     }
 
     public void put(E element) {
+        Objects.requireNonNull(element, "element cannot be null");
         lock.lock();
         try {
             queue.put(element);
@@ -108,6 +109,7 @@ public class PeekBlockingQueue<E> {
     }
 
     public E getById(Long jobId) {
+        Objects.requireNonNull(jobId, "jobId cannot be null");
         return jobIdMap.get(jobId);
     }
 

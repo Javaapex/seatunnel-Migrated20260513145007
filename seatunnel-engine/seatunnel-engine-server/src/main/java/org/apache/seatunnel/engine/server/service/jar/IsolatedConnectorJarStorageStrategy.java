@@ -40,6 +40,7 @@ public class IsolatedConnectorJarStorageStrategy extends AbstractConnectorJarSto
 
     @Override
     public ConnectorJarIdentifier storageConnectorJarFile(long jobId, ConnectorJar connectorJar) {
+        Objects.requireNonNull(connectorJar, "connectorJar cannot be null");
         File storageFile = getStorageLocation(jobId, connectorJar);
         if (storageFile.exists()) {
             return ConnectorJarIdentifier.of(connectorJar, storageFile.toString());
@@ -58,6 +59,7 @@ public class IsolatedConnectorJarStorageStrategy extends AbstractConnectorJarSto
     @Override
     public void cleanUpWhenJobFinished(
             long jobId, List<ConnectorJarIdentifier> connectorJarIdentifierList) {
+        Objects.requireNonNull(connectorJarIdentifierList, "connectorJarIdentifierList cannot be null");
         connectorJarIdentifierList.forEach(this::deleteConnectorJar);
     }
 

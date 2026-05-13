@@ -42,7 +42,7 @@ public class RecordsBySplits<E> implements RecordsWithSplitIds<E> {
             recordsInCurrentSplit = next.getValue().iterator();
             return next.getKey();
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

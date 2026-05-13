@@ -32,10 +32,10 @@ public class PrometheusParamCheckTest {
     public void checkTime() {
         final PrometheusSourceParameter prometheusSourceParameter = new PrometheusSourceParameter();
         Map<String, Object> map1 = new HashMap<>();
-        map1.put("url", "http://localhost:9090");
+        map1.put("url", "http://localhost:9090
         map1.put("query", "node_cpu_seconds_total");
         map1.put("query_type", "Range");
-        map1.put("start", "2025-05-13T02:25:23Z");
+        map1.put("start", "2025
         map1.put("end", "2025-05-13T02:25:23.001Z");
         prometheusSourceParameter.buildWithConfig(ReadonlyConfig.fromMap(map1));
 

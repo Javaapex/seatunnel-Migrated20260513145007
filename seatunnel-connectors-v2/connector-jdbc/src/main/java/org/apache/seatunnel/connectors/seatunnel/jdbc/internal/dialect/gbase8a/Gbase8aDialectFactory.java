@@ -32,6 +32,7 @@ public class Gbase8aDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:gbase:");
     }
 

@@ -45,6 +45,7 @@ public class SlackSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new SlackSink(context.getOptions(), context.getCatalogTable());
     }
 }

@@ -87,7 +87,7 @@ public class SpecialItemRecord implements SensorsDataRecord {
         try {
             return OBJECT_MAPPER.writeValueAsString(this.toMap());
         } catch (JsonProcessingException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -104,6 +104,7 @@ public class SpecialItemRecord implements SensorsDataRecord {
         }
 
         public SpecialItemRecord build(SeaTunnelRow row) {
+        Objects.requireNonNull(row, "row cannot be null");
             try {
                 return new SpecialItemRecord(
                         ItemRecord.builder()

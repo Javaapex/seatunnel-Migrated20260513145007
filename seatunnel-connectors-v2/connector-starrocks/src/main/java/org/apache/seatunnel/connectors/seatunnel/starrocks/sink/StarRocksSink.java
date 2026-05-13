@@ -63,6 +63,7 @@ public class StarRocksSink extends AbstractSimpleSink<SeaTunnelRow, Void>
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (Exception e) {
+
             log.warn("Failed to load JDBC driver {}", "com.mysql.cj.jdbc.Driver", e);
         }
     }
@@ -74,10 +75,12 @@ public class StarRocksSink extends AbstractSimpleSink<SeaTunnelRow, Void>
 
     @Override
     public StarRocksSinkWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         // Load the JDBC driver in to DriverManager
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (Exception e) {
+
             log.warn("Failed to load JDBC driver {}", "com.mysql.cj.jdbc.Driver", e);
         }
         TablePath sinkTablePath = catalogTable.getTablePath();
@@ -90,6 +93,7 @@ public class StarRocksSink extends AbstractSimpleSink<SeaTunnelRow, Void>
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (Exception e) {
+
             log.warn("Failed to load JDBC driver {}", "com.mysql.cj.jdbc.Driver", e);
         }
         TablePath tablePath =

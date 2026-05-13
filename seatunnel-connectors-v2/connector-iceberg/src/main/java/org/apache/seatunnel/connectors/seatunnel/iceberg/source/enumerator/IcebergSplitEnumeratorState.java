@@ -37,7 +37,7 @@ public class IcebergSplitEnumeratorState implements Serializable {
 
     private static final long serialVersionUID = -529307606400995298L;
 
-    // TODO: Waiting for migration to complete before remove
+
     @Deprecated private IcebergEnumeratorPosition lastEnumeratedPosition;
 
     private Collection<TablePath> pendingTables;
@@ -59,7 +59,7 @@ public class IcebergSplitEnumeratorState implements Serializable {
         this.tableOffsets = tableOffsets;
     }
 
-    // TODO: Waiting for migration to complete before remove
+
     @Deprecated
     public IcebergSplitEnumeratorState(
             IcebergEnumeratorPosition lastEnumeratedPosition,
@@ -70,9 +70,10 @@ public class IcebergSplitEnumeratorState implements Serializable {
         this.tableOffsets = new HashMap<>();
     }
 
-    // TODO: Waiting for migration to complete before remove
+
     @Deprecated
     public IcebergSplitEnumeratorState setPendingTable(TablePath table) {
+        Objects.requireNonNull(table, "table cannot be null");
         if (lastEnumeratedPosition != null) {
             this.pendingTables.add(table);
             this.tableOffsets.put(table, lastEnumeratedPosition);

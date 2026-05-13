@@ -31,6 +31,7 @@ public class FeishuSinkFactory extends HttpSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CatalogTable catalogTable = context.getCatalogTable();
         return () -> new FeishuSink(context.getOptions(), catalogTable);
     }

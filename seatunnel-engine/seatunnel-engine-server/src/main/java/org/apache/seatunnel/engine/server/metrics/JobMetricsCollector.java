@@ -63,6 +63,7 @@ public class JobMetricsCollector implements MetricsCollector {
 
     @Override
     public void collectLong(MetricDescriptor descriptor, long value) {
+        Objects.requireNonNull(descriptor, "descriptor cannot be null");
         String taskGroupLocationStr =
                 JobMetricsUtil.getTaskGroupLocationFromMetricsDescriptor(descriptor);
         if (taskGroupLocationStrs.contains(taskGroupLocationStr)) {
@@ -81,6 +82,7 @@ public class JobMetricsCollector implements MetricsCollector {
 
     @Override
     public void collectException(MetricDescriptor descriptor, Exception e) {
+        Objects.requireNonNull(e, "e cannot be null");
         String taskGroupLocationStr =
                 JobMetricsUtil.getTaskGroupLocationFromMetricsDescriptor(descriptor);
         if (taskGroupLocationStrs.contains(taskGroupLocationStr)) {

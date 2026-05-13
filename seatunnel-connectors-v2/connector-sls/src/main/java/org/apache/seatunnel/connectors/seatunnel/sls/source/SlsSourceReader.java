@@ -36,7 +36,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -98,7 +98,7 @@ public class SlsSourceReader implements SourceReader<SeaTunnelRow, SlsSourceSpli
                                     executorService.submit(thread);
                                     return thread;
                                 }));
-        List<SlsSourceSplit> finishedSplits = new CopyOnWriteArrayList<>();
+        List<SlsSourceSplit> finishedSplits = new CopyOnWriteArrayList
         FastLogDeserialization fastLogDeserialization =
                 slsSourceConfig.getConsumerMetaData().getDeserializationSchema();
         sourceSplits.forEach(
@@ -130,7 +130,7 @@ public class SlsSourceReader implements SourceReader<SeaTunnelRow, SlsSourceSpli
                                             } catch (Throwable e) {
                                                 log.error("pull logs failed", e);
                                                 completableFuture.completeExceptionally(e);
-                                                throw new RuntimeException(e);
+                                                throw new RuntimeException
                                             }
                                             completableFuture.complete(false);
                                         });
@@ -138,7 +138,7 @@ public class SlsSourceReader implements SourceReader<SeaTunnelRow, SlsSourceSpli
                             finishedSplits.add(sourceSplit);
                         }
                     } catch (InterruptedException | ExecutionException e) {
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 });
 
@@ -166,13 +166,14 @@ public class SlsSourceReader implements SourceReader<SeaTunnelRow, SlsSourceSpli
     // received splits and do somethins for this
     @Override
     public void addSplits(List<SlsSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         running = true;
         splits.forEach(
                 s -> {
                     try {
                         pendingShardsQueue.put(s);
                     } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 });
     }
@@ -210,7 +211,7 @@ public class SlsSourceReader implements SourceReader<SeaTunnelRow, SlsSourceSpli
                                                             log.error(
                                                                     "LogException: commit cursor to sls failed",
                                                                     e);
-                                                            throw new RuntimeException(e);
+                                                            throw new RuntimeException
                                                         }
                                                     });
                                 } catch (InterruptedException e) {

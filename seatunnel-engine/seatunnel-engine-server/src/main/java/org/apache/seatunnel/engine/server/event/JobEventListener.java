@@ -31,6 +31,7 @@ public class JobEventListener implements EventListener {
 
     @Override
     public void onEvent(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         event.setJobId(String.valueOf(taskLocation.getJobId()));
 
         taskExecutionContext.getTaskExecutionService().reportEvent(event);

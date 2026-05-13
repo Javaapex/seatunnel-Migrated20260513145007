@@ -44,6 +44,7 @@ public class LocalFileStorageFactory implements CheckpointStorageFactory {
 
     @Override
     public CheckpointStorage create(Map<String, String> configuration) {
+        Objects.requireNonNull(configuration, "configuration cannot be null");
         return new LocalFileStorage(configuration);
     }
 }

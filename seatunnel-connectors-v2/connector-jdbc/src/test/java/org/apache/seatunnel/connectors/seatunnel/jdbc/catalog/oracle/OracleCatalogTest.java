@@ -39,7 +39,7 @@ class OracleCatalogTest {
                         "oracle",
                         "test",
                         "oracle",
-                        OracleURLParser.parse("jdbc:oracle:thin:@127.0.0.1:1521:xe"),
+                        OracleURLParser.parse("jdbc:oracle:thin:@127
                         null,
                         null);
 

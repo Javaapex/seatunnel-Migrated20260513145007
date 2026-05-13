@@ -34,7 +34,7 @@ import org.mockito.Mockito;
 import com.hazelcast.cluster.Address;
 import com.hazelcast.spi.impl.operationservice.impl.InvocationFuture;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicLong;
@@ -53,7 +53,7 @@ public class SourceSplitEnumeratorTaskTest {
         Mockito.doAnswer(
                         answer -> {
                             openTime.set(System.currentTimeMillis());
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         })
                 .when(enumerator)
                 .open();
@@ -62,7 +62,7 @@ public class SourceSplitEnumeratorTaskTest {
         Mockito.doAnswer(
                         answer -> {
                             registerReaderTime.set(System.currentTimeMillis());
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         })
                 .when(enumerator)
                 .registerReader(Mockito.anyInt());
@@ -90,13 +90,13 @@ public class SourceSplitEnumeratorTaskTest {
                         Thread.sleep(1000);
                         enumeratorTask.receivedReader(
                                 new TaskLocation(new TaskGroupLocation(1, 1, 1), 1, 1),
-                                Address.createUnresolvedAddress("localhost", 5701));
+                                Address.createUnresolvedAddress("localhost", 5701
                     } catch (Exception e) {
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 });
         enumeratorTask.init();
-        enumeratorTask.restoreState(new ArrayList<>());
+        enumeratorTask.restoreState(new ArrayList
 
         while (openTime.get() == 0 || registerReaderTime.get() == 0) {
             enumeratorTask.call();
@@ -137,7 +137,7 @@ public class SourceSplitEnumeratorTaskTest {
 
         enumeratorTask.setTaskExecutionContext(context);
         enumeratorTask.init();
-        enumeratorTask.restoreState(new ArrayList<>());
+        enumeratorTask.restoreState(new ArrayList
 
         TaskLocation readerLocation = new TaskLocation(new TaskGroupLocation(1, 1, 1), 1, 1);
         Address address = Address.createUnresolvedAddress("localhost", 5701);

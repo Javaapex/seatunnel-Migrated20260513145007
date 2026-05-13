@@ -26,13 +26,13 @@ public class DorisRedirectExceptionBuilderTest {
     void testBuildContainsRoutingContextAndHint() {
         String message =
                 DorisRedirectExceptionBuilder.build(
-                        "http://fe1:8030/api/test_db/test_table/_stream_load",
-                        "http://be1:8040/api/test_db/test_table/_stream_load",
+                        "http://fe1:8030
+                        "http://be1:8040
                         true,
                         true,
                         "commit");
 
-        Assertions.assertTrue(message.contains("307 Temporary Redirect"));
+        Assertions.assertTrue(message.contains("307
         Assertions.assertTrue(
                 message.contains("request=http://fe1:8030/api/test_db/test_table/_stream_load"));
         Assertions.assertTrue(

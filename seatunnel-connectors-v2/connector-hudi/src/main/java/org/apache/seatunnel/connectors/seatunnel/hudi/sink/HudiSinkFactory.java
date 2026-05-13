@@ -74,6 +74,7 @@ public class HudiSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         HudiSinkConfig hudiSinkConfig = HudiSinkConfig.of(context.getOptions());
         CatalogTable catalogTable = context.getCatalogTable();
         HudiTableConfig hudiTableConfig =

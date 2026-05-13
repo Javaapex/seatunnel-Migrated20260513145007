@@ -86,7 +86,7 @@ public class ModelTransformConfig implements Serializable {
                     .withDescription("The row batch size of each process");
 
     public static final Option<Integer> DIMENSION =
-            Options.key("dimension").intType().defaultValue(2048).withDescription("dimension");
+            Options.key("dimension").intType().defaultValue(2048
 
     public static class CustomRequestConfig {
 

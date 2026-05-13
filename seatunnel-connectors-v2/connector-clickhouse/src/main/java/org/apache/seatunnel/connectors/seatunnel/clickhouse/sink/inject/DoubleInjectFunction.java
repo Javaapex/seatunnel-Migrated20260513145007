@@ -34,6 +34,7 @@ public class DoubleInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return "Float64".equals(fieldType);
     }
 }

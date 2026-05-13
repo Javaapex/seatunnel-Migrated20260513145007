@@ -34,7 +34,7 @@ public class ErrorMessageUtils {
     /** Add more error details for some exceptions. */
     public static String optimizeErrorMessage(String msg) {
         if (msg == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         if (SERVER_ID_CONFLICT.matcher(msg).matches()) {
             // Optimize the error msg when server id conflict

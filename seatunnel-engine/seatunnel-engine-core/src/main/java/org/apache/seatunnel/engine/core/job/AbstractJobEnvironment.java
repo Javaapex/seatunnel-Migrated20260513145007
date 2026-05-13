@@ -73,7 +73,7 @@ public abstract class AbstractJobEnvironment {
                                         try {
                                             return p.toUri().toURL();
                                         } catch (MalformedURLException e) {
-                                            throw new RuntimeException(e);
+                                            throw new RuntimeException
                                         }
                                     })
                             .collect(Collectors.toList()));

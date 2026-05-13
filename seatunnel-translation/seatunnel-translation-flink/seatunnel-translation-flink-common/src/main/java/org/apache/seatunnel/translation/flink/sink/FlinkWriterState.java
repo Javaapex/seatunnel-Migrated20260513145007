@@ -49,6 +49,7 @@ public class FlinkWriterState<StateT> implements Serializable {
     }
 
     public void setState(StateT state) {
+        Objects.requireNonNull(state, "state cannot be null");
         this.state = state;
     }
 }

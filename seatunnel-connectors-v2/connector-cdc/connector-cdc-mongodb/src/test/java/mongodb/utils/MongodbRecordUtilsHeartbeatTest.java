@@ -95,7 +95,7 @@ public class MongodbRecordUtilsHeartbeatTest {
     private SourceRecord createHeartbeatRecord(boolean withHeartbeatFlag) {
         Map<String, Object> sourcePartition =
                 Collections.singletonMap(
-                        NS_FIELD, "mongodb://localhost:27017/__mongodb_heartbeats");
+                        NS_FIELD, "mongodb://localhost:27017
 
         Map<String, String> sourceOffset = new HashMap<>();
         sourceOffset.put(ID_FIELD, "{\"_data\": \"test-resume-token\"}");

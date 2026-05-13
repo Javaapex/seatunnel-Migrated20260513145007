@@ -62,12 +62,15 @@ public class NodeExtension extends DefaultNodeExtension {
     @Override
     public void beforeClusterStateChange(
             ClusterState currState, ClusterState requestedState, boolean isTransient) {
+        Objects.requireNonNull(requestedState, "requestedState cannot be null");
+        Objects.requireNonNull(currState, "currState cannot be null");
         super.beforeClusterStateChange(currState, requestedState, isTransient);
         extCommon.beforeClusterStateChange(requestedState);
     }
 
     @Override
     public void onClusterStateChange(ClusterState newState, boolean isTransient) {
+        Objects.requireNonNull(newState, "newState cannot be null");
         super.onClusterStateChange(newState, isTransient);
         extCommon.onClusterStateChange(newState);
     }

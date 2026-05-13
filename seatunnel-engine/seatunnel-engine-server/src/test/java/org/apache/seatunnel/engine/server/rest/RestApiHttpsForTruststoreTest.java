@@ -33,9 +33,9 @@ import org.junit.jupiter.api.condition.OS;
 
 import com.hazelcast.config.Config;
 
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLHandshakeException;
+import jakarta.net.ssl.HttpsURLConnection;
+import jakarta.net.ssl.SSLContext;
+import jakarta.net.ssl.SSLHandshakeException;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;

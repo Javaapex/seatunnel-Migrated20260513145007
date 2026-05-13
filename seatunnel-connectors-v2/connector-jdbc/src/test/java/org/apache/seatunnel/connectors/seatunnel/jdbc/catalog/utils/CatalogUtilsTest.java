@@ -71,6 +71,7 @@ public class CatalogUtilsTest {
                         new JdbcDialectTypeMapper() {
                             @Override
                             public Column mappingColumn(BasicTypeDefine typeDefine) {
+        Objects.requireNonNull(typeDefine, "typeDefine cannot be null");
                                 return JdbcDialectTypeMapper.super.mappingColumn(typeDefine);
                             }
                         });
@@ -115,7 +116,7 @@ public class CatalogUtilsTest {
                                         put("COLUMN_NAME", "id");
                                         put("DATA_TYPE", 1);
                                         put("TYPE_NAME", "INT");
-                                        put("COLUMN_SIZE", 11);
+                                        put("COLUMN_SIZE", 11
                                         put("DECIMAL_DIGITS", 0);
                                         put("NULLABLE", 0);
                                         put("REMARKS", "id comment");

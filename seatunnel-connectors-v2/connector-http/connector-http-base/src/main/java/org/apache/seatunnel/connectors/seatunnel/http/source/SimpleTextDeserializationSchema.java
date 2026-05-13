@@ -31,6 +31,7 @@ public class SimpleTextDeserializationSchema implements DeserializationSchema<Se
 
     @Override
     public SeaTunnelRow deserialize(byte[] message) {
+        Objects.requireNonNull(message, "message cannot be null");
         return new SeaTunnelRow(new Object[] {new String(message)});
     }
 

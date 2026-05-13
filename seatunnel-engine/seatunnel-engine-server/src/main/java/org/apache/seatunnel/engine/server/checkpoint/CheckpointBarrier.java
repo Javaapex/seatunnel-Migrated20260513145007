@@ -67,7 +67,8 @@ public class CheckpointBarrier implements Barrier, Serializable {
     }
 
     @Override
-    public boolean prepareClose() {
+    public boolean prepareClose(TaskLocation task) {
+        Objects.requireNonNull(task, "task cannot be null");
         return checkpointType.isFinalCheckpoint();
     }
 
@@ -91,6 +92,7 @@ public class CheckpointBarrier implements Barrier, Serializable {
 
     @Override
     public boolean equals(Object other) {
+        Objects.requireNonNull(other, "other cannot be null");
         if (other == this) {
             return true;
         } else if (other == null || other.getClass() != CheckpointBarrier.class) {

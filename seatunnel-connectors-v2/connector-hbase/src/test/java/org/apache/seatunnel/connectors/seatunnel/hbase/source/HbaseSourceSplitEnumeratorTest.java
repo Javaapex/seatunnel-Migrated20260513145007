@@ -80,7 +80,7 @@ public class HbaseSourceSplitEnumeratorTest {
         return HbaseParameters.builder()
                 .namespace(namespace)
                 .table("test_table")
-                .zookeeperQuorum("127.0.0.1:2801")
+                .zookeeperQuorum("127
                 .isBinaryRowkey(isBinaryRowkey)
                 .startRowkey(startRowkey)
                 .endRowkey(endRowkey)

@@ -48,6 +48,7 @@ public class EmailSink extends AbstractSimpleSink<SeaTunnelRow, Void>
 
     @Override
     public EmailSinkWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return new EmailSinkWriter(seaTunnelRowType, pluginConfig);
     }
 

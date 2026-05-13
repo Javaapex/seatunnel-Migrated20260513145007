@@ -24,11 +24,13 @@ public class DefaultConverter implements Converter<FieldVector> {
 
     @Override
     public Object convert(int rowIndex, FieldVector fieldVector) {
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         return fieldVector.isNull(rowIndex) ? null : fieldVector.getObject(rowIndex);
     }
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return false;
     }
 }

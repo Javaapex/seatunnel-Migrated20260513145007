@@ -37,7 +37,7 @@ public class SeaTunnelInputPartitionReader implements InputPartitionReader<Inter
         try {
             return partitionReader.next();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

@@ -33,6 +33,8 @@ import com.google.auto.service.AutoService;
 public class FtpFileCatalogFactory implements CatalogFactory {
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         HadoopFileSystemProxy fileSystemUtils =
                 new HadoopFileSystemProxy(FtpConf.buildWithConfig(options));
         return new FtpFileCatalog(

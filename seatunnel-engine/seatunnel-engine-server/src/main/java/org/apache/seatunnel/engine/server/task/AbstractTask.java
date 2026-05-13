@@ -69,6 +69,7 @@ public abstract class AbstractTask implements Task {
 
     @Override
     public void setTaskExecutionContext(TaskExecutionContext taskExecutionContext) {
+        Objects.requireNonNull(taskExecutionContext, "taskExecutionContext cannot be null");
         this.executionContext = taskExecutionContext;
     }
 

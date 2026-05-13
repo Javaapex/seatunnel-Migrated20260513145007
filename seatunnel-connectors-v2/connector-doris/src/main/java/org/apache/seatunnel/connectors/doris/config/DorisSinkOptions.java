@@ -43,7 +43,7 @@ public class DorisSinkOptions extends DorisBaseOptions {
     public static final Option<Integer> SINK_CHECK_INTERVAL =
             Options.key("sink.check-interval")
                     .intType()
-                    .defaultValue(10000)
+                    .defaultValue(10000
                     .withDescription("check exception with the interval while loading");
     public static final Option<Integer> SINK_MAX_RETRIES =
             Options.key("sink.max-retries")
@@ -53,7 +53,7 @@ public class DorisSinkOptions extends DorisBaseOptions {
     public static final Option<Integer> SINK_BUFFER_SIZE =
             Options.key("sink.buffer-size")
                     .intType()
-                    .defaultValue(256 * 1024)
+                    .defaultValue(256
                     .withDescription("the buffer size to cache data for stream load.");
     public static final Option<Integer> SINK_BUFFER_COUNT =
             Options.key("sink.buffer-count")

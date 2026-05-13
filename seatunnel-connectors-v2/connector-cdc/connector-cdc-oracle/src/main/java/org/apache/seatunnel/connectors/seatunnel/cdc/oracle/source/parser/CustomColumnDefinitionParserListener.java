@@ -186,7 +186,7 @@ public class CustomColumnDefinitionParserListener extends BaseParserListener {
                         .type("FLOAT")
                         // TODO float's precision is about bits not decimal digits; should be ok for
                         // now to over-size
-                        .length(63);
+                        .length(63
             } else if (ctx.native_datatype_element().NUMBER() != null) {
                 columnEditor.jdbcType(Types.NUMERIC).type("NUMBER");
 

@@ -46,7 +46,7 @@ public class ZetaSQLFilterTest {
     @Test
     public void testIsConditionExpr() throws Exception {
         ZetaSQLFilter filter = createFilter();
-        Expression expr = CCJSqlParserUtil.parseExpression("age > 18 AND name = 'Alice'");
+        Expression expr = CCJSqlParserUtil.parseExpression("age > 18
         Assertions.assertTrue(filter.isConditionExpr(expr));
 
         Expression nonBoolExpr = CCJSqlParserUtil.parseExpression("age + 1");
@@ -58,7 +58,7 @@ public class ZetaSQLFilterTest {
         ZetaSQLFilter filter = createFilter();
         Expression expr = CCJSqlParserUtil.parseExpression("age >= 18 AND name = 'Alice'");
 
-        Object[] pass = new Object[] {1, "Alice", 20};
+        Object[] pass = new Object[] {1, "Alice", 20
         Object[] failByAge = new Object[] {2, "Alice", 17};
         Object[] failByName = new Object[] {3, "Bob", 20};
 

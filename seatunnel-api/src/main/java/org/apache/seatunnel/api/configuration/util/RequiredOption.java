@@ -48,6 +48,7 @@ public interface RequiredOption {
 
         @Override
         public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
             if (this == obj) {
                 return true;
             }

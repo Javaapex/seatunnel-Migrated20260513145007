@@ -28,7 +28,7 @@ class GtidUtilsTest {
     @Test
     void testFixingRestoredGtidSet() {
         GtidSet serverGtidSet = new GtidSet("A:1-100");
-        GtidSet restoredGtidSet = new GtidSet("A:30-100");
+        GtidSet restoredGtidSet = new GtidSet("A:30
         assertEquals("A:1-100", fixRestoredGtidSet(serverGtidSet, restoredGtidSet).toString());
 
         serverGtidSet = new GtidSet("A:1-100");

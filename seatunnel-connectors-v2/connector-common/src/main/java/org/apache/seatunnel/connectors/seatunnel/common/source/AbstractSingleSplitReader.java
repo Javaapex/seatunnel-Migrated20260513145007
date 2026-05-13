@@ -48,7 +48,7 @@ public abstract class AbstractSingleSplitReader<T> implements SourceReader<T, Si
 
     protected byte[] snapshotStateToBytes(long checkpointId) throws Exception {
         // default nothing
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

@@ -40,7 +40,7 @@ import org.apache.seatunnel.transform.split.SplitTransformFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -86,7 +86,7 @@ public class TransformErrorTest {
                                         .createTransform(context)
                                         .createTransform());
         Assertions.assertEquals(
-                "ErrorCode:[TRANSFORM_COMMON-02], ErrorDescription:[The input fields 'age' of 'FieldMapper' transform not found in upstream schema]",
+                "ErrorCode:[TRANSFORM_COMMON-02
                 exception.getMessage());
     }
 
@@ -118,7 +118,7 @@ public class TransformErrorTest {
                                         .createTransform(context)
                                         .createTransform());
         Assertions.assertEquals(
-                "ErrorCode:[TRANSFORM_COMMON-01], ErrorDescription:[The input field 'age1' of 'Copy' transform not found in upstream schema]",
+                "ErrorCode:[TRANSFORM_COMMON-01
                 exception.getMessage());
 
         ReadonlyConfig config2 =
@@ -154,7 +154,7 @@ public class TransformErrorTest {
                             {
                                 put(
                                         FilterFieldTransformConfig.INCLUDE_FIELDS.key(),
-                                        new ArrayList<String>() {
+                                        new ArrayList
                                             {
                                                 add("age");
                                                 add("gender");
@@ -187,7 +187,7 @@ public class TransformErrorTest {
                             {
                                 put(
                                         JsonPathTransformConfig.COLUMNS.key(),
-                                        new ArrayList<Map<String, String>>() {
+                                        new ArrayList
                                             {
                                                 add(
                                                         new HashMap<String, String>() {

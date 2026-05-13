@@ -45,6 +45,7 @@ public class CompletableFuture<T> extends java.util.concurrent.CompletableFuture
 
                         @Override
                         public Thread newThread(Runnable r) {
+        Objects.requireNonNull(r, "r cannot be null");
                             Thread thread =
                                     new Thread(
                                             r,
@@ -77,6 +78,7 @@ public class CompletableFuture<T> extends java.util.concurrent.CompletableFuture
     }
 
     public boolean complete(T value) {
+        Objects.requireNonNull(value, "value cannot be null");
         return super.complete(value);
     }
 
@@ -140,6 +142,7 @@ public class CompletableFuture<T> extends java.util.concurrent.CompletableFuture
     }
 
     public boolean completeExceptionally(Throwable ex) {
+        Objects.requireNonNull(ex, "ex cannot be null");
         return super.completeExceptionally(ex);
     }
 

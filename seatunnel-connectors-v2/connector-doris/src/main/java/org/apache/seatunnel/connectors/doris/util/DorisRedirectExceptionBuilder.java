@@ -28,7 +28,7 @@ public final class DorisRedirectExceptionBuilder {
             boolean enable2PC,
             String requestStage) {
         return String.format(
-                "stream load redirect not followed: HTTP/1.1 307 Temporary Redirect, "
+                "stream load redirect not followed: HTTP/1.1 307
                         + "request=%s, Location=%s, direct_to_be=%s, 2pc=%s, stage=%s. "
                         + "Please check BE reachability, FE load, and consider benodes + direct_to_be=true when FE redirect is unstable.",
                 requestUrl,

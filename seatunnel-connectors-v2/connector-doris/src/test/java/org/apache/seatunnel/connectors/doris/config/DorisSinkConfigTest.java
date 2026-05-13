@@ -67,7 +67,7 @@ public class DorisSinkConfigTest {
                         new HashMap<String, Object>() {
                             {
                                 put("direct_to_be", false);
-                                put("benodes", "be1:8040,be2:8040");
+                                put("benodes", "be1:8040
                             }
                         });
 

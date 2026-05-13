@@ -44,6 +44,9 @@ public class SubscriptionStartCursor implements StartCursor {
 
     public void ensureSubscription(
             String subscription, TopicPartition partition, PulsarAdmin pulsarAdmin) {
+        Objects.requireNonNull(pulsarAdmin, "pulsarAdmin cannot be null");
+        Objects.requireNonNull(partition, "partition cannot be null");
+        Objects.requireNonNull(subscription, "subscription cannot be null");
         try {
             if (pulsarAdmin
                     .topics()

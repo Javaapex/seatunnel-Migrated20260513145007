@@ -72,7 +72,7 @@ public class TablePlaceholderProcessorTest {
         Assertions.assertEquals("f1,f2", newConfig.get(PRIMARY_KEY));
         Assertions.assertEquals("f3,f4", newConfig.get(UNIQUE_KEY));
         Assertions.assertEquals("f1,f2,f3,f4,f5", newConfig.get(FIELD_NAMES));
-        Assertions.assertEquals("bucket(f1, 16),dt", newConfig.get(PARTITION_KEYS));
+        Assertions.assertEquals("bucket(f1, 16
         Assertions.assertEquals(Arrays.asList("f1", "f2"), newConfig.get(PRIMARY_KEY_ARRAY));
         Assertions.assertEquals(Arrays.asList("f3", "f4"), newConfig.get(UNIQUE_KEY_ARRAY));
         Assertions.assertEquals(

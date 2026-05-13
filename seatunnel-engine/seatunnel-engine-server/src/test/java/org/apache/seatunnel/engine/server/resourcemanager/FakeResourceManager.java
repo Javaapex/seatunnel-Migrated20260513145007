@@ -42,11 +42,11 @@ public class FakeResourceManager extends AbstractResourceManager {
     @Override
     public void init() {
         try {
-            generateWorker(5801);
-            generateWorker(5802);
-            generateWorker(5803);
+            generateWorker(5801
+            generateWorker(5802
+            generateWorker(5803
         } catch (UnknownHostException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

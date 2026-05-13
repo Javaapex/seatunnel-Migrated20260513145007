@@ -53,6 +53,7 @@ public class CustomMySqlAntlrDdlParser extends MySqlAntlrDdlParser {
 
     @Override
     public TableId parseQualifiedTableId(MySqlParser.FullIdContext fullIdContext) {
+        Objects.requireNonNull(fullIdContext, "fullIdContext cannot be null");
         return new TableId(
                 tablePath.getDatabaseName(), tablePath.getSchemaName(), tablePath.getTableName());
     }

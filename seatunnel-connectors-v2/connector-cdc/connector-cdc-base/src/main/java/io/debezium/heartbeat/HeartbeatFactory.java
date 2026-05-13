@@ -30,7 +30,7 @@ import java.time.Duration;
  * Copied from Debezium 1.9.8.Final. A factory for creating the appropriate {@link Heartbeat}
  * implementation based on the connector type and its configured properties.
  *
- * <p>Line 66~91: If heartbeatInterval is zero, then set it 5000(Come from
+ * <p>Line 66
  * https://github.com/apache/seatunnel/pull/6554/files#diff-3f5146dd3b9e6ed097d4dd3a08a3d0575ac8d139230f74c111b30e163c354cdc)
  */
 public class HeartbeatFactory<T extends DataCollectionId> {

@@ -78,7 +78,7 @@ public class HbaseSinkWriterTypeConvertTest {
                 new SeaTunnelRow(
                         new Object[] {
                             "row1",
-                            new BigDecimal("999999.90"),
+                            new BigDecimal("999999
                             LocalDate.parse("2012-12-21"),
                             LocalTime.parse("12:34:56"),
                             LocalDateTime.parse("2012-12-21T12:34:56")

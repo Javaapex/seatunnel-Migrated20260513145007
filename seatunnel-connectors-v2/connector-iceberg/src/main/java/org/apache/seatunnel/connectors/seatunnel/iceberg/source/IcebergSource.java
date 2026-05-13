@@ -118,6 +118,7 @@ public class IcebergSource
 
     @Override
     public void setJobContext(JobContext jobContext) {
+        Objects.requireNonNull(jobContext, "jobContext cannot be null");
         this.jobContext = jobContext;
     }
 

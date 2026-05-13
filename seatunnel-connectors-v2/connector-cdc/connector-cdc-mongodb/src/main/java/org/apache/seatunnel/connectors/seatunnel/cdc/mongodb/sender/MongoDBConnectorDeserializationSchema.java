@@ -183,7 +183,7 @@ public class MongoDBConnectorDeserializationSchema
         return OperationType.fromString(value.getString("operationType"));
     }
 
-    // TODO:The dynamic schema will be completed based on this method later.
+
     private void emit(
             SourceRecord inRecord,
             SeaTunnelRow physicalRow,

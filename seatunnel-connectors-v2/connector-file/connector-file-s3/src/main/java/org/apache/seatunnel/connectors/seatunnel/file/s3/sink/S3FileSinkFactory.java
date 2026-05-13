@@ -125,6 +125,7 @@ public class S3FileSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         final CatalogTable catalogTable = context.getCatalogTable();
         final ReadonlyConfig finalConfig = context.getOptions();
         return () -> new S3FileSink(catalogTable, finalConfig);

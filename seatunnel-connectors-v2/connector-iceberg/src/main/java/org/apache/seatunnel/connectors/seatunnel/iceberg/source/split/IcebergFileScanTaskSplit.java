@@ -45,7 +45,7 @@ public class IcebergFileScanTaskSplit implements SourceSplit {
         this(tablePath, task, 0);
     }
 
-    // TODO: Waiting for old version migration to complete before remove
+
     @Deprecated
     public IcebergFileScanTaskSplit(@NonNull FileScanTask task) {
         this(null, task, 0);

@@ -34,6 +34,7 @@ public class FloatInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return "Float32".equals(fieldType);
     }
 }

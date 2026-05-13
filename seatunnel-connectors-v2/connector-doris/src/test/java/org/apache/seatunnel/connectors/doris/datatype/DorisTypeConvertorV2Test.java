@@ -171,7 +171,7 @@ public class DorisTypeConvertorV2Test {
                         .build();
         Column column = DorisTypeConverterV2.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(20, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(20
         Assertions.assertEquals(20, column.getColumnLength());
         Assertions.assertEquals(0, column.getScale());
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
@@ -225,7 +225,7 @@ public class DorisTypeConvertorV2Test {
         typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("decimalv3(36,2)")
+                        .columnType("decimalv3(36
                         .dataType("decimal")
                         .precision(38L)
                         .scale(2)

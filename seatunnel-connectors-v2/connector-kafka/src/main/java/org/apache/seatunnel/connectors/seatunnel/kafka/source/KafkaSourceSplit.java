@@ -70,6 +70,7 @@ public class KafkaSourceSplit implements SourceSplit {
     }
 
     public void setTopicPartition(TopicPartition topicPartition) {
+        Objects.requireNonNull(topicPartition, "topicPartition cannot be null");
         this.topicPartition = topicPartition;
     }
 
@@ -78,6 +79,7 @@ public class KafkaSourceSplit implements SourceSplit {
     }
 
     public void setTablePath(TablePath tablePath) {
+        Objects.requireNonNull(tablePath, "tablePath cannot be null");
         this.tablePath = tablePath;
     }
 
@@ -88,6 +90,7 @@ public class KafkaSourceSplit implements SourceSplit {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) {
             return true;
         }

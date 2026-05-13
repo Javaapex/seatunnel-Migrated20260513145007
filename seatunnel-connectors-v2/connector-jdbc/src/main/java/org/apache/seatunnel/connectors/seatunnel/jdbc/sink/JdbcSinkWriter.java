@@ -84,7 +84,7 @@ public class JdbcSinkWriter extends AbstractJdbcSinkWriter<ConnectionPoolManager
                     jdbcSinkConfig.getJdbcConnectionConfig().getDriverName(),
                     e);
         }
-        ds.setIdleTimeout(30 * 1000);
+        ds.setIdleTimeout(30
         ds.setMaximumPoolSize(queueSize);
         ds.setJdbcUrl(jdbcSinkConfig.getJdbcConnectionConfig().getUrl());
         ds.setDriverClassName(jdbcSinkConfig.getJdbcConnectionConfig().getDriverName());
@@ -103,6 +103,7 @@ public class JdbcSinkWriter extends AbstractJdbcSinkWriter<ConnectionPoolManager
     public void setMultiTableResourceManager(
             MultiTableResourceManager<ConnectionPoolManager> multiTableResourceManager,
             int queueIndex) {
+        Objects.requireNonNull(multiTableResourceManager, "multiTableResourceManager cannot be null");
         connectionProvider.closeConnection();
         if (this.dialect.dialectName().equals(DatabaseIdentifier.DSQL)) {
             this.connectionProvider =

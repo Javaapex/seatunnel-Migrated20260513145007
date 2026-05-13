@@ -60,6 +60,7 @@ public abstract class Offset implements Comparable<Offset>, Serializable {
     }
 
     public boolean isAtOrBefore(Offset that) {
+        Objects.requireNonNull(that, "that cannot be null");
         return this.compareTo(that) <= 0;
     }
 
@@ -82,6 +83,7 @@ public abstract class Offset implements Comparable<Offset>, Serializable {
 
     @Override
     public boolean equals(Object o) {
+        Objects.requireNonNull(o, "o cannot be null");
         if (this == o) {
             return true;
         }

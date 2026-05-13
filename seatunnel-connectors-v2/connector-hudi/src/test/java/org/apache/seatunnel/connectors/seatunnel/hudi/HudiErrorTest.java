@@ -29,7 +29,7 @@ public class HudiErrorTest {
     void testHudiError() {
         // TODO test HudiError on hudi e2e after hudi e2e is ready
         SeaTunnelRuntimeException exception = HudiError.cannotFindParquetFile("test.table1");
-        Assertions.assertEquals("HUDI-01", exception.getSeaTunnelErrorCode().getCode());
+        Assertions.assertEquals("HUDI-01
         Assertions.assertEquals(
                 "ErrorCode:[HUDI-01], ErrorDescription:[Hudi connector can not find parquet file in table path 'test.table1', please check!]",
                 exception.getMessage());

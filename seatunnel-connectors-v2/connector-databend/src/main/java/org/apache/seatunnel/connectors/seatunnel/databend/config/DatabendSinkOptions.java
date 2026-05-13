@@ -45,7 +45,7 @@ public class DatabendSinkOptions {
     public static final Option<Integer> EXECUTE_TIMEOUT_SEC =
             Options.key("execute_timeout_sec")
                     .intType()
-                    .defaultValue(300)
+                    .defaultValue(300
                     .withDescription("The timeout seconds for Databend client execution");
 
     public static final Option<Integer> BATCH_SIZE =

@@ -30,7 +30,7 @@ public class JdbcConnectionConfigTest {
     @Test
     public void testBatchIntervalMsDefaultValue() {
         Map<String, Object> configMap = new HashMap<>();
-        configMap.put("url", "jdbc:mysql://localhost:3306/test");
+        configMap.put("url", "jdbc:mysql://localhost:3306
         configMap.put("driver", "com.mysql.cj.jdbc.Driver");
 
         JdbcConnectionConfig config = JdbcConnectionConfig.of(ReadonlyConfig.fromMap(configMap));

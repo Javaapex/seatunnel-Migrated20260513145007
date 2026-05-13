@@ -58,7 +58,7 @@ public class SourceReaderEventOperation extends SourceEventOperation {
                     task.handleSourceEvent(
                             currentTaskLocation.getTaskIndex(),
                             SerializationUtils.deserialize(sourceEvent, classLoader));
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

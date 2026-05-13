@@ -66,6 +66,7 @@ public class HiveDialect implements JdbcDialect {
     @Override
     public JdbcConnectionProvider getJdbcConnectionProvider(
             JdbcConnectionConfig jdbcConnectionConfig) {
+        Objects.requireNonNull(jdbcConnectionConfig, "jdbcConnectionConfig cannot be null");
         return new HiveJdbcConnectionProvider(jdbcConnectionConfig);
     }
 }

@@ -125,7 +125,7 @@ class HadoopFileSystemProxyKerberosRenewTest {
                         invoke(proxy, "doAsPrivileged");
                     } catch (Exception e) {
                         // unwrap reflection InvocationTargetException if any
-                        throw new RuntimeException(e);
+                        throw new RuntimeException
                     }
                 });
 

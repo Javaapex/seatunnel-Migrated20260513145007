@@ -71,11 +71,13 @@ public class RocketMqNoTransactionSender implements RocketMqProducerSender {
                         new SendCallback() {
                             @Override
                             public void onSuccess(SendResult sendResult) {
+        Objects.requireNonNull(sendResult, "sendResult cannot be null");
                                 // No-op
                             }
 
                             @Override
                             public void onException(Throwable e) {
+        Objects.requireNonNull(e, "e cannot be null");
                                 log.error("Failed to send data to rocketmq", e);
                             }
                         };

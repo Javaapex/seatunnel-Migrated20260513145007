@@ -27,6 +27,7 @@ public class GithubSourceParameter extends HttpParameter {
 
     @Override
     public void buildWithConfig(ReadonlyConfig pluginConfig) {
+        Objects.requireNonNull(pluginConfig, "pluginConfig cannot be null");
         super.buildWithConfig(pluginConfig);
         headers = Optional.ofNullable(getHeaders()).orElse(new HashMap<>());
 

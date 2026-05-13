@@ -25,7 +25,7 @@ public class AmazonDynamoDBSinkOptions extends AmazonDynamoDBBaseOptions {
     public static final Option<Integer> BATCH_SIZE =
             Options.key("batch_size")
                     .intType()
-                    .defaultValue(25)
+                    .defaultValue(25
                     .withDescription("The batch size of Amazon DynamoDB");
 
     public static final Option<Integer> MAX_RETRIES =

@@ -152,7 +152,7 @@ public class Db2TypeConverterTest {
                         .build();
         Column column = DB2TypeConverter.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(31, 1), column.getDataType());
+        Assertions.assertEquals(new DecimalType(31
         Assertions.assertEquals(31, column.getColumnLength());
         Assertions.assertEquals(1, column.getScale());
         Assertions.assertEquals(

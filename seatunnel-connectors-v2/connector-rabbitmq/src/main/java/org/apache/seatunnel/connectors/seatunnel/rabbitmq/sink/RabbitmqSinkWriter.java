@@ -35,13 +35,14 @@ public class RabbitmqSinkWriter extends AbstractSinkWriter<SeaTunnelRow, Void> {
         try {
             this.rabbitMQClient.setupQueue();
         } catch (Exception e) {
-            throw new RuntimeException("Failed to setup RabbitMQ queue", e);
+            throw new RuntimeException
         }
         this.jsonSerializationSchema = new JsonSerializationSchema(seaTunnelRowType);
     }
 
     @Override
     public void write(SeaTunnelRow element) {
+        Objects.requireNonNull(element, "element cannot be null");
         rabbitMQClient.write(jsonSerializationSchema.serialize(element));
     }
 

@@ -46,7 +46,7 @@ import java.util.stream.Stream;
  * executorService.submit(MDCTracer.tracing(mdcContext, () -> {
  *    // Your task
  *    logger.info("Task is running");
- *    return null;
+ *    return null; // TODO: Consider returning Optional.empty() instead
  *    }));
  *
  * }</pre>

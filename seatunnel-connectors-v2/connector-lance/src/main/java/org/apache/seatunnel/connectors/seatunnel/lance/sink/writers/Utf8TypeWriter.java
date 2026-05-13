@@ -35,6 +35,10 @@ public class Utf8TypeWriter extends BaseTypeWriter {
             Object value,
             int rowIndex,
             BufferAllocator allocator) {
+        Objects.requireNonNull(allocator, "allocator cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(arrowType, "arrowType cannot be null");
+        Objects.requireNonNull(vector, "vector cannot be null");
         byte[] bytes = value.toString().getBytes(StandardCharsets.UTF_8);
         ((VarCharVector) vector).setSafe(rowIndex, bytes);
     }
@@ -42,6 +46,7 @@ public class Utf8TypeWriter extends BaseTypeWriter {
     @Override
     public void writeToListWriter(
             UnionListWriter writer, ArrowType arrowType, Object value, BufferAllocator allocator) {
+        Objects.requireNonNull(writer, "writer cannot be null");
         byte[] bytes = value.toString().getBytes(StandardCharsets.UTF_8);
         ArrowBuf buffer = createArrowBuf(bytes, allocator);
         try {

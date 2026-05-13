@@ -86,7 +86,7 @@ public abstract class BaseChangeStreamTableSourceFactory implements ChangeStream
                 return checkpointTableStruct;
             }
             if (incrementalSplit.getCheckpointDataType() != null) {
-                // TODO: Waiting for remove of compatible logic
+
                 List<CatalogTable> checkpointDataTypeStruct =
                         CatalogTableUtil.convertDataTypeToCatalogTables(
                                 incrementalSplit.getCheckpointDataType(), "default.default");

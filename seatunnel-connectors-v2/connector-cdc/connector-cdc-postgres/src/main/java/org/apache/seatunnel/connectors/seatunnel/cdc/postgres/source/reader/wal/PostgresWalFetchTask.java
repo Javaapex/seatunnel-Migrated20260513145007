@@ -76,6 +76,7 @@ public class PostgresWalFetchTask implements FetchTask<SourceSplitBase> {
     }
 
     public void commitCurrentOffset(LsnOffset offset) {
+        Objects.requireNonNull(offset, "offset cannot be null");
         if (streamingChangeEventSource != null && offset != null) {
 
             // only extracting and storing the lsn of the last commit

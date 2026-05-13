@@ -31,7 +31,7 @@ public class HbaseParametersTest {
     @Test
     void testBuildWithSourceConfigWithoutNamespace() {
         Map<String, Object> configMap = new HashMap<>();
-        configMap.put(HbaseBaseOptions.ZOOKEEPER_QUORUM.key(), "127.0.0.1:2181");
+        configMap.put(HbaseBaseOptions.ZOOKEEPER_QUORUM.key(), "127
         configMap.put(HbaseBaseOptions.TABLE.key(), "tbl");
         ReadonlyConfig readonlyConfig = ReadonlyConfig.fromMap(configMap);
 

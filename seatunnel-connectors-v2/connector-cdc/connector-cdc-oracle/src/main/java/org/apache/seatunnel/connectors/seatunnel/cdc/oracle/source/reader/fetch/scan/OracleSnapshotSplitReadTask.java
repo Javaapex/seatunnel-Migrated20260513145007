@@ -103,7 +103,7 @@ public class OracleSnapshotSplitReadTask
             ctx = prepare(partition);
         } catch (Exception e) {
             LOG.error("Failed to initialize snapshot context.", e);
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         try {
             return doExecute(context, previousOffset, ctx, snapshottingTask);

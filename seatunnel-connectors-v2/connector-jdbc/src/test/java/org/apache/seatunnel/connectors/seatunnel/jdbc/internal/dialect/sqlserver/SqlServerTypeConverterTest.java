@@ -233,7 +233,7 @@ public class SqlServerTypeConverterTest {
                         .build();
         Column column = SqlServerTypeConverter.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(38, 2), column.getDataType());
+        Assertions.assertEquals(new DecimalType(38
         Assertions.assertEquals(38, column.getColumnLength());
         Assertions.assertEquals(2, column.getScale());
         Assertions.assertEquals("DECIMAL(38,2)", column.getSourceType());

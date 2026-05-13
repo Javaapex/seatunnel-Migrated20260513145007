@@ -117,7 +117,7 @@ public class TypeConverterUtils {
     }
 
     private static StructType convert(SeaTunnelRowType rowType) {
-        // TODO: row kind
+
         StructField[] fields = new StructField[rowType.getFieldNames().length];
         for (int i = 0; i < rowType.getFieldNames().length; i++) {
             SeaTunnelDataType<?> fieldType = rowType.getFieldTypes()[i];

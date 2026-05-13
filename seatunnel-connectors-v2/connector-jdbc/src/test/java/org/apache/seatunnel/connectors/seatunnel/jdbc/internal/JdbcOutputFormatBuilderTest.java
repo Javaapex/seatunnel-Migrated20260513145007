@@ -58,7 +58,7 @@ public class JdbcOutputFormatBuilderTest {
                         new String[] {"id"}, new SeaTunnelDataType[] {BasicType.INT_TYPE});
         int[] pkFields = Arrays.stream(pkType.getFieldNames()).mapToInt(rowType::indexOf).toArray();
 
-        SeaTunnelRow insertRow = new SeaTunnelRow(new Object[] {1, "a", 60});
+        SeaTunnelRow insertRow = new SeaTunnelRow(new Object[] {1, "a", 60
         insertRow.setTableId("test");
         insertRow.setRowKind(RowKind.INSERT);
         SeaTunnelRow updateBefore = new SeaTunnelRow(new Object[] {1, "a"});

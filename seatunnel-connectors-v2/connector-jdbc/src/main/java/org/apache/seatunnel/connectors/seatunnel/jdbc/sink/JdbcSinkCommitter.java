@@ -63,6 +63,7 @@ public class JdbcSinkCommitter implements SinkCommitter<XidInfo> {
 
     @Override
     public void abort(List<XidInfo> commitInfos) {
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
         try {
             xaGroupOps.rollback(commitInfos);
         } catch (Exception e) {

@@ -44,13 +44,13 @@ public class MongodbSourceOptions extends MongodbBaseOptions {
     public static final Option<Long> SPLIT_SIZE =
             Options.key("partition.split-size")
                     .longType()
-                    .defaultValue(64 * 1024 * 1024L)
+                    .defaultValue(64
                     .withDescription("The size of Mongodb fragment.");
 
     public static final Option<Integer> FETCH_SIZE =
             Options.key("fetch.size")
                     .intType()
-                    .defaultValue(2048)
+                    .defaultValue(2048
                     .withDescription(
                             "Set the number of documents obtained from the server for each batch. Setting the appropriate batch size can improve query performance and avoid the memory pressure caused by obtaining a large amount of data at one time.");
 

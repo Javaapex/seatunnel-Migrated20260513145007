@@ -36,6 +36,7 @@ public class NeverStopCursor implements StopCursor {
 
     @Override
     public boolean shouldStop(Message<?> message) {
+        Objects.requireNonNull(message, "message cannot be null");
         return false;
     }
 

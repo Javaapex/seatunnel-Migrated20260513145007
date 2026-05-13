@@ -32,6 +32,7 @@ public class TimestampStopCursor implements StopCursor {
 
     @Override
     public boolean shouldStop(Message<?> message) {
+        Objects.requireNonNull(message, "message cannot be null");
         return message.getEventTime() >= timestamp;
     }
 

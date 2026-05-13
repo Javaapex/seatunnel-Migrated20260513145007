@@ -36,11 +36,14 @@ public class MySqlDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:mysql:");
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(@Nonnull String compatibleMode, String fieldIde) {
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         return new MysqlDialect();
     }
 

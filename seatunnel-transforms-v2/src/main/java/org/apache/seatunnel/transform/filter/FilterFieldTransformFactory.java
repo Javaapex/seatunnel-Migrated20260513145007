@@ -48,6 +48,7 @@ public class FilterFieldTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new FilterFieldMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

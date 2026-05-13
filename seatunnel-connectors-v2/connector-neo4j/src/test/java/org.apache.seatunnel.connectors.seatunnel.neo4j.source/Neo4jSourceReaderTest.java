@@ -97,7 +97,7 @@ class Neo4jSourceReaderTest {
 
         assertThrows(
                 Neo4jConnectorException.class,
-                () -> Neo4jSourceReader.convertType(BasicType.SHORT_TYPE, new IntegerValue(256)));
+                () -> Neo4jSourceReader.convertType(BasicType.SHORT_TYPE, new IntegerValue(256
         assertThrows(
                 LossyCoercion.class,
                 () ->

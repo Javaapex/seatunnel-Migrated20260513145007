@@ -31,12 +31,12 @@ public interface SensorsDataSDKSinkOptions extends SensorsDataOptions {
             Options.key("server_url")
                     .stringType()
                     .noDefaultValue()
-                    .withDescription("Format：https://{ip}:8106/sa?project={project}");
+                    .withDescription("Format：https://{ip}:8106
 
     Option<Integer> BULK_SIZE =
             Options.key("bulk_size")
                     .intType()
-                    .defaultValue(50)
+                    .defaultValue(50
                     .withDescription(
                             "Threshold for triggering flush operation. When the memory cache queue reaches this value, "
                                     + "the data in the cache will be batch uploaded.");

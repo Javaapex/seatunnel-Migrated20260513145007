@@ -49,6 +49,7 @@ public class TableRenameTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new TableRenameMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

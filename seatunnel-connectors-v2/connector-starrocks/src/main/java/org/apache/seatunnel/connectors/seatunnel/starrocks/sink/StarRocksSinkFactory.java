@@ -81,6 +81,7 @@ public class StarRocksSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CatalogTable catalogTable = context.getCatalogTable();
         SinkConfig sinkConfig = SinkConfig.of(context.getOptions());
         if (StringUtils.isBlank(sinkConfig.getTable())) {

@@ -30,7 +30,10 @@ import java.util.stream.Collectors;
 @Slf4j
 public class StructConverter implements Converter<StructVector> {
     @Override
-    public Object convert(int rowIndex, StructVector fieldVector) {
+    public Object convert(
+            int rowIndex, StructVector fieldVector, Map<String, Function> genericsConverters) {
+        Objects.requireNonNull(genericsConverters, "genericsConverters cannot be null");
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         return fieldVector.isNull(rowIndex) ? null : fieldVector.getObject(rowIndex);
     }
 
@@ -56,6 +59,7 @@ public class StructConverter implements Converter<StructVector> {
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.STRUCT == type;
     }
 }

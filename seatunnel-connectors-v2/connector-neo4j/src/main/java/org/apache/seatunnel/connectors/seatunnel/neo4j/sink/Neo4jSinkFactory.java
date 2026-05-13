@@ -54,6 +54,7 @@ public class Neo4jSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         Neo4jSinkQueryInfo neo4jSinkQueryInfo =
                 new Neo4jSinkQueryInfo(context.getOptions().toConfig());
         return () -> new Neo4jSink(context.getCatalogTable(), neo4jSinkQueryInfo);

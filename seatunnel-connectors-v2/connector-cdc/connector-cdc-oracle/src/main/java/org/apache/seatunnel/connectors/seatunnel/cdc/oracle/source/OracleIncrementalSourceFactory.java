@@ -119,6 +119,7 @@ public class OracleIncrementalSourceFactory extends BaseChangeStreamTableSourceF
             try {
                 Class.forName("oracle.jdbc.OracleDriver");
             } catch (Exception e) {
+
                 log.warn("Failed to load JDBC driver {}", "oracle.jdbc.OracleDriver", e);
             }
             List<CatalogTable> catalogTables =

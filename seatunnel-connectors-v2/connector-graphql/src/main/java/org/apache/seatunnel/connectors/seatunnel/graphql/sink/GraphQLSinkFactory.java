@@ -36,6 +36,7 @@ public class GraphQLSinkFactory extends HttpSinkFactory {
     }
 
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CatalogTable catalogTable = context.getCatalogTable();
         return () -> new GraphQLSink(context.getOptions(), catalogTable);
     }

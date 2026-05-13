@@ -52,6 +52,7 @@ public class InternalRowCollector implements Collector<SeaTunnelRow> {
 
     @Override
     public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
         try {
             synchronized (checkpointLock) {
                 flowControlGate.audit(record);
@@ -60,7 +61,7 @@ public class InternalRowCollector implements Collector<SeaTunnelRow> {
             collectTotalCount.incrementAndGet();
             emptyThisPollNext = false;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

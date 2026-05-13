@@ -137,6 +137,7 @@ public class ProtoStuffSerializer implements Serializer {
         }
 
         public void setObj(T obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
             this.obj = obj;
         }
     }

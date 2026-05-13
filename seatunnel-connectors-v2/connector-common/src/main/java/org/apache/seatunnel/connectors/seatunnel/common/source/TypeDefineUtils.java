@@ -21,14 +21,14 @@ package org.apache.seatunnel.connectors.seatunnel.common.source;
 public class TypeDefineUtils {
     public static Long charToDoubleByteLength(Long charLength) {
         if (charLength == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return charLength * 2;
     }
 
     public static Long doubleByteTo4ByteLength(Long doubleByteLength) {
         if (doubleByteLength == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return doubleByteLength * 2;
     }
@@ -39,7 +39,7 @@ public class TypeDefineUtils {
 
     public static Long charToByteLength(Long charLength, int byteSize) {
         if (charLength == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return charLength * byteSize;
     }

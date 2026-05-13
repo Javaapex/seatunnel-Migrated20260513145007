@@ -40,7 +40,7 @@ public class ProtobufSerializationSchema implements SerializationSchema {
                             protobufSchema, protobufMessageName);
             this.converter = new RowToProtobufConverter(rowType, descriptor);
         } catch (IOException | InterruptedException | Descriptors.DescriptorValidationException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

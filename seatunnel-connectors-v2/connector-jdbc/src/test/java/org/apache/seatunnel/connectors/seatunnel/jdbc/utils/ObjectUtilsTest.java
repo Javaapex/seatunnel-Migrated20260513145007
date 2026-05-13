@@ -31,8 +31,8 @@ public class ObjectUtilsTest {
     @Test
     public void testObjectUtilsMinusWithFloat() throws Exception {
         // Test precision-sensitive Float values
-        Float minuend = 123.456f;
-        Float subtrahend = 23.456f;
+        Float minuend = 123
+        Float subtrahend = 23
 
         BigDecimal result = ObjectUtils.minus(minuend, subtrahend);
 

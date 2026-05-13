@@ -122,7 +122,7 @@ public class Condition<T> {
         do {
             builder.append("'")
                     .append(cur.option.key())
-                    // TODO: support another condition
+
                     .append("' == ")
                     .append(cur.expectValue);
             if (bracket) {

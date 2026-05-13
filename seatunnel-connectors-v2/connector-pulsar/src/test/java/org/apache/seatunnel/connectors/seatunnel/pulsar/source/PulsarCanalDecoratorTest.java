@@ -39,7 +39,7 @@ public class PulsarCanalDecoratorTest {
     private static final String json =
             "{"
                     + "  \"id\": 3,\n"
-                    + "  \"message\": \"[{\\\"data\\\":[{\\\"isKey\\\":\\\"1\\\",\\\"isNull\\\":\\\"0\\\",\\\"index\\\":\\\"0\\\",\\\"mysqlType\\\":\\\"INTEGER\\\",\\\"columnName\\\":\\\"id\\\",\\\"columnValue\\\":\\\"109\\\",\\\"updated\\\":\\\"0\\\"},{\\\"isKey\\\":\\\"0\\\",\\\"isNull\\\":\\\"0\\\",\\\"index\\\":\\\"1\\\",\\\"mysqlType\\\":\\\"VARCHAR(255)\\\",\\\"columnName\\\":\\\"name\\\",\\\"columnValue\\\":\\\"spare tire\\\",\\\"updated\\\":\\\"0\\\"},{\\\"isKey\\\":\\\"0\\\",\\\"isNull\\\":\\\"0\\\",\\\"index\\\":\\\"2\\\",\\\"mysqlType\\\":\\\"VARCHAR(512)\\\",\\\"columnName\\\":\\\"description\\\",\\\"columnValue\\\":\\\"24 inch spare tire\\\",\\\"updated\\\":\\\"0\\\"},{\\\"isKey\\\":\\\"0\\\",\\\"isNull\\\":\\\"0\\\",\\\"index\\\":\\\"3\\\",\\\"mysqlType\\\":\\\"VARCHAR(512)\\\",\\\"columnName\\\":\\\"weight\\\",\\\"columnValue\\\":\\\"22.2\\\",\\\"updated\\\":\\\"0\\\"}],\\\"database\\\":\\\"canal_17yaa8a\\\",\\\"es\\\":1680412018000,\\\"id\\\":3,\\\"isDdl\\\":false,\\\"mysqlType\\\":null,\\\"old\\\":null,\\\"sql\\\":\\\"\\\",\\\"sqlType\\\":null,\\\"table\\\":\\\"products\\\",\\\"ts\\\":1680412018293,\\\"type\\\":\\\"DELETE\\\"}]\",\n"
+                    + "  \"message\": \"[{\\\"data\\\":[{\\\"isKey\\\":\\\"1\\\",\\\"isNull\\\":\\\"0\\\",\\\"index\\\":\\\"0\\\",\\\"mysqlType\\\":\\\"INTEGER\\\",\\\"columnName\\\":\\\"id\\\",\\\"columnValue\\\":\\\"109
                     + "  \"timestamp\": \"2023-04-02 05:06:58\""
                     + "}";
 
@@ -77,12 +77,13 @@ public class PulsarCanalDecoratorTest {
 
         @Override
         public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
             list.add(record);
         }
 
         @Override
         public Object getCheckpointLock() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

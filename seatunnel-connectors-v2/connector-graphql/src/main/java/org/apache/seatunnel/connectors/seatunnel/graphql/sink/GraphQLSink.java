@@ -48,6 +48,7 @@ public class GraphQLSink extends AbstractSimpleSink<SeaTunnelRow, Void>
 
     @Override
     public GraphQLSinkWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return new GraphQLSinkWriter(catalogTable.getSeaTunnelRowType(), graphQLSinkParameter);
     }
 

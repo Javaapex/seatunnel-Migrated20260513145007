@@ -45,6 +45,7 @@ public class RocketMqSourceSplit implements SourceSplit {
     }
 
     public void setMessageQueue(MessageQueue messageQueue) {
+        Objects.requireNonNull(messageQueue, "messageQueue cannot be null");
         this.messageQueue = messageQueue;
     }
 

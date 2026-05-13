@@ -48,6 +48,7 @@ public class ResourceProfile implements Serializable {
     }
 
     public ResourceProfile merge(ResourceProfile other) {
+        Objects.requireNonNull(other, "other cannot be null");
         CPU c = CPU.of(this.cpu.getCore() + other.getCpu().getCore());
         Memory m = Memory.of(this.heapMemory.getBytes() + other.heapMemory.getBytes());
         return new ResourceProfile(c, m);

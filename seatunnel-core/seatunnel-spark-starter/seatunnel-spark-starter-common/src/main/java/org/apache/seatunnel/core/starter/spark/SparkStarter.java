@@ -116,7 +116,7 @@ public class SparkStarter implements Starter {
                 new ArrayList<>(
                         Common.getThirdPartyJars(
                                 sparkConf.getOrDefault(EnvCommonOptions.JARS.key(), ""))));
-        // TODO: override job name in command args, because in spark cluster deploy mode
+
         // command-line arguments are read first
         // if user has not specified job with command line, the job name config in file will not
         // work

@@ -40,9 +40,9 @@ public class FakeResourceManagerForExternalExceptionTest extends AbstractResourc
     @Override
     public void init() {
         try {
-            generateWorker(5801);
+            generateWorker(5801
         } catch (UnknownHostException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

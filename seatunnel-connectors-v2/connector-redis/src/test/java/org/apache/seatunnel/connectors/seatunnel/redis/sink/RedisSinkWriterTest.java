@@ -77,7 +77,7 @@ public class RedisSinkWriterTest {
         redisSinkWriter = new RedisSinkWriter(rowType, mockRedisParameters);
 
         // create test data
-        SeaTunnelRow row = new SeaTunnelRow(new Object[] {1, "Alice", 25, "alice@test.com"});
+        SeaTunnelRow row = new SeaTunnelRow(new Object[] {1, "Alice", 25
         row.setRowKind(RowKind.INSERT);
 
         String customKey =

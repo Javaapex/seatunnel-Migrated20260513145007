@@ -103,7 +103,7 @@ public class ResourceUtils {
                     String.format(
                             "Job Resource not enough, jobId: %s, message: %s",
                             task.getTaskGroupLocation().getJobId(), ExceptionUtils.getMessage(e)));
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

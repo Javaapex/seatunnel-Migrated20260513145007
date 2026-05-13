@@ -32,6 +32,10 @@ public class ListTypeWriter extends BaseTypeWriter {
             Object value,
             int rowIndex,
             BufferAllocator allocator) {
+        Objects.requireNonNull(allocator, "allocator cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(arrowType, "arrowType cannot be null");
+        Objects.requireNonNull(vector, "vector cannot be null");
         throw new UnsupportedOperationException(
                 "List type should be handled via FragmentConverter.writeListToVector");
     }
@@ -39,6 +43,7 @@ public class ListTypeWriter extends BaseTypeWriter {
     @Override
     public void writeToListWriter(
             UnionListWriter writer, ArrowType arrowType, Object value, BufferAllocator allocator) {
+        Objects.requireNonNull(writer, "writer cannot be null");
         throw new UnsupportedOperationException("Nested list writing not yet implemented");
     }
 

@@ -69,6 +69,7 @@ public class InMemorySourceReader implements SourceReader<SeaTunnelRow, InMemory
 
     @Override
     public void addSplits(List<InMemorySourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceSplits.addAll(splits);
     }
 

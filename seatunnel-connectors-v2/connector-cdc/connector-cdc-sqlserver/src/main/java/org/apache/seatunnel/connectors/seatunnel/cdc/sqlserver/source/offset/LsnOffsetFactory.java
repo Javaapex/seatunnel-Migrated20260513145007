@@ -56,12 +56,15 @@ public class LsnOffsetFactory extends OffsetFactory {
         try (JdbcConnection jdbcConnection = dialect.openJdbcConnection(sourceConfig)) {
             return SqlServerUtils.currentLsn((SqlServerConnection) jdbcConnection);
         } catch (Exception e) {
-            throw new RuntimeException("Read the binlog offset error", e);
+            throw new RuntimeException
         }
     }
 
     @Override
-    public Offset specific(Map<String, String> offset) {
+    public Offset specific(String filename, Long position) {
+        Objects.requireNonNull(position, "position cannot be null");
+        Objects.requireNonNull(filename, "filename cannot be null");
+        Objects.requireNonNull(offset, "offset cannot be null");
         return LsnOffset.valueOf(offset.get(SourceInfo.COMMIT_LSN_KEY));
     }
 
@@ -79,7 +82,7 @@ public class LsnOffsetFactory extends OffsetFactory {
                     timestamp,
                     sourceConfig.getServerTimeZone());
         } catch (Exception e) {
-            throw new RuntimeException("Convert timestamp to LSN offset error", e);
+            throw new RuntimeException
         }
     }
 }

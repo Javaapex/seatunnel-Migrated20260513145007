@@ -33,6 +33,8 @@ import com.google.auto.service.AutoService;
 public class S3FileCatalogFactory implements CatalogFactory {
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         HadoopConf hadoopConf = S3HadoopConf.buildWithReadOnlyConfig(options);
         HadoopFileSystemProxy fileSystemUtils = new HadoopFileSystemProxy(hadoopConf);
         return new S3FileCatalog(fileSystemUtils, options.get(FileBaseSourceOptions.FILE_PATH));

@@ -21,7 +21,7 @@ import org.apache.seatunnel.api.metadata.exception.MetadataProviderException;
 
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
@@ -51,7 +51,7 @@ public final class MetadataProviderFactory {
         List<MetadataProvider> providers = loadProviders();
 
         MetadataProvider matchedProvider = null;
-        List<String> matchedKinds = new ArrayList<>();
+        List<String> matchedKinds = new ArrayList
 
         for (MetadataProvider provider : providers) {
             if (provider.kind().equalsIgnoreCase(kind)) {
@@ -72,7 +72,7 @@ public final class MetadataProviderFactory {
         }
 
         if (matchedProvider == null) {
-            List<String> availableKinds = new ArrayList<>();
+            List<String> availableKinds = new ArrayList
             for (MetadataProvider provider : providers) {
                 availableKinds.add(provider.kind());
             }
@@ -105,7 +105,7 @@ public final class MetadataProviderFactory {
     private static List<MetadataProvider> loadProviders() {
         try {
             ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-            List<MetadataProvider> providers = new ArrayList<>();
+            List<MetadataProvider> providers = new ArrayList
             ServiceLoader.load(MetadataProvider.class, classLoader)
                     .iterator()
                     .forEachRemaining(providers::add);

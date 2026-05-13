@@ -64,7 +64,7 @@ public class BarrierFlowOperation extends TaskOperation {
     @Override
     protected void readInternal(ObjectDataInput in) throws IOException {
         super.readInternal(in);
-        // TODO: support another barrier
+
         barrier = in.readObject();
     }
 
@@ -89,13 +89,14 @@ public class BarrierFlowOperation extends TaskOperation {
                                                     taskLocation);
                                             task.triggerBarrier(barrier);
                                         } catch (Exception e) {
+
                                             task.getExecutionContext()
                                                     .sendToMaster(
                                                             new CheckpointErrorReportOperation(
                                                                     taskLocation, e));
                                         }
                                     });
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

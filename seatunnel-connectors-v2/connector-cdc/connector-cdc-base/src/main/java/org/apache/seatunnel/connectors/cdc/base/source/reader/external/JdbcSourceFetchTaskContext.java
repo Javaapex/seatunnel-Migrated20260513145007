@@ -78,6 +78,7 @@ public abstract class JdbcSourceFetchTaskContext implements FetchTask.Context {
 
     @Override
     public TableId getTableId(SourceRecord record) {
+        Objects.requireNonNull(record, "record cannot be null");
         return SourceRecordUtils.getTableId(record);
     }
 
@@ -88,6 +89,8 @@ public abstract class JdbcSourceFetchTaskContext implements FetchTask.Context {
 
     @Override
     public boolean isRecordBetween(SourceRecord record, Object[] splitStart, Object[] splitEnd) {
+        Objects.requireNonNull(splitEnd, "splitEnd cannot be null");
+        Objects.requireNonNull(splitStart, "splitStart cannot be null");
         SeaTunnelRowType splitKeyType =
                 getSplitType(getDatabaseSchema().tableFor(getTableId(record)));
         Object[] key = SourceRecordUtils.getSplitKey(splitKeyType, record, getSchemaNameAdjuster());
@@ -97,6 +100,8 @@ public abstract class JdbcSourceFetchTaskContext implements FetchTask.Context {
     @Override
     public void rewriteOutputBuffer(
             Map<Struct, SourceRecord> outputBuffer, SourceRecord changeRecord) {
+        Objects.requireNonNull(changeRecord, "changeRecord cannot be null");
+        Objects.requireNonNull(outputBuffer, "outputBuffer cannot be null");
         Struct key = (Struct) changeRecord.key();
         Struct value = (Struct) changeRecord.value();
         if (value != null) {
@@ -167,7 +172,7 @@ public abstract class JdbcSourceFetchTaskContext implements FetchTask.Context {
     protected void registerDatabaseHistory(
             SourceSplitBase sourceSplitBase, JdbcConnection connection) {
         List<TableChanges.TableChange> engineHistory = new ArrayList<>();
-        // TODO: support save table schema
+
         if (sourceSplitBase instanceof SnapshotSplit) {
             SnapshotSplit snapshotSplit = (SnapshotSplit) sourceSplitBase;
             engineHistory.add(

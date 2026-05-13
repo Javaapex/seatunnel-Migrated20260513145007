@@ -89,6 +89,7 @@ public class FlinkSourceReaderContext implements SourceReader.Context {
 
     @Override
     public void sendSourceEventToEnumerator(SourceEvent sourceEvent) {
+        Objects.requireNonNull(sourceEvent, "sourceEvent cannot be null");
         readerContext.sendSourceEventToCoordinator(new SourceEventWrapper(sourceEvent));
     }
 
@@ -112,7 +113,7 @@ public class FlinkSourceReaderContext implements SourceReader.Context {
         } catch (Exception e) {
             // ignore
             log.warn("Get flink job id failed", e);
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

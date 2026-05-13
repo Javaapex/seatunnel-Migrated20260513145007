@@ -82,7 +82,7 @@ public abstract class AsyncOperation extends Operation implements IdentifiedData
                 Throwable ex = peel(e);
                 if (value instanceof Throwable && ex instanceof HazelcastSerializationException) {
                     // Sometimes exceptions are not serializable, for example on
-                    // https://github.com/hazelcast/hazelcast-jet/issues/1995.
+                    // https://github.com/hazelcast/hazelcast-jet/issues/1995
                     // When sending exception as a response and the serialization fails,
                     // the response will not be sent and the operation will hang.
                     // To prevent this from happening, replace the exception with
@@ -97,6 +97,7 @@ public abstract class AsyncOperation extends Operation implements IdentifiedData
 
     @Override
     public ExceptionAction onInvocationException(Throwable throwable) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
         return isRestartableException(throwable)
                 ? THROW_EXCEPTION
                 : super.onInvocationException(throwable);

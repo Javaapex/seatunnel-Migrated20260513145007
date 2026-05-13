@@ -37,7 +37,7 @@ public class SeaTunnelMicroBatchPartitionReader implements PartitionReader<Inter
         try {
             return partitionReader.next();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

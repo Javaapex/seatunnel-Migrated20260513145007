@@ -44,7 +44,7 @@ public class FileBaseOptions extends ConnectorCommonOptions {
             Options.key("encoding")
                     .stringType()
                     .defaultValue("UTF-8")
-                    .withDescription("The encoding of the file, e.g. UTF-8, ISO-8859-1....");
+                    .withDescription("The encoding of the file, e.g. UTF-8, ISO-8859
 
     public static final Option<Boolean> PARSE_PARTITION_FROM_PATH =
             Options.key("parse_partition_from_path")
@@ -162,7 +162,7 @@ public class FileBaseOptions extends ConnectorCommonOptions {
     public static final Option<Long> FILE_SPLIT_SIZE =
             Options.key("file_split_size")
                     .longType()
-                    .defaultValue(128 * 1024 * 1024L)
+                    .defaultValue(128
                     .withDescription(
                             "File split size in bytes when enable_file_split=true. Must be greater than 0. "
                                     + "For text-like formats, the split end will be aligned to the next row_delimiter. "

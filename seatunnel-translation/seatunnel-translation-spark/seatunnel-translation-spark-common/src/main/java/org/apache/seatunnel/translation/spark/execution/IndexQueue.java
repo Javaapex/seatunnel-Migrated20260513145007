@@ -37,6 +37,7 @@ public class IndexQueue<T> {
     }
 
     public void add(T t) {
+        Objects.requireNonNull(t, "t cannot be null");
         listIterator.add(t);
     }
 

@@ -28,7 +28,7 @@ import org.apache.seatunnel.connectors.seatunnel.jdbc.internal.JdbcInputFormat;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
@@ -84,11 +84,12 @@ public class JdbcSourceReader implements SourceReader<SeaTunnelRow, JdbcSourceSp
 
     @Override
     public List<JdbcSourceSplit> snapshotState(long checkpointId) throws Exception {
-        return new ArrayList<>(splits);
+        return new ArrayList
     }
 
     @Override
     public void addSplits(List<JdbcSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         this.splits.addAll(splits);
     }
 

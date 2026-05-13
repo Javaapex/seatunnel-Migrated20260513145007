@@ -67,7 +67,7 @@ public class LanceSinkTest {
 
         this.schemaBuilder =
                 TableSchema.builder()
-                        // TODO: support map/array
+
                         .column(
                                 PhysicalColumn.of(
                                         "c_string",
@@ -132,7 +132,7 @@ public class LanceSinkTest {
                                         false,
                                         null,
                                         "c_double"))
-                        // TODO: solve decimal trans problem
+
                         .column(
                                 PhysicalColumn.of(
                                         "c_bytes",
@@ -141,7 +141,7 @@ public class LanceSinkTest {
                                         false,
                                         null,
                                         "c_bytes"));
-        // TODO: support date/time/timestamp
+
 
         lanceCatalog.createTable(
                 TablePath.of(DATABASE_NAME, TABLE_NAME),

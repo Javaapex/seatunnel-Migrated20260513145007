@@ -38,6 +38,7 @@ public class InternalMultiRowCollector extends InternalRowCollector {
 
     @Override
     public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
         try {
             synchronized (checkpointLock) {
                 InternalRowConverter rowSerialization =
@@ -48,7 +49,7 @@ public class InternalMultiRowCollector extends InternalRowCollector {
             collectTotalCount.incrementAndGet();
             emptyThisPollNext = false;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

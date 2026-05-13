@@ -398,7 +398,7 @@ public final class DataTypeUtil {
         }
 
         String elemDelimiter = ",";
-        // TODO: use a configurable list format
+
         com.google.common.base.Splitter.on(elemDelimiter)
                 .trimResults()
                 .omitEmptyStrings()

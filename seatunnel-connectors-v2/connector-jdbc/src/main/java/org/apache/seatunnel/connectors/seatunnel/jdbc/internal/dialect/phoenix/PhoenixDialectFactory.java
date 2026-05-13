@@ -34,6 +34,7 @@ public class PhoenixDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(@NonNull String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:phoenix:");
     }
 

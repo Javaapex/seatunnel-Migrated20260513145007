@@ -563,7 +563,7 @@ public class DynamicChunkSplitter extends ChunkSplitter {
         List<LocalDate> dateRange =
                 getDateRange(sqlDateMin.toLocalDate(), sqlDateMax.toLocalDate());
         if (dateRange.size() > 20 * 365) {
-            // TODO: If dateRange granter than 20 year, need get the real date in the table
+
         }
 
         Long rowCnt = queryApproximateRowCnt(table);

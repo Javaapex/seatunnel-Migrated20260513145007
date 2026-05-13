@@ -109,6 +109,7 @@ public class DorisSourceReader implements SourceReader<SeaTunnelRow, DorisSource
 
     @Override
     public void addSplits(List<DorisSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         this.splitsQueue.addAll(splits);
     }
 

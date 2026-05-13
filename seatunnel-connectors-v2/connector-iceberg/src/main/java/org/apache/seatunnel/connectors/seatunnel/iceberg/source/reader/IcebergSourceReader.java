@@ -42,7 +42,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.io.Closeable;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.BlockingQueue;
@@ -160,7 +160,7 @@ public class IcebergSourceReader implements SourceReader<SeaTunnelRow, IcebergFi
 
     @Override
     public List<IcebergFileScanTaskSplit> snapshotState(long checkpointId) {
-        List<IcebergFileScanTaskSplit> readerState = new ArrayList<>();
+        List<IcebergFileScanTaskSplit> readerState = new ArrayList
         if (!pendingSplits.isEmpty()) {
             readerState.addAll(pendingSplits);
         }
@@ -172,6 +172,7 @@ public class IcebergSourceReader implements SourceReader<SeaTunnelRow, IcebergFi
 
     @Override
     public void addSplits(List<IcebergFileScanTaskSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         log.info("Add {} splits to reader", splits.size());
         pendingSplits.addAll(splits);
     }

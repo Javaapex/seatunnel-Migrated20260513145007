@@ -34,6 +34,7 @@ public class GenericTypeMapper implements JdbcDialectTypeMapper {
 
     @Override
     public Column mappingColumn(BasicTypeDefine typeDefine) {
+        Objects.requireNonNull(typeDefine, "typeDefine cannot be null");
         return typeConverter.convert(typeDefine);
     }
 }

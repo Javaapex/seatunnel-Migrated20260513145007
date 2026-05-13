@@ -38,6 +38,10 @@ public class DateTypeWriter extends BaseTypeWriter {
             Object value,
             int rowIndex,
             BufferAllocator allocator) {
+        Objects.requireNonNull(allocator, "allocator cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(arrowType, "arrowType cannot be null");
+        Objects.requireNonNull(vector, "vector cannot be null");
         ArrowType.Date dateType = (ArrowType.Date) arrowType;
         if (dateType.getUnit() == DateUnit.DAY) {
             long epochDay = convertToEpochDay(value);
@@ -78,6 +82,7 @@ public class DateTypeWriter extends BaseTypeWriter {
     @Override
     public void writeToListWriter(
             UnionListWriter writer, ArrowType arrowType, Object value, BufferAllocator allocator) {
+        Objects.requireNonNull(writer, "writer cannot be null");
         ArrowType.Date dateType = (ArrowType.Date) arrowType;
         if (dateType.getUnit() == DateUnit.DAY) {
             writer.writeInt((int) convertToEpochDay(value));

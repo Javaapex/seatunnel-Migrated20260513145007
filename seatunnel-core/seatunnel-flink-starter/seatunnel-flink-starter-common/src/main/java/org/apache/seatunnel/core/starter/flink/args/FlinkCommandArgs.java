@@ -103,6 +103,7 @@ public class FlinkCommandArgs extends AbstractCommandArgs {
 
         @Override
         public MasterType convert(String value) {
+        Objects.requireNonNull(value, "value cannot be null");
             MasterType masterType = MasterType.valueOf(value.toUpperCase().replaceAll("-", "_"));
             if (MASTER_TYPE_LIST.contains(masterType)) {
                 return masterType;

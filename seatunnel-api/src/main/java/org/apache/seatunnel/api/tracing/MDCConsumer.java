@@ -39,6 +39,7 @@ public class MDCConsumer<T> implements Consumer<T> {
 
     @Override
     public void accept(T t) {
+        Objects.requireNonNull(t, "t cannot be null");
         try (MDCContext ignored = contextSupplier.get().activate()) {
             delegate.accept(t);
         }

@@ -33,6 +33,7 @@ public class EncryptConfigService extends BaseService {
     }
 
     public JsonObject encryptConfig(byte[] requestBody) {
+        Objects.requireNonNull(requestBody, "requestBody cannot be null");
         Config config = RestUtil.buildConfig(requestHandle(requestBody));
         Config encryptConfig = ConfigShadeUtils.encryptConfig(config);
         String encryptString =

@@ -51,7 +51,7 @@ public class ZetaSQLEngineTest {
         Assertions.assertArrayEquals(
                 new String[] {"id", "name", "age_next"}, outType.getFieldNames());
 
-        SeaTunnelRow inputRow = new SeaTunnelRow(new Object[] {1, "Alice", 20});
+        SeaTunnelRow inputRow = new SeaTunnelRow(new Object[] {1, "Alice", 20
         List<SeaTunnelRow> outRows = engine.transformBySQL(inputRow, outType);
         Assertions.assertNotNull(outRows);
         Assertions.assertEquals(1, outRows.size());
@@ -59,14 +59,14 @@ public class ZetaSQLEngineTest {
         SeaTunnelRow outRow = outRows.get(0);
         Assertions.assertEquals(1, outRow.getField(0));
         Assertions.assertEquals("Alice", outRow.getField(1));
-        Assertions.assertEquals(21, outRow.getField(2));
+        Assertions.assertEquals(21
     }
 
     @Test
     public void testWhereFilterDropsRow() {
         SeaTunnelRowType rowType = simpleRowType();
         ZetaSQLEngine engine = new ZetaSQLEngine();
-        engine.init("test", "test", rowType, "select id from test where age > 18");
+        engine.init("test", "test", rowType, "select id from test where age > 18
 
         SeaTunnelRowType outType = engine.typeMapping(new ArrayList<>());
 

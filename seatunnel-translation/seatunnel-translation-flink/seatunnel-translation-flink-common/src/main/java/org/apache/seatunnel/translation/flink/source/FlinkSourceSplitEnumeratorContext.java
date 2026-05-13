@@ -78,6 +78,7 @@ public class FlinkSourceSplitEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void assignSplit(int subtaskId, List<SplitT> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         splits.forEach(
                 split -> {
                     enumContext.assignSplit(new SplitWrapper<>(split), subtaskId);
@@ -94,6 +95,7 @@ public class FlinkSourceSplitEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void sendEventToSourceReader(int subtaskId, SourceEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         enumContext.sendEventToSourceReader(subtaskId, new SourceEventWrapper(event));
     }
 

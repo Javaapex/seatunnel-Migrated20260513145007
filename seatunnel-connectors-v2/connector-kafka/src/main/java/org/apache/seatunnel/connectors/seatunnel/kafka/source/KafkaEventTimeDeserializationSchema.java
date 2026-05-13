@@ -48,6 +48,7 @@ public class KafkaEventTimeDeserializationSchema implements DeserializationSchem
     }
 
     public void setCurrentRecordTimestamp(Long timestamp) {
+        Objects.requireNonNull(timestamp, "timestamp cannot be null");
         this.currentRecordTimestamp = timestamp;
     }
 
@@ -55,7 +56,7 @@ public class KafkaEventTimeDeserializationSchema implements DeserializationSchem
     public SeaTunnelRow deserialize(byte[] message) throws IOException {
         SeaTunnelRow row = delegate.deserialize(message);
         if (row == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         attachEventTime(row);
         return row;
@@ -67,7 +68,10 @@ public class KafkaEventTimeDeserializationSchema implements DeserializationSchem
                 message,
                 new Collector<SeaTunnelRow>() {
                     @Override
-                    public void collect(SeaTunnelRow record) {
+                    public void collect(
+                            org.apache.seatunnel.api.table.schema.event.SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
+        Objects.requireNonNull(record, "record cannot be null");
                         attachEventTime(record);
                         out.collect(record);
                     }

@@ -29,6 +29,7 @@ public class SinkConfig implements FlowConfig {
     }
 
     public void setCommitterTask(TaskLocation committerTask) {
+        Objects.requireNonNull(committerTask, "committerTask cannot be null");
         this.committerTask = committerTask;
     }
 

@@ -43,6 +43,7 @@ public class FlussSink extends AbstractSimpleSink<SeaTunnelRow, Void>
 
     @Override
     public FlussSinkWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return new FlussSinkWriter(context, catalogTable, pluginConfig);
     }
 

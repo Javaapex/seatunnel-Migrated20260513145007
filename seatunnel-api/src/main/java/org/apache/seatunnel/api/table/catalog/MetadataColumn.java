@@ -56,6 +56,7 @@ public class MetadataColumn extends Column {
 
     @Override
     public Column copy(SeaTunnelDataType<?> newType) {
+        Objects.requireNonNull(newType, "newType cannot be null");
         return MetadataColumn.of(name, newType, columnLength, nullable, defaultValue, comment);
     }
 
@@ -66,6 +67,7 @@ public class MetadataColumn extends Column {
 
     @Override
     public Column rename(String newColumnName) {
+        Objects.requireNonNull(newColumnName, "newColumnName cannot be null");
         return MetadataColumn.of(
                 newColumnName, dataType, columnLength, nullable, defaultValue, comment);
     }
@@ -77,6 +79,7 @@ public class MetadataColumn extends Column {
 
     @Override
     public Column reSourceType(String sourceType) {
+        Objects.requireNonNull(sourceType, "sourceType cannot be null");
         throw new UnsupportedOperationException("Not implemented");
     }
 }

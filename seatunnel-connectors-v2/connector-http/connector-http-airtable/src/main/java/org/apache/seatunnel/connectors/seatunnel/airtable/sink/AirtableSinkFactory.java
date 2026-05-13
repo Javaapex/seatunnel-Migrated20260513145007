@@ -53,6 +53,7 @@ public class AirtableSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new AirtableSink(context.getOptions(), context.getCatalogTable());
     }
 }

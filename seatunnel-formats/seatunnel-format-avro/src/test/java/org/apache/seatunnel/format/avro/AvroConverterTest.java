@@ -40,13 +40,13 @@ import java.util.Map;
 class AvroConverterTest {
 
     private SeaTunnelRow buildSeaTunnelRow() {
-        SeaTunnelRow subSeaTunnelRow = new SeaTunnelRow(14);
+        SeaTunnelRow subSeaTunnelRow = new SeaTunnelRow(14
         Map<String, String> map = new HashMap<String, String>();
         map.put("k1", "v1");
         map.put("k2", "v2");
         String[] strArray = new String[] {"l1", "l2"};
         byte byteVal = 100;
-        LocalDate localDate = LocalDate.of(2023, 1, 1);
+        LocalDate localDate = LocalDate.of(2023
 
         BigDecimal bigDecimal = new BigDecimal("61592600349703735722.724745739637773662");
         LocalDateTime localDateTime = LocalDateTime.of(2023, 1, 1, 6, 30, 40);

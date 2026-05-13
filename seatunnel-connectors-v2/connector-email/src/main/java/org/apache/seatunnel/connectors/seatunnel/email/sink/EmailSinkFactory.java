@@ -45,6 +45,7 @@ public class EmailSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CatalogTable catalogTable = context.getCatalogTable();
         return () -> new EmailSink(context.getOptions(), catalogTable);
     }

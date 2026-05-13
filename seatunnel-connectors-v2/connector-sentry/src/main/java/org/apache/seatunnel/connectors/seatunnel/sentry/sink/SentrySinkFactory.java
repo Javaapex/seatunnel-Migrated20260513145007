@@ -50,6 +50,7 @@ public class SentrySinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new SentrySink(context.getOptions(), context.getCatalogTable());
     }
 }

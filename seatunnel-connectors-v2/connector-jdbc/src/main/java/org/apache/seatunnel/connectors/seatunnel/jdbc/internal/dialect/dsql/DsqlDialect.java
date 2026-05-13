@@ -42,11 +42,14 @@ public class DsqlDialect extends PostgresDialect {
     @Override
     public JdbcConnectionProvider getJdbcConnectionProvider(
             JdbcConnectionConfig jdbcConnectionConfig) {
+        Objects.requireNonNull(jdbcConnectionConfig, "jdbcConnectionConfig cannot be null");
         return new DsqlJdbcConnectionProvider(jdbcConnectionConfig);
     }
 
     @Override
     public String tableIdentifier(String database, String tableName) {
+        Objects.requireNonNull(tableName, "tableName cannot be null");
+        Objects.requireNonNull(database, "database cannot be null");
 
         return quoteIdentifier(tableName);
     }

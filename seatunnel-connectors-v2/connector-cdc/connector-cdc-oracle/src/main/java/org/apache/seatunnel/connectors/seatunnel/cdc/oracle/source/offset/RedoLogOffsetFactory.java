@@ -57,12 +57,15 @@ public class RedoLogOffsetFactory extends OffsetFactory {
         try (JdbcConnection jdbcConnection = dialect.openJdbcConnection(sourceConfig)) {
             return OracleConnectionUtils.currentRedoLogOffset(jdbcConnection);
         } catch (Exception e) {
-            throw new RuntimeException("Read the redoLog offset error", e);
+            throw new RuntimeException
         }
     }
 
     @Override
-    public Offset specific(Map<String, String> offset) {
+    public Offset specific(String filename, Long position) {
+        Objects.requireNonNull(position, "position cannot be null");
+        Objects.requireNonNull(filename, "filename cannot be null");
+        Objects.requireNonNull(offset, "offset cannot be null");
         return new RedoLogOffset(offset);
     }
 
@@ -78,7 +81,7 @@ public class RedoLogOffsetFactory extends OffsetFactory {
             return OracleConnectionUtils.timestampToScn(
                     jdbcConnection, timestamp, sourceConfig.getServerTimeZone());
         } catch (Exception e) {
-            throw new RuntimeException("Convert timestamp to redoLog offset error", e);
+            throw new RuntimeException
         }
     }
 }

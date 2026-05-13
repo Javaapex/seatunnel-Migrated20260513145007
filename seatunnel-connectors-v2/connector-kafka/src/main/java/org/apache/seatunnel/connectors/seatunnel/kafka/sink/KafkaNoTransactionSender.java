@@ -45,11 +45,13 @@ public class KafkaNoTransactionSender<K, V> implements KafkaProduceSender<K, V> 
 
     @Override
     public void send(ProducerRecord<K, V> producerRecord) {
+        Objects.requireNonNull(producerRecord, "producerRecord cannot be null");
         kafkaProducer.send(producerRecord);
     }
 
     @Override
     public void beginTransaction(String transactionId) {
+        Objects.requireNonNull(transactionId, "transactionId cannot be null");
         // no-op
     }
 

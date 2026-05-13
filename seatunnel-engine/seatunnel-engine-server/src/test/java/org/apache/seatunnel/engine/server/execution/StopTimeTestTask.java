@@ -20,13 +20,13 @@ package org.apache.seatunnel.engine.server.execution;
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicBoolean;
 
 @AllArgsConstructor
 public class StopTimeTestTask implements Task {
     long callTime;
-    CopyOnWriteArrayList<Long> stopList;
+    CopyOnWriteArrayList
     AtomicBoolean stop;
 
     @NonNull @Override
@@ -34,7 +34,7 @@ public class StopTimeTestTask implements Task {
         try {
             Thread.sleep(callTime);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e.toString());
+            throw new RuntimeException
         }
         if (stop.get()) {
             stopList.add(Thread.currentThread().getId());

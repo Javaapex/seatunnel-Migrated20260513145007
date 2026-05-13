@@ -58,6 +58,7 @@ public class SelectDBSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new SelectDBSink(context.getOptions(), context.getCatalogTable());
     }
 }

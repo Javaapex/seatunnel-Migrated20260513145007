@@ -46,7 +46,7 @@ public class BinlogOffsetFactory extends OffsetFactory {
         try (JdbcConnection jdbcConnection = dialect.openJdbcConnection(sourceConfig)) {
             return MySqlConnectionUtils.earliestBinlogOffset(jdbcConnection);
         } catch (Exception e) {
-            throw new RuntimeException("Read the binlog offset error", e);
+            throw new RuntimeException
         }
     }
 
@@ -60,12 +60,15 @@ public class BinlogOffsetFactory extends OffsetFactory {
         try (JdbcConnection jdbcConnection = dialect.openJdbcConnection(sourceConfig)) {
             return MySqlConnectionUtils.currentBinlogOffset(jdbcConnection);
         } catch (Exception e) {
-            throw new RuntimeException("Read the binlog offset error", e);
+            throw new RuntimeException
         }
     }
 
     @Override
-    public Offset specific(Map<String, String> offset) {
+    public Offset specific(String filename, Long position) {
+        Objects.requireNonNull(position, "position cannot be null");
+        Objects.requireNonNull(filename, "filename cannot be null");
+        Objects.requireNonNull(offset, "offset cannot be null");
         return new BinlogOffset(offset);
     }
 

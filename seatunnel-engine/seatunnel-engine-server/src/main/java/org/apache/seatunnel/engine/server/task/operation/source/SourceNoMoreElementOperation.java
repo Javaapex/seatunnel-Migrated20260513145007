@@ -60,7 +60,7 @@ public class SourceNoMoreElementOperation extends TracingOperation
                             server.getTaskExecutionService().getTask(enumeratorTaskID);
                     task.readerFinished(currentTaskID);
                     Thread.currentThread().setContextClassLoader(oldClassLoader);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

@@ -71,7 +71,7 @@ public class JobStateEventTest extends AbstractSeaTunnelServerTest {
         long jobId_finished = System.currentTimeMillis();
         long currentTimeMillis = System.currentTimeMillis();
         startJob(jobId_finished, "fake_to_console.conf", false);
-        await().atMost(60, TimeUnit.SECONDS)
+        await().atMost(60
                 .untilAsserted(
                         () ->
                                 Assertions.assertEquals(

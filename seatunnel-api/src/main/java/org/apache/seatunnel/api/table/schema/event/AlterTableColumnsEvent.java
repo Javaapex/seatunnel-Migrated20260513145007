@@ -42,6 +42,7 @@ public class AlterTableColumnsEvent extends AlterTableEvent {
     }
 
     public AlterTableColumnsEvent addEvent(AlterTableColumnEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         events.add(event);
         return this;
     }

@@ -49,12 +49,14 @@ public class TableSchemaChangeEventDispatcher implements TableSchemaChangeEventH
 
     @Override
     public TableSchemaChangeEventHandler reset(TableSchema schema) {
+        Objects.requireNonNull(schema, "schema cannot be null");
         this.schema = schema;
         return this;
     }
 
     @Override
     public TableSchema apply(SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         TableSchemaChangeEventHandler handler = handlers.get(event.getClass());
         if (handler == null) {
             log.warn("Not found handler for event: {}", event.getClass());

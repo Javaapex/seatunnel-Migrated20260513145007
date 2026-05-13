@@ -67,6 +67,7 @@ public class SharedConnectorJarStorageStrategy extends AbstractConnectorJarStora
 
     @Override
     public ConnectorJarIdentifier storageConnectorJarFile(long jobId, ConnectorJar connectorJar) {
+        Objects.requireNonNull(connectorJar, "connectorJar cannot be null");
         ConnectorJarIdentifier connectorJarIdentifier =
                 ConnectorJarIdentifier.of(
                         connectorJar, getStorageLocationPath(jobId, connectorJar));
@@ -98,6 +99,7 @@ public class SharedConnectorJarStorageStrategy extends AbstractConnectorJarStora
     }
 
     public void increaseRefCountForConnectorJar(ConnectorJarIdentifier connectorJarIdentifier) {
+        Objects.requireNonNull(connectorJarIdentifier, "connectorJarIdentifier cannot be null");
         RefCount refCount = connectorJarRefCounters.get(connectorJarIdentifier);
         if (refCount != null) {
             // increment reference counts for connector jar
@@ -141,6 +143,7 @@ public class SharedConnectorJarStorageStrategy extends AbstractConnectorJarStora
     @Override
     public void cleanUpWhenJobFinished(
             long jobId, List<ConnectorJarIdentifier> connectorJarIdentifierList) {
+        Objects.requireNonNull(connectorJarIdentifierList, "connectorJarIdentifierList cannot be null");
         connectorJarIdentifierList.forEach(this::decreaseConnectorJarRefCount);
     }
 

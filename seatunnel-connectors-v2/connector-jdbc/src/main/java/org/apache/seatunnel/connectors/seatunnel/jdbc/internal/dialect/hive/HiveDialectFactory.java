@@ -35,11 +35,14 @@ public class HiveDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:hive2:");
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(String compatibleMode, String fieldId) {
+        Objects.requireNonNull(fieldId, "fieldId cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         throw new UnsupportedOperationException(
                 "Can't create JdbcDialect without compatible mode for Hive");
     }

@@ -122,6 +122,7 @@ public class MaxcomputeSourceReader implements SourceReader<SeaTunnelRow, Maxcom
 
     @Override
     public void addSplits(List<MaxcomputeSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceSplits.addAll(splits);
     }
 

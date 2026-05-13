@@ -33,6 +33,7 @@ import java.util.Map;
 public class COSStorage extends AbstractStorage {
     @Override
     public HadoopConf buildHadoopConfWithReadOnlyConfig(ReadonlyConfig readonlyConfig) {
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
         Configuration configuration = loadHiveBaseHadoopConfig(readonlyConfig);
         Config config = fillBucket(readonlyConfig, configuration);
         config =

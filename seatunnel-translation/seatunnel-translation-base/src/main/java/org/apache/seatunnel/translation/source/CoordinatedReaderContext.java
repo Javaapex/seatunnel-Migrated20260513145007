@@ -65,6 +65,7 @@ public class CoordinatedReaderContext implements SourceReader.Context {
 
     @Override
     public void sendSourceEventToEnumerator(SourceEvent sourceEvent) {
+        Objects.requireNonNull(sourceEvent, "sourceEvent cannot be null");
         coordinatedSource.handleReaderEvent(subtaskId, sourceEvent);
     }
 

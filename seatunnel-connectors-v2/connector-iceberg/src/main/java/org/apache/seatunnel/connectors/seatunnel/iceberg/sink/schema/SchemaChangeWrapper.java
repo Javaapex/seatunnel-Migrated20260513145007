@@ -54,6 +54,9 @@ public class SchemaChangeWrapper {
     }
 
     public void addColumn(String parentName, String name, Type type) {
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
+        Objects.requireNonNull(parentName, "parentName cannot be null");
         SchemaAddColumn addCol = new SchemaAddColumn(parentName, name, type);
         addColumns.put(addCol.key(), addCol);
     }
@@ -67,6 +70,8 @@ public class SchemaChangeWrapper {
     }
 
     public void changeColumn(String oldName, String newName) {
+        Objects.requireNonNull(newName, "newName cannot be null");
+        Objects.requireNonNull(oldName, "oldName cannot be null");
         changeColumns.put(newName, new SchemaChangeColumn(oldName, newName));
     }
 }

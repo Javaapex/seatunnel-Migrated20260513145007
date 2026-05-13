@@ -31,7 +31,7 @@ public class SeaTunnelRowConverterTest {
     @Test
     void testDateTimeWithNano() {
         Assertions.assertEquals(
-                "2021-01-01 00:00:00.123456",
+                "2021
                 seaTunnelRowConverter.convert(
                         LocalTimeType.LOCAL_DATE_TIME_TYPE,
                         LocalDateTime.of(2021, 1, 1, 0, 0, 0, 123456789)));

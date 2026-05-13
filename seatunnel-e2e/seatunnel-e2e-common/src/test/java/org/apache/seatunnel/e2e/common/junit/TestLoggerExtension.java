@@ -33,6 +33,7 @@ public class TestLoggerExtension implements TestWatcher, BeforeEachCallback {
 
     @Override
     public void beforeEach(ExtensionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         LOG.info(
                 "\n================================================================================"
                         + "\nTest {}.{} is running."
@@ -53,6 +54,7 @@ public class TestLoggerExtension implements TestWatcher, BeforeEachCallback {
 
     @Override
     public void testFailed(ExtensionContext context, Throwable cause) {
+        Objects.requireNonNull(cause, "cause cannot be null");
         LOG.error(
                 "\n--------------------------------------------------------------------------------"
                         + "\nTest {}.{} failed with:\n{}"

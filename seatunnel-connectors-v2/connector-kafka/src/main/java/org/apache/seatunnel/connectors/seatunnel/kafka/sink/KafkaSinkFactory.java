@@ -50,6 +50,7 @@ public class KafkaSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new KafkaSink(context.getOptions(), context.getCatalogTable());
     }
 }

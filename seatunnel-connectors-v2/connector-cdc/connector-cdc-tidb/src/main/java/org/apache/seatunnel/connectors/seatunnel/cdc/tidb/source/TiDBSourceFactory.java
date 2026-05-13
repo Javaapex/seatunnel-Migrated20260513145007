@@ -93,6 +93,7 @@ public class TiDBSourceFactory implements TableSourceFactory {
             try {
                 Class.forName("com.mysql.cj.jdbc.Driver");
             } catch (Exception e) {
+
                 log.warn("Failed to load JDBC driver com.mysql.cj.jdbc.Driver ", e);
             }
             ReadonlyConfig config = context.getOptions();

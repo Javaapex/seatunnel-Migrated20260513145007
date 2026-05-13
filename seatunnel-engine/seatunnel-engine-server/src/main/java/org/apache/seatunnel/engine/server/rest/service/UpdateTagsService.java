@@ -33,6 +33,7 @@ public class UpdateTagsService extends BaseService {
     }
 
     public JsonObject updateTags(byte[] requestBody) {
+        Objects.requireNonNull(requestBody, "requestBody cannot be null");
         Map<String, Object> params = JsonUtils.toMap(requestHandle(requestBody));
         SeaTunnelServer seaTunnelServer = getSeaTunnelServer(false);
 

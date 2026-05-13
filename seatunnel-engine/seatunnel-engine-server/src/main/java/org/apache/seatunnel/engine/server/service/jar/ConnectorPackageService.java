@@ -65,6 +65,7 @@ public class ConnectorPackageService {
     }
 
     public ConnectorJarIdentifier storageConnectorJarFile(long jobId, Data connectorJarData) {
+        Objects.requireNonNull(connectorJarData, "connectorJarData cannot be null");
         ConnectorJar connectorJar = nodeEngine.getSerializationService().toObject(connectorJarData);
         /*
          * If the server holds the same Jar package file, there is no need for additional storage.
@@ -118,6 +119,7 @@ public class ConnectorPackageService {
 
     public void cleanUpWhenJobFinished(
             long jobId, List<ConnectorJarIdentifier> connectorJarIdentifierList) {
+        Objects.requireNonNull(connectorJarIdentifierList, "connectorJarIdentifierList cannot be null");
         connectorJarStorageStrategy.cleanUpWhenJobFinished(jobId, connectorJarIdentifierList);
     }
 }

@@ -37,6 +37,7 @@ public class PipelineCheckpointOverview implements Serializable {
     private CheckpointInfo latestSavepoint;
 
     public void addHistory(CheckpointHistoryEntry entry, int maxHistory) {
+        Objects.requireNonNull(entry, "entry cannot be null");
         history.addFirst(entry);
         while (history.size() > maxHistory) {
             history.removeLast();

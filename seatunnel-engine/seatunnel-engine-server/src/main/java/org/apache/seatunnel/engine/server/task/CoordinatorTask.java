@@ -48,6 +48,8 @@ public abstract class CoordinatorTask extends AbstractTask {
     @Override
     public void provideDynamicMetrics(
             MetricDescriptor descriptor, MetricsCollectionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(descriptor, "descriptor cannot be null");
         if (null != metricsContext) {
             metricsContext.provideDynamicMetrics(
                     descriptor

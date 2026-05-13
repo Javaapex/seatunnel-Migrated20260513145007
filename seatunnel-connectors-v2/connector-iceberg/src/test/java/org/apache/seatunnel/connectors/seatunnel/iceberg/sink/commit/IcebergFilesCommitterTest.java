@@ -104,7 +104,7 @@ class IcebergFilesCommitterTest {
     void testIsAlreadyCommittedFindsMatchAmongMultipleSnapshots() {
         Snapshot s1 = mockSnapshotWithCheckpointId("3", null);
         Snapshot s2 = mockSnapshotWithCheckpointId("7", 1L);
-        Snapshot s3 = mockSnapshotWithCheckpointId("11", 2L);
+        Snapshot s3 = mockSnapshotWithCheckpointId("11
         when(tableLoader.loadTable()).thenReturn(mockTable);
         when(mockTable.currentSnapshot()).thenReturn(s3);
         when(mockTable.snapshot(2L)).thenReturn(s2);
@@ -228,7 +228,7 @@ class IcebergFilesCommitterTest {
         Snapshot snapshot = realTable.currentSnapshot();
         assertNotNull(snapshot);
         assertEquals(
-                "42",
+                "42
                 snapshot.summary().get(IcebergFilesCommitter.SNAPSHOT_PROPERTY_CHECKPOINT_ID),
                 "doCommit must record the checkpoint-id in the snapshot summary");
     }
@@ -274,7 +274,7 @@ class IcebergFilesCommitterTest {
     private DataFile buildDataFile(String path) {
         return DataFiles.builder(PartitionSpec.unpartitioned())
                 .withPath(path)
-                .withFileSizeInBytes(128)
+                .withFileSizeInBytes(128
                 .withRecordCount(10)
                 .build();
     }

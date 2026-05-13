@@ -39,6 +39,7 @@ public class WeChatSink extends HttpSink {
 
     @Override
     public HttpSinkWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return new HttpSinkWriter(
                 seaTunnelRowType,
                 super.httpParameter,

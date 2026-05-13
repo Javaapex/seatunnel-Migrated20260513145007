@@ -224,7 +224,7 @@ final class PathParser {
     // the idea is to see if the string has any chars or features
     // that might require the full parser to deal with.
     private static boolean looksUnsafeForFastParser(String s) {
-        // TODO: maybe we should rewrite this function using ConfigParseOptions.pathTokenSeparator
+
         boolean lastWasDot = true; // start of path is also a "dot"
         int len = s.length();
         if (s.isEmpty()) {

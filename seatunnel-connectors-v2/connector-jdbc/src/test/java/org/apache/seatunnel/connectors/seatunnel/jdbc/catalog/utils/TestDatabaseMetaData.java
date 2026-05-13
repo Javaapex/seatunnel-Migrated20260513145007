@@ -40,12 +40,12 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public String getURL() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getUserName() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -75,22 +75,22 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public String getDatabaseProductName() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getDatabaseProductVersion() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getDriverName() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getDriverVersion() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -155,42 +155,42 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public String getIdentifierQuoteString() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getSQLKeywords() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getNumericFunctions() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getStringFunctions() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getSystemFunctions() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getTimeDateFunctions() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getSearchStringEscape() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getExtraNameCharacters() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -330,17 +330,17 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public String getSchemaTerm() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getProcedureTerm() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public String getCatalogTerm() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -350,7 +350,7 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public String getCatalogSeparator() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -621,7 +621,7 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
     @Override
     public ResultSet getProcedures(
             String catalog, String schemaPattern, String procedureNamePattern) throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -631,29 +631,29 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
             String procedureNamePattern,
             String columnNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getTables(
             String catalog, String schemaPattern, String tableNamePattern, String[] types)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getSchemas() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getCatalogs() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getTableTypes() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -670,7 +670,7 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
                         put("COLUMN_NAME", "id");
                         put("DATA_TYPE", 1);
                         put("TYPE_NAME", "INT");
-                        put("COLUMN_SIZE", 11);
+                        put("COLUMN_SIZE", 11
                         put("DECIMAL_DIGITS", 0);
                         put("NULLABLE", 0);
                         put("REMARKS", "id comment");
@@ -683,26 +683,26 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
     public ResultSet getColumnPrivileges(
             String catalog, String schema, String table, String columnNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getTablePrivileges(
             String catalog, String schemaPattern, String tableNamePattern) throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getBestRowIdentifier(
             String catalog, String schema, String table, int scope, boolean nullable)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getVersionColumns(String catalog, String schema, String table)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -723,13 +723,13 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
     @Override
     public ResultSet getImportedKeys(String catalog, String schema, String table)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getExportedKeys(String catalog, String schema, String table)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -741,12 +741,12 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
             String foreignSchema,
             String foreignTable)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getTypeInfo() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -830,12 +830,12 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
     public ResultSet getUDTs(
             String catalog, String schemaPattern, String typeNamePattern, int[] types)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public Connection getConnection() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -861,13 +861,13 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
     @Override
     public ResultSet getSuperTypes(String catalog, String schemaPattern, String typeNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getSuperTables(String catalog, String schemaPattern, String tableNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -877,7 +877,7 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
             String typeNamePattern,
             String attributeNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -927,12 +927,12 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public RowIdLifetime getRowIdLifetime() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getSchemas(String catalog, String schemaPattern) throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -947,13 +947,13 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public ResultSet getClientInfoProperties() throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getFunctions(String catalog, String schemaPattern, String functionNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -963,14 +963,14 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
             String functionNamePattern,
             String columnNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public ResultSet getPseudoColumns(
             String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern)
             throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
@@ -980,7 +980,7 @@ public class TestDatabaseMetaData implements DatabaseMetaData {
 
     @Override
     public <T> T unwrap(Class<T> iface) throws SQLException {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

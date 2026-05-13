@@ -68,6 +68,7 @@ public class MultipleTableHiveSourceReader implements SourceReader<SeaTunnelRow,
 
     @Override
     public void pollNext(Collector<SeaTunnelRow> output) {
+        Objects.requireNonNull(output, "output cannot be null");
         synchronized (output.getCheckpointLock()) {
             FileSourceSplit split = sourceSplits.poll();
             if (null != split) {
@@ -104,6 +105,7 @@ public class MultipleTableHiveSourceReader implements SourceReader<SeaTunnelRow,
 
     @Override
     public void addSplits(List<FileSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceSplits.addAll(splits);
     }
 

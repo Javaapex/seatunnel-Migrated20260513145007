@@ -45,6 +45,7 @@ public class JsonPathTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new JsonPathMultiCatalogTransform(context.getCatalogTables(), context.getOptions());
     }

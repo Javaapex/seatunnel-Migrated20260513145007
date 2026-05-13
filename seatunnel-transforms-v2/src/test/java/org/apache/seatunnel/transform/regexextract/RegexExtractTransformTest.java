@@ -72,7 +72,7 @@ public class RegexExtractTransformTest {
 
         Assertions.assertEquals(BasicType.STRING_TYPE, usernameColumn.getDataType());
         Assertions.assertEquals(BasicType.STRING_TYPE, domainColumn.getDataType());
-        Assertions.assertEquals(200, usernameColumn.getColumnLength());
+        Assertions.assertEquals(200
         Assertions.assertEquals(200, domainColumn.getColumnLength());
     }
 }

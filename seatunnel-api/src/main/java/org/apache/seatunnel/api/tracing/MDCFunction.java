@@ -39,6 +39,7 @@ public class MDCFunction<T, R> implements Function<T, R> {
 
     @Override
     public R apply(T t) {
+        Objects.requireNonNull(t, "t cannot be null");
         try (MDCContext ignored = contextSupplier.get().activate()) {
             return delegate.apply(t);
         }

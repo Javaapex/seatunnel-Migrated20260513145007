@@ -49,12 +49,12 @@ public class ConfEncryptCommandTest {
 
         @Override
         public DeployMode getDeployMode() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         @Override
         public Command<?> buildCommand() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

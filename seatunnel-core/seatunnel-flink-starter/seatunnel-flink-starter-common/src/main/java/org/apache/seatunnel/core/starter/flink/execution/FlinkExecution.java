@@ -46,7 +46,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.file.Path;
 import java.sql.DriverManager;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -86,7 +86,7 @@ public class FlinkExecution implements TaskExecution {
     public FlinkExecution(Config config) {
         try {
             jarPaths =
-                    new ArrayList<>(
+                    new ArrayList
                             Collections.singletonList(
                                     new File(
                                                     Common.appStarterDir()
@@ -128,7 +128,7 @@ public class FlinkExecution implements TaskExecution {
 
     @Override
     public void execute() throws TaskExecuteException {
-        List<DataStreamTableInfo> dataStreams = new ArrayList<>();
+        List<DataStreamTableInfo> dataStreams = new ArrayList
         dataStreams = sourcePluginExecuteProcessor.execute(dataStreams);
         dataStreams = transformPluginExecuteProcessor.execute(dataStreams);
         sinkPluginExecuteProcessor.execute(dataStreams);
@@ -170,10 +170,10 @@ public class FlinkExecution implements TaskExecution {
     }
 
     private void registerPlugin(Config envConfig) {
-        List<Path> thirdPartyJars = new ArrayList<>();
+        List<Path> thirdPartyJars = new ArrayList
         if (envConfig.hasPath(EnvCommonOptions.JARS.key())) {
             thirdPartyJars =
-                    new ArrayList<>(
+                    new ArrayList
                             Common.getThirdPartyJars(
                                     envConfig.getString(EnvCommonOptions.JARS.key())));
         }
@@ -186,7 +186,7 @@ public class FlinkExecution implements TaskExecution {
                                     try {
                                         return uri.toURL();
                                     } catch (MalformedURLException e) {
-                                        throw new RuntimeException(
+                                        throw new RuntimeException
                                                 "the uri of jar illegal:" + uri, e);
                                     }
                                 })
@@ -205,7 +205,7 @@ public class FlinkExecution implements TaskExecution {
     }
 
     private Config injectJarsToConfig(Config config, String path, Collection<URL> jars) {
-        List<URL> validJars = new ArrayList<>();
+        List<URL> validJars = new ArrayList
         for (URL jarUrl : jars) {
             if (new File(jarUrl.getFile()).exists()) {
                 validJars.add(jarUrl);
@@ -223,7 +223,7 @@ public class FlinkExecution implements TaskExecution {
                                         try {
                                             return new URL(uri);
                                         } catch (MalformedURLException e) {
-                                            throw new RuntimeException(
+                                            throw new RuntimeException
                                                     "the uri of jar illegal:" + uri, e);
                                         }
                                     })

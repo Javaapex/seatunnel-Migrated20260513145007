@@ -62,6 +62,8 @@ public class KafkaSourceFetcherManager
 
     public void commitOffsets(
             Map<TopicPartition, OffsetAndMetadata> offsetsToCommit, OffsetCommitCallback callback) {
+        Objects.requireNonNull(callback, "callback cannot be null");
+        Objects.requireNonNull(offsetsToCommit, "offsetsToCommit cannot be null");
         logger.debug("Committing offsets {}", offsetsToCommit);
         if (offsetsToCommit.isEmpty()) {
             return;

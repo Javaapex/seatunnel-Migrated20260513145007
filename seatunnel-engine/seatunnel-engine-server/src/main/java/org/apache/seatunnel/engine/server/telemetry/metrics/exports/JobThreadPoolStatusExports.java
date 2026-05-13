@@ -24,7 +24,7 @@ import com.hazelcast.instance.impl.Node;
 import io.prometheus.client.CounterMetricFamily;
 import io.prometheus.client.GaugeMetricFamily;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.List;
 
 public class JobThreadPoolStatusExports extends AbstractCollector {
@@ -38,7 +38,7 @@ public class JobThreadPoolStatusExports extends AbstractCollector {
 
     @Override
     public List<MetricFamilySamples> collect() {
-        List<MetricFamilySamples> mfs = new ArrayList();
+        List<MetricFamilySamples> mfs = new ArrayList
         // Only report metrics when the local node is master and in READY state.
         if (isMaster() && isCoordinatorReady()) {
             ThreadPoolStatus threadPoolStatusMetrics = getServer().getThreadPoolStatusMetrics();

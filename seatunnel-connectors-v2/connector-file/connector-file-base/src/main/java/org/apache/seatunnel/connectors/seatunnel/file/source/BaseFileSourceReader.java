@@ -29,7 +29,7 @@ import org.apache.seatunnel.connectors.seatunnel.file.source.split.FileSourceSpl
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Deque;
 import java.util.List;
 import java.util.concurrent.ConcurrentLinkedDeque;
@@ -67,6 +67,7 @@ public class BaseFileSourceReader implements SourceReader<SeaTunnelRow, FileSour
                     // to set this
                     readStrategy.read(split.splitId(), "", output);
                 } catch (Exception e) {
+
                     throw CommonError.fileOperationFailed("SeaTunnel", "read", split.splitId(), e);
                 }
             }
@@ -96,11 +97,12 @@ public class BaseFileSourceReader implements SourceReader<SeaTunnelRow, FileSour
 
     @Override
     public List<FileSourceSplit> snapshotState(long checkpointId) throws Exception {
-        return new ArrayList<>(sourceSplits);
+        return new ArrayList
     }
 
     @Override
     public void addSplits(List<FileSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceSplits.addAll(splits);
     }
 

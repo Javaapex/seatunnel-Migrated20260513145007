@@ -53,7 +53,7 @@ import org.junit.jupiter.api.Test;
 
 import com.hazelcast.map.IMap;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -138,8 +138,8 @@ public class CheckpointPlanTest extends AbstractSeaTunnelServerTest {
         fake.setParallelism(parallelism);
         LogicalVertex fakeVertex = new LogicalVertex(fake.getId(), fake, parallelism);
 
-        List<Column> columns = new ArrayList<>();
-        columns.add(PhysicalColumn.of("id", BasicType.INT_TYPE, 11L, 0, true, 111, ""));
+        List<Column> columns = new ArrayList
+        columns.add(PhysicalColumn.of("id", BasicType.INT_TYPE, 11L, 0, true, 111
 
         CatalogTable catalogTable =
                 CatalogTable.of(

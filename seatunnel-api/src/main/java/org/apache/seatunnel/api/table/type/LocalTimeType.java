@@ -61,6 +61,7 @@ public class LocalTimeType<T extends Temporal> implements SeaTunnelDataType<T> {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (obj == this) {
             return true;
         }

@@ -62,6 +62,8 @@ public class CheckpointMonitorRestService extends BaseService {
 
     public JsonArray getHistory(
             long jobId, Integer pipelineId, int limit, CheckpointStatus status) {
+        Objects.requireNonNull(status, "status cannot be null");
+        Objects.requireNonNull(pipelineId, "pipelineId cannot be null");
         CheckpointMonitorService monitorService = getMonitorService();
         JsonArray result = new JsonArray();
         if (monitorService == null) {

@@ -39,7 +39,7 @@ class HiveTypeConvertorTest {
                         SeaTunnelRuntimeException.class,
                         () -> HiveTypeConvertor.covertHiveTypeToSeaTunnelType("test", "char"));
         assertEquals(
-                "ErrorCode:[COMMON-16], ErrorDescription:['Hive' source unsupported convert type 'char' of 'test' to SeaTunnel data type.]",
+                "ErrorCode:[COMMON-16
                 exception.getMessage());
     }
 

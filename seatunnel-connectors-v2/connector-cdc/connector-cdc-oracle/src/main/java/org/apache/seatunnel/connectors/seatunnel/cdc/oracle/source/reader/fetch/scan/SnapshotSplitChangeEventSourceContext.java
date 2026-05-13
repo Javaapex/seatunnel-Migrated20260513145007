@@ -37,6 +37,7 @@ public class SnapshotSplitChangeEventSourceContext
     }
 
     public void setLowWatermark(RedoLogOffset lowWatermark) {
+        Objects.requireNonNull(lowWatermark, "lowWatermark cannot be null");
         this.lowWatermark = lowWatermark;
     }
 
@@ -45,6 +46,7 @@ public class SnapshotSplitChangeEventSourceContext
     }
 
     public void setHighWatermark(RedoLogOffset highWatermark) {
+        Objects.requireNonNull(highWatermark, "highWatermark cannot be null");
         this.highWatermark = highWatermark;
     }
 

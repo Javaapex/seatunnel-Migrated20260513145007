@@ -79,7 +79,7 @@ public class ServerIdRange implements Serializable {
     }
 
     /**
-     * Returns a {@link ServerIdRange} from a server id range string which likes '5400-5408' or a
+     * Returns a {@link ServerIdRange} from a server id range string which likes '5400
      * single server id likes '5400'.
      */
     public static ServerIdRange from(String range) {

@@ -78,6 +78,8 @@ public class ServerConnectorPackageClient {
 
     public void storageConnectorJarFile(
             byte[] connectorJarByteData, ConnectorJarIdentifier connectorJarIdentifier) {
+        Objects.requireNonNull(connectorJarIdentifier, "connectorJarIdentifier cannot be null");
+        Objects.requireNonNull(connectorJarByteData, "connectorJarByteData cannot be null");
         readWriteLock.writeLock().lock();
         storageConnectorJarFile(
                 connectorJarByteData, new File(connectorJarIdentifier.getStoragePath()));

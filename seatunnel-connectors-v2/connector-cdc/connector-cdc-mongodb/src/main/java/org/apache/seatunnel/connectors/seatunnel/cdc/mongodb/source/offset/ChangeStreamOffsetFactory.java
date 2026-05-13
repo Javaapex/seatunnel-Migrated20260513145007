@@ -45,7 +45,10 @@ public class ChangeStreamOffsetFactory extends OffsetFactory {
     }
 
     @Override
-    public Offset specific(Map<String, String> offset) {
+    public Offset specific(String filename, Long position) {
+        Objects.requireNonNull(position, "position cannot be null");
+        Objects.requireNonNull(filename, "filename cannot be null");
+        Objects.requireNonNull(offset, "offset cannot be null");
         return new ChangeStreamOffset(offset);
     }
 

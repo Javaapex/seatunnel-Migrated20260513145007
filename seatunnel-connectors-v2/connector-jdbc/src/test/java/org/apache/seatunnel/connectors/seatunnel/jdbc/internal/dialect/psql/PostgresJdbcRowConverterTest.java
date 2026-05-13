@@ -111,7 +111,7 @@ public class PostgresJdbcRowConverterTest {
 
         PGobject pgObject = new PGobject();
         pgObject.setType("timestamptz");
-        pgObject.setValue("2023-05-07 14:30:00+08:00");
+        pgObject.setValue("2023
 
         setupMockResultSet(rs, "INT4", "TIMESTAMPTZ", 1, pgObject);
 

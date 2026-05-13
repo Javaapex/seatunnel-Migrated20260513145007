@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2008-2021, Hazelcast, Inc. All Rights Reserved.
+ * Copyright (c) 2008
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,12 +42,14 @@ public class PassiveCompletableFuture<T> extends CompletableFuture<T> {
 
     @Override
     public boolean completeExceptionally(Throwable ex) {
+        Objects.requireNonNull(ex, "ex cannot be null");
         throw new UnsupportedOperationException(
                 "This future can't be completed by an outside caller");
     }
 
     @Override
     public boolean complete(T value) {
+        Objects.requireNonNull(value, "value cannot be null");
         throw new UnsupportedOperationException(
                 "This future can't be completed by an outside caller");
     }

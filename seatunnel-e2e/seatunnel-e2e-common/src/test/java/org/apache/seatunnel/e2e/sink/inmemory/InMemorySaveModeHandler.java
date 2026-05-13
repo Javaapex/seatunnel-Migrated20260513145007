@@ -89,7 +89,7 @@ public class InMemorySaveModeHandler implements SaveModeHandler {
 
             @Override
             public String getDefaultDatabase() throws CatalogException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -99,13 +99,13 @@ public class InMemorySaveModeHandler implements SaveModeHandler {
 
             @Override
             public List<String> listDatabases() throws CatalogException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
             public List<String> listTables(String databaseName)
                     throws CatalogException, DatabaseNotExistException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override
@@ -116,7 +116,7 @@ public class InMemorySaveModeHandler implements SaveModeHandler {
             @Override
             public CatalogTable getTable(TablePath tablePath)
                     throws CatalogException, TableNotExistException {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
 
             @Override

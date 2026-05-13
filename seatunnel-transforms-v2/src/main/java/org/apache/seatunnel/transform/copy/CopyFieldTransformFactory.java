@@ -45,6 +45,7 @@ public class CopyFieldTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new CopyFieldMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

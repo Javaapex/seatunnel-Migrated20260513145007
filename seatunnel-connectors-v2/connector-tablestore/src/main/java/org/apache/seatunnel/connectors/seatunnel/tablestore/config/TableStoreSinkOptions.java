@@ -25,6 +25,6 @@ public class TableStoreSinkOptions extends TableStoreCommonOptions {
     public static final Option<Integer> BATCH_SIZE =
             Options.key("batch_size")
                     .intType()
-                    .defaultValue(25)
+                    .defaultValue(25
                     .withDescription(" Tablestore batch_size");
 }

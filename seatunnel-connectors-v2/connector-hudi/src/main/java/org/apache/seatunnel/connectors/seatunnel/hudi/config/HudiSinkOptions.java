@@ -116,7 +116,7 @@ public class HudiSinkOptions {
     public static Option<Integer> RECORD_BYTE_SIZE =
             Options.key("record_byte_size")
                     .intType()
-                    .defaultValue(1024)
+                    .defaultValue(1024
                     .withDescription("The byte size of each record");
 
     public static Option<WriteOperationType> OP_TYPE =

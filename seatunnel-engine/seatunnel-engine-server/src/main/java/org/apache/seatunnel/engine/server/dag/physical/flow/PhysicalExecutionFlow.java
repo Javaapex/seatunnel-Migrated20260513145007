@@ -43,6 +43,7 @@ public class PhysicalExecutionFlow<T extends Action, F extends FlowConfig> exten
     }
 
     public void setConfig(F config) {
+        Objects.requireNonNull(config, "config cannot be null");
         this.config = config;
     }
 

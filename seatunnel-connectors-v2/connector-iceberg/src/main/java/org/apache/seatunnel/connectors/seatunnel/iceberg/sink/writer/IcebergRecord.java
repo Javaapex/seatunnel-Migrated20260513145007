@@ -47,11 +47,13 @@ public class IcebergRecord implements Record {
 
     @Override
     public Object getField(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         return delegate.getField(name);
     }
 
     @Override
     public void setField(String name, Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
         delegate.setField(name, value);
     }
 
@@ -61,7 +63,8 @@ public class IcebergRecord implements Record {
     }
 
     @Override
-    public Record copy() {
+    public Record copy(Map<String, Object> overwriteValues) {
+        Objects.requireNonNull(overwriteValues, "overwriteValues cannot be null");
         return new IcebergRecord(delegate.copy(), rowKind);
     }
 

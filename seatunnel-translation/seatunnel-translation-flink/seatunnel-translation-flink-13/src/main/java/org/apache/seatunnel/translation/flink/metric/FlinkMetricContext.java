@@ -54,6 +54,7 @@ public class FlinkMetricContext implements MetricsContext {
 
     @Override
     public Counter counter(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         if (metrics.containsKey(name)) {
             return (Counter) metrics.get(name);
         }
@@ -77,7 +78,7 @@ public class FlinkMetricContext implements MetricsContext {
         }
 
         // Why use reflection to obtain metrics group?
-        // Because the value types returned by flink 1.13 and 1.14 runtimeContext.getMetricGroup()
+        // Because the value types returned by flink 1.13
         // are inconsistent
         org.apache.flink.metrics.Meter meter;
         if (runtimeContext == null) {

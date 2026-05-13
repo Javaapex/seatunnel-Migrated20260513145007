@@ -61,6 +61,7 @@ public class HbaseSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         ReadonlyConfig readonlyConfig = context.getOptions();
         return () -> new HbaseSink(readonlyConfig, context.getCatalogTable());
     }

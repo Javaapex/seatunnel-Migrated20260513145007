@@ -89,7 +89,7 @@ public class FlinkSourceReader<SplitT extends SourceSplit>
             sourceReader.open();
             context.getEventListener().onEvent(new ReaderOpenEvent());
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -120,7 +120,7 @@ public class FlinkSourceReader<SplitT extends SourceSplit>
             List<SplitT> splitTS = sourceReader.snapshotState(checkpointId);
             return splitTS.stream().map(SplitWrapper::new).collect(Collectors.toList());
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -132,6 +132,7 @@ public class FlinkSourceReader<SplitT extends SourceSplit>
 
     @Override
     public void addSplits(List<SplitWrapper<SplitT>> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         sourceReader.addSplits(
                 splits.stream().map(SplitWrapper::getSourceSplit).collect(Collectors.toList()));
     }
@@ -143,6 +144,7 @@ public class FlinkSourceReader<SplitT extends SourceSplit>
 
     @Override
     public void handleSourceEvents(SourceEvent sourceEvent) {
+        Objects.requireNonNull(sourceEvent, "sourceEvent cannot be null");
         if (sourceEvent instanceof NoMoreElementEvent) {
             inputStatus = InputStatus.END_OF_INPUT;
         }

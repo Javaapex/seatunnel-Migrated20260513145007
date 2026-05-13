@@ -96,7 +96,7 @@ public class PaimonSinkHdfsIT extends TestSuiteBase {
         paimonHadoopConf.put("fs.defaultFS", "hdfs://nameservice1");
         paimonHadoopConf.put("dfs.nameservices", "nameservice1");
         paimonHadoopConf.put("dfs.ha.namenodes.nameservice1", "nn1,nn2");
-        paimonHadoopConf.put("dfs.namenode.rpc-address.nameservice1.nn1", "hadoop03:8020");
+        paimonHadoopConf.put("dfs.namenode.rpc-address.nameservice1.nn1", "hadoop03:8020
         paimonHadoopConf.put("dfs.namenode.rpc-address.nameservice1.nn2", "hadoop04:8020");
         paimonHadoopConf.put(
                 "dfs.client.failover.proxy.provider.nameservice1",
@@ -238,7 +238,7 @@ public class PaimonSinkHdfsIT extends TestSuiteBase {
                                         if (paimonRecord.getPkId() == 2) {
                                             Assertions.assertEquals("Bb", paimonRecord.getName());
                                         }
-                                        Assertions.assertEquals(200, paimonRecord.getScore());
+                                        Assertions.assertEquals(200
                                     });
                             List<Long> ids =
                                     paimonRecords.stream()

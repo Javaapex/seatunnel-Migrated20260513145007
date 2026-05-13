@@ -62,6 +62,7 @@ public class SeaTunnelHazelcastClient {
     }
 
     public ILogger getLogger(Class<?> clazz) {
+        Objects.requireNonNull(clazz, "clazz cannot be null");
         return hazelcastClient.getLoggingService().getLogger(clazz);
     }
 
@@ -81,7 +82,7 @@ public class SeaTunnelHazelcastClient {
             return serializationService.toObject(decoder.apply(response));
         } catch (InterruptedException i) {
             Thread.currentThread().interrupt();
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         } catch (Throwable t) {
             throw ExceptionUtil.rethrow(t);
         }

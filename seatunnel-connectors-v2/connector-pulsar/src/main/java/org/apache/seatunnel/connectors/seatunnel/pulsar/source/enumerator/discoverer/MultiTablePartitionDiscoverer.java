@@ -77,6 +77,7 @@ public class MultiTablePartitionDiscoverer implements PulsarDiscoverer {
     }
 
     public TablePath getTablePath(TopicPartition partition) {
+        Objects.requireNonNull(partition, "partition cannot be null");
         return partitionToTablePath.get(partition);
     }
 

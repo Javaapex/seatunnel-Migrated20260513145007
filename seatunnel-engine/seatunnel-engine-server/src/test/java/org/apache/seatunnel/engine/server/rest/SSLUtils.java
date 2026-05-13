@@ -17,11 +17,11 @@
 
 package org.apache.seatunnel.engine.server.rest;
 
-import javax.net.ssl.KeyManagerFactory;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.TrustManagerFactory;
-import javax.net.ssl.X509TrustManager;
+import jakarta.net.ssl.KeyManagerFactory;
+import jakarta.net.ssl.SSLContext;
+import jakarta.net.ssl.TrustManager;
+import jakarta.net.ssl.TrustManagerFactory;
+import jakarta.net.ssl.X509TrustManager;
 
 import java.io.FileInputStream;
 import java.security.KeyStore;
@@ -44,10 +44,12 @@ public class SSLUtils {
                 new TrustManager[] {
                     new X509TrustManager() {
                         public X509Certificate[] getAcceptedIssuers() {
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         }
 
-                        public void checkClientTrusted(X509Certificate[] certs, String authType) {}
+                        public void checkClientTrusted(X509Certificate[] certs, String authType) {
+        Objects.requireNonNull(authType, "authType cannot be null");
+        Objects.requireNonNull(certs, "certs cannot be null");}
 
                         public void checkServerTrusted(X509Certificate[] certs, String authType) {}
                     }

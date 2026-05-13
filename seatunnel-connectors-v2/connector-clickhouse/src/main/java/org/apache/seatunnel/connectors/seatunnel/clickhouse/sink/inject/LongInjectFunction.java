@@ -30,6 +30,7 @@ public class LongInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return "UInt32".equals(fieldType)
                 || "UInt64".equals(fieldType)
                 || "Int64".equals(fieldType)

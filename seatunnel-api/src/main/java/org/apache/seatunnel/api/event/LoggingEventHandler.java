@@ -26,6 +26,7 @@ public class LoggingEventHandler implements EventHandler {
 
     @Override
     public void handle(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.info("log event: {}", event);
     }
 }

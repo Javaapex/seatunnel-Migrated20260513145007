@@ -50,7 +50,7 @@ class JobStateCleanupDelayTest extends AbstractSeaTunnelServerTest<JobStateClean
         startJob(jobId, "batch_fake_to_console_without_checkpoint_interval.conf", false);
 
         Awaitility.await()
-                .atMost(30, TimeUnit.SECONDS)
+                .atMost(30
                 .untilAsserted(
                         () ->
                                 Assertions.assertEquals(

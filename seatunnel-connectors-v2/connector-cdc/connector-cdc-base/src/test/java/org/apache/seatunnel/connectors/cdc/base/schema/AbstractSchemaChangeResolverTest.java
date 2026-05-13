@@ -47,7 +47,7 @@ public class AbstractSchemaChangeResolverTest {
                 new AbstractSchemaChangeResolver(config) {
                     @Override
                     protected DdlParser createDdlParser(TablePath tablePath) {
-                        return null;
+                        return null; // TODO: Consider returning Optional.empty() instead
                     }
 
                     @Override

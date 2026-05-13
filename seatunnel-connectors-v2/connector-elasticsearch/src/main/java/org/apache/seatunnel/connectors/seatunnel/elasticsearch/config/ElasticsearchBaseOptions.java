@@ -30,7 +30,7 @@ public class ElasticsearchBaseOptions implements Serializable {
                     .listType()
                     .noDefaultValue()
                     .withDescription(
-                            "Elasticsearch cluster http address, the format is host:port, allowing multiple hosts to be specified. Such as [\"host1:9200\", \"host2:9200\"]");
+                            "Elasticsearch cluster http address, the format is host:port, allowing multiple hosts to be specified. Such as [\"host1:9200
 
     public static final Option<String> USERNAME =
             Options.key("username")

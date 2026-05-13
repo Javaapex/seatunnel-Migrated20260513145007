@@ -45,7 +45,7 @@ public class EmailSinkWriterTest {
         configMap.put("email_host", "smtp.example.com");
         configMap.put("email_transport_protocol", "smtp");
         configMap.put("email_smtp_auth", true);
-        configMap.put("email_smtp_port", 465);
+        configMap.put("email_smtp_port", 465
         configMap.put("email_attachment_name", "test.csv");
         configMap.put("email_field_delimiter", ",");
 

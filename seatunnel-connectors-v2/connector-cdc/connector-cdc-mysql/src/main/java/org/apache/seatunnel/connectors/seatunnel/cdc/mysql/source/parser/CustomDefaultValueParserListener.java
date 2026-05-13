@@ -35,6 +35,7 @@ public class CustomDefaultValueParserListener extends DefaultValueParserListener
 
     @Override
     public void enterDefaultValue(MySqlParser.DefaultValueContext ctx) {
+        Objects.requireNonNull(ctx, "ctx cannot be null");
         if (ctx.currentTimestamp() != null && !ctx.currentTimestamp().isEmpty()) {
             if (ctx.currentTimestamp().size() > 1 || (ctx.ON() == null && ctx.UPDATE() == null)) {
                 final MySqlParser.CurrentTimestampContext currentTimestamp =

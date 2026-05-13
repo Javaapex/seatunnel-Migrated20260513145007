@@ -111,6 +111,7 @@ public class SqlServerIncrementalSourceFactory implements TableSourceFactory {
             try {
                 Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
             } catch (Exception e) {
+
                 log.warn(
                         "Failed to load JDBC driver {}",
                         "com.microsoft.sqlserver.jdbc.SQLServerDriver",

@@ -34,6 +34,8 @@ public class MultipleTableOssFileSourceConfig extends BaseMultipleTableFileSourc
     @Override
     public BaseFileSourceConfig getBaseSourceConfig(
             ReadonlyConfig readonlyConfig, CatalogTable catalogTableFromConfig) {
+        Objects.requireNonNull(catalogTableFromConfig, "catalogTableFromConfig cannot be null");
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
         return new OssFileSourceConfig(readonlyConfig, catalogTableFromConfig);
     }
 }

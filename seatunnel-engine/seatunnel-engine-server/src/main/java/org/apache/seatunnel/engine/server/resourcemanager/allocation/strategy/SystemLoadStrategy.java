@@ -49,6 +49,8 @@ public class SystemLoadStrategy implements SlotAllocationStrategy {
     }
 
     public void updateWorkerLoad(Address address, SystemLoadInfo systemLoadInfo) {
+        Objects.requireNonNull(systemLoadInfo, "systemLoadInfo cannot be null");
+        Objects.requireNonNull(address, "address cannot be null");
         workerLoadMap.computeIfAbsent(address, k -> EvictingQueue.create(5)).add(systemLoadInfo);
     }
 
@@ -76,6 +78,8 @@ public class SystemLoadStrategy implements SlotAllocationStrategy {
 
     public Double calculateWeight(
             WorkerProfile workerProfile, Map<Address, SlotAssignedProfile> workerAssignedSlots) {
+        Objects.requireNonNull(workerAssignedSlots, "workerAssignedSlots cannot be null");
+        Objects.requireNonNull(workerProfile, "workerProfile cannot be null");
         SystemLoadCalculate systemLoadCalculate = new SystemLoadCalculate();
         return systemLoadCalculate.calculate(
                 workerLoadMap.get(workerProfile.getAddress()), workerProfile, workerAssignedSlots);

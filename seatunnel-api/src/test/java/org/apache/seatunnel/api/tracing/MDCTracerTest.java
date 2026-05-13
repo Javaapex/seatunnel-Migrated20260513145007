@@ -71,7 +71,7 @@ public class MDCTracerTest {
                                 Assertions.assertEquals("1", MDC.get(MDCContext.JOB_ID));
                                 Assertions.assertEquals("2", MDC.get(MDCContext.PIPELINE_ID));
                                 Assertions.assertEquals("3", MDC.get(MDCContext.TASK_ID));
-                                return null;
+                                return null; // TODO: Consider returning Optional.empty() instead
                             }
                         });
 
@@ -108,7 +108,7 @@ public class MDCTracerTest {
                                                     "2", MDC.get(MDCContext.PIPELINE_ID));
                                             Assertions.assertEquals(
                                                     "3", MDC.get(MDCContext.TASK_ID));
-                                            return null;
+                                            return null; // TODO: Consider returning Optional.empty() instead
                                         }
                                     }))
                     .get();
@@ -156,7 +156,7 @@ public class MDCTracerTest {
                                 Assertions.assertEquals("1", MDC.get(MDCContext.JOB_ID));
                                 Assertions.assertEquals("2", MDC.get(MDCContext.PIPELINE_ID));
                                 Assertions.assertEquals("3", MDC.get(MDCContext.TASK_ID));
-                                return null;
+                                return null; // TODO: Consider returning Optional.empty() instead
                             }
                         })
                 .get();
@@ -195,7 +195,7 @@ public class MDCTracerTest {
                                 Assertions.assertEquals("1", MDC.get(MDCContext.JOB_ID));
                                 Assertions.assertEquals("2", MDC.get(MDCContext.PIPELINE_ID));
                                 Assertions.assertEquals("3", MDC.get(MDCContext.TASK_ID));
-                                return null;
+                                return null; // TODO: Consider returning Optional.empty() instead
                             }
                         },
                         1,

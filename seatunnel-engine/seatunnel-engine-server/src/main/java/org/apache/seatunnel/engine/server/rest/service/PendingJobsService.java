@@ -33,6 +33,8 @@ public class PendingJobsService extends BaseService {
     }
 
     public PendingJobsResponse getPendingJobs(Map<String, String> tags, Long jobId, int limit) {
+        Objects.requireNonNull(jobId, "jobId cannot be null");
+        Objects.requireNonNull(tags, "tags cannot be null");
         SeaTunnelServer seaTunnelServer = getSeaTunnelServer(true);
         if (seaTunnelServer == null) {
             return (PendingJobsResponse)

@@ -30,7 +30,7 @@ public class GoogleSheetsErrorTest {
                 GoogleSheetsErrorCode.DESERIALIZE_FAILED.getCode(),
                 error.getSeaTunnelErrorCode().getCode());
         String expectedMsg =
-                "ErrorCode:[GOOGLE-SHEETS-01], ErrorDescription:[Fail to deserialize Google Sheets '{}']";
+                "ErrorCode:[GOOGLE-SHEETS-01
         Assertions.assertEquals(expectedMsg, error.getMessage());
     }
 }

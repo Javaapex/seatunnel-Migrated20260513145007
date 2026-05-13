@@ -43,6 +43,7 @@ public class SparkStreamWriter<StateT, CommitInfoT, AggregatedCommitInfoT>
 
     @Override
     public void commit(long epochId, WriterCommitMessage[] messages) {
+        Objects.requireNonNull(messages, "messages cannot be null");
         super.commit(messages);
     }
 

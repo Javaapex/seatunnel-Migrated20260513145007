@@ -42,6 +42,7 @@ public final class MetadataSchema extends AbstractSchema {
         private final List<Column> columns = new ArrayList<>();
 
         public Builder columns(List<Column> columns) {
+        Objects.requireNonNull(columns, "columns cannot be null");
             this.columns.addAll(columns);
             return this;
         }

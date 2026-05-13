@@ -32,6 +32,7 @@ import java.util.Properties;
 public class TDengineTest {
 
     public void testQueryUrl(String jdbcUrl) {
+        Objects.requireNonNull(jdbcUrl, "jdbcUrl cannot be null");
         Assertions.assertDoesNotThrow(
                 () -> {
                     try (Connection conn = getConnection(jdbcUrl)) {

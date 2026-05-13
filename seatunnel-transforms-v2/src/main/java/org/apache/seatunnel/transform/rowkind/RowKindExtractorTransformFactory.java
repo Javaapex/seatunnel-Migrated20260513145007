@@ -44,6 +44,7 @@ public class RowKindExtractorTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new RowKindExtractorMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

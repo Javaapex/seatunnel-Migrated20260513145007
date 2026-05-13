@@ -46,7 +46,7 @@ public class FileSystemUtilsTest {
                         SeaTunnelRuntimeException.class,
                         () -> fileSystemUtils.createFile("/tmp/notfound/test.txt"));
         Assertions.assertEquals(
-                "ErrorCode:[COMMON-01], ErrorDescription:[SeaTunnel create file '/tmp/notfound/test.txt' failed.]",
+                "ErrorCode:[COMMON-01
                 exception.getMessage());
     }
 }

@@ -52,6 +52,7 @@ public class FlinkMetricContext implements MetricsContext {
 
     @Override
     public Counter counter(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
         if (metrics.containsKey(name)) {
             return (Counter) metrics.get(name);
         }

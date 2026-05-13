@@ -64,6 +64,7 @@ public class IcebergWriterFactory {
     }
 
     public RecordWriter createWriter(TableSchema tableSchema) {
+        Objects.requireNonNull(tableSchema, "tableSchema cannot be null");
         Table table;
         try {
             table = tableLoader.loadTable();

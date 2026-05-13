@@ -30,6 +30,7 @@ public class FormatterContext {
     }
 
     public boolean isDateTimeType(Object field) {
+        Objects.requireNonNull(field, "field cannot be null");
         return field instanceof LocalDateTime;
     }
 

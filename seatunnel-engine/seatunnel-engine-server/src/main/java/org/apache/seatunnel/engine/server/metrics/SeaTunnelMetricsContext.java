@@ -36,6 +36,8 @@ public class SeaTunnelMetricsContext extends AbstractMetricsContext
 
     @Override
     public void provideDynamicMetrics(MetricDescriptor tagger, MetricsCollectionContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
+        Objects.requireNonNull(tagger, "tagger cannot be null");
         metrics.forEach(
                 (name, metric) -> {
                     if (metric instanceof Counter) {

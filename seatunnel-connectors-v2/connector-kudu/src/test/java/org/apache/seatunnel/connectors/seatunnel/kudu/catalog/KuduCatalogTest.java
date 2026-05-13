@@ -71,7 +71,7 @@ class KuduCatalogTest {
         Assertions.assertEquals("id", id.getName());
         Assertions.assertNotNull(id.getColumnLength());
 
-        // STRING columns must not use the internal typeSize (commonly 16) as logical length.
+        // STRING columns must not use the internal typeSize (commonly 16
         Assertions.assertEquals("val_string", valString.getName());
         Assertions.assertNull(valString.getColumnLength());
     }

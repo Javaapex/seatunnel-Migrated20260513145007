@@ -980,7 +980,7 @@ public class CheckpointCoordinator {
                                     }
                                     pendingCheckpoint.abortCheckpoint(closedReason, null);
                                 });
-                // TODO: clear related future & scheduler task
+
                 pendingCheckpoints.clear();
             }
             pipelineTaskStatus.clear();

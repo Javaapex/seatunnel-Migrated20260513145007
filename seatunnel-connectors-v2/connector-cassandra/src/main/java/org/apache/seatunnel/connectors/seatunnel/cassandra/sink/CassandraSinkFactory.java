@@ -57,6 +57,7 @@ public class CassandraSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         CassandraParameters cassandraParameters = new CassandraParameters();
         cassandraParameters.buildWithConfig(context.getOptions());
         return () ->

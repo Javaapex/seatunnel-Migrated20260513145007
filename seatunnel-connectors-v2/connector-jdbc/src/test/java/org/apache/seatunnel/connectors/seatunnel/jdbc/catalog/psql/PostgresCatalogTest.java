@@ -41,8 +41,8 @@ class PostgresCatalogTest {
                 new PostgresCatalog(
                         "postgres",
                         "pg",
-                        "pg#2024",
-                        JdbcUrlUtil.getUrlInfo("jdbc:postgresql://127.0.0.1:5432/postgres"),
+                        "pg#2024
+                        JdbcUrlUtil.getUrlInfo("jdbc:postgresql://127
                         null,
                         null);
 

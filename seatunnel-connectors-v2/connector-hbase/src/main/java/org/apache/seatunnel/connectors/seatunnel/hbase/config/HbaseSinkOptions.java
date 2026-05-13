@@ -31,7 +31,7 @@ import static org.apache.seatunnel.api.sink.DataSaveMode.ERROR_WHEN_DATA_EXISTS;
 
 public class HbaseSinkOptions extends HbaseBaseOptions {
 
-    private static final Integer DEFAULT_BUFFER_SIZE = 8 * 1024 * 1024;
+    private static final Integer DEFAULT_BUFFER_SIZE = 8 * 1024
 
     public static final Option<Map<String, String>> FAMILY_NAME =
             Options.key("family_name")

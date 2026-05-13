@@ -17,10 +17,10 @@
 
 package org.apache.seatunnel.connectors.seatunnel.jdbc;
 
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManager;
-import javax.net.ssl.X509TrustManager;
+import jakarta.net.ssl.HttpsURLConnection;
+import jakarta.net.ssl.SSLContext;
+import jakarta.net.ssl.TrustManager;
+import jakarta.net.ssl.X509TrustManager;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -39,10 +39,12 @@ public class InsecureURLClassLoader extends URLClassLoader {
                 new TrustManager[] {
                     new X509TrustManager() {
                         public X509Certificate[] getAcceptedIssuers() {
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         }
 
-                        public void checkClientTrusted(X509Certificate[] certs, String authType) {}
+                        public void checkClientTrusted(X509Certificate[] certs, String authType) {
+        Objects.requireNonNull(authType, "authType cannot be null");
+        Objects.requireNonNull(certs, "certs cannot be null");}
 
                         public void checkServerTrusted(X509Certificate[] certs, String authType) {}
                     }
@@ -53,6 +55,7 @@ public class InsecureURLClassLoader extends URLClassLoader {
             sc.init(null, trustAllCerts, new SecureRandom());
             HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
         } catch (Exception e) {
+
             e.printStackTrace();
         }
     }

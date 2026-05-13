@@ -60,7 +60,7 @@ class TDengineSinkWriterTest {
         rowType = new SeaTunnelRowType(fieldNames, dataTypes);
         config =
                 TDengineSinkConfig.builder()
-                        .url("jdbc:TAOS://localhost:6030/")
+                        .url("jdbc:TAOS://localhost:6030
                         .database("test_db")
                         .stable("test_stable")
                         .username("root")
@@ -95,7 +95,7 @@ class TDengineSinkWriterTest {
     @Test
     void testConvertDataTypeWithNull() {
         // Prepare test data
-        LocalDateTime dateTime = LocalDateTime.of(2023, 4, 14, 15, 30, 45); // 2023-04-14 15:30:45
+        LocalDateTime dateTime = LocalDateTime.of(2023
         Object[] input = {
             null, // Test for null value
             dateTime, // Test for LocalDateTime

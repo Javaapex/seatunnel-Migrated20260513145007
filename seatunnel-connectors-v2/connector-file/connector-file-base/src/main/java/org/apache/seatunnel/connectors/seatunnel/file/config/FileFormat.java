@@ -51,6 +51,7 @@ public enum FileFormat implements Serializable {
     CSV("csv") {
         @Override
         public WriteStrategy getWriteStrategy(FileSinkConfig fileSinkConfig) {
+        Objects.requireNonNull(fileSinkConfig, "fileSinkConfig cannot be null");
             return new CsvWriteStrategy(fileSinkConfig);
         }
 
@@ -204,11 +205,11 @@ public enum FileFormat implements Serializable {
     }
 
     public ReadStrategy getReadStrategy() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public WriteStrategy getWriteStrategy(FileSinkConfig fileSinkConfig) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public boolean supportFileSplit() {

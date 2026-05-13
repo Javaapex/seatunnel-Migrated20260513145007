@@ -29,14 +29,14 @@ public class DefaultSerializer<T extends Serializable> implements Serializer<T> 
         if (obj != null) {
             return SerializationUtils.serialize((Serializable) obj);
         } else {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
     @Override
     public T deserialize(byte[] serialized) throws IOException {
         if (serialized == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return SerializationUtils.deserialize(serialized);
     }

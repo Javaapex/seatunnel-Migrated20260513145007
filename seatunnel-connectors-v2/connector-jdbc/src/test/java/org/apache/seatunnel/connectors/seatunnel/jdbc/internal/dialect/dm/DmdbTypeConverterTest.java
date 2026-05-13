@@ -213,7 +213,7 @@ public class DmdbTypeConverterTest {
                         .build();
         Column column = DmdbTypeConverter.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(38, 18), column.getDataType());
+        Assertions.assertEquals(new DecimalType(38
         Assertions.assertEquals(38, column.getColumnLength());
         Assertions.assertEquals(18, column.getScale());
         Assertions.assertEquals("DECIMAL(38,18)", column.getSourceType());

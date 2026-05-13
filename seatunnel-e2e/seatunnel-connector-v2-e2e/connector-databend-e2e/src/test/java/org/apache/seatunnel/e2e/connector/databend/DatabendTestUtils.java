@@ -40,7 +40,7 @@ public class DatabendTestUtils {
 
             AwsClientBuilder.EndpointConfiguration endpointConfig =
                     new AwsClientBuilder.EndpointConfiguration(
-                            "http://localhost:9000", "us-east-1");
+                            "http://localhost:9000
 
             AWSCredentials credentials = new BasicAWSCredentials("minioadmin", "minioadmin");
             AWSCredentialsProvider credentialsProvider =
@@ -64,6 +64,7 @@ public class DatabendTestUtils {
             log.info("create MinIO bucket success: {}", bucketName);
             return true;
         } catch (Exception e) {
+
             log.error("using AWS SDK to create MinIO failed", e);
             return false;
         }

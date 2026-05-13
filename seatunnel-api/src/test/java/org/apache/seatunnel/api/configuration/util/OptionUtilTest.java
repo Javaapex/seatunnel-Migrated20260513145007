@@ -60,7 +60,7 @@ public class OptionUtilTest {
 
         Assertions.assertEquals(TestOptionConfig.class, options.get(10).typeReference().getType());
 
-        Assertions.assertEquals("short-value", options.get(11).key());
+        Assertions.assertEquals("short-value", options.get(11
         Assertions.assertEquals("shortValue", options.get(11).getDescription());
         Assertions.assertEquals(Short.class, options.get(11).typeReference().getType());
 

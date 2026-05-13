@@ -52,6 +52,7 @@ public class TableStoreSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new TableStoreSink(context.getOptions(), context.getCatalogTable());
     }
 }

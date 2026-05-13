@@ -71,7 +71,7 @@ public class CatalogTableTest {
                                                     }
                                                 })));
         Assertions.assertEquals(
-                "ErrorCode:[COMMON-21], ErrorDescription:['InMemory' tables unsupported get catalog table，"
+                "ErrorCode:[COMMON-21
                         + "the corresponding field types in the following tables are not supported: '{\"unsupported.public.table1\""
                         + ":{\"field1\":\"interval\",\"field2\":\"interval2\"},\"unsupported.public.table2\":{\"field1\":\"interval\","
                         + "\"field2\":\"interval2\"}}']",

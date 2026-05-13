@@ -34,11 +34,14 @@ public class DB2DialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:db2:");
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(String compatibleMode, String fieldIde) {
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         return new DB2Dialect();
     }
 

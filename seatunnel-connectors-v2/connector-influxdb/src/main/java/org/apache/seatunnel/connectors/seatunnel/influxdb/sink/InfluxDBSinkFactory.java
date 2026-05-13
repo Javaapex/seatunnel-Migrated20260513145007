@@ -67,6 +67,7 @@ public class InfluxDBSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         ReadonlyConfig config = context.getOptions();
         CatalogTable catalogTable = context.getCatalogTable();
         if (!config.getOptional(InfluxDBSinkOptions.KEY_MEASUREMENT).isPresent()) {

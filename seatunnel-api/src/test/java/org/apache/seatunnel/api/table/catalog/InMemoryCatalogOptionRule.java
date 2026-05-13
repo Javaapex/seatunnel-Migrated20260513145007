@@ -32,5 +32,5 @@ public class InMemoryCatalogOptionRule {
             Options.key("host").stringType().defaultValue("localhost").withDescription("host");
 
     public static final Option<Integer> port =
-            Options.key("port").intType().defaultValue(5081).withDescription("port");
+            Options.key("port").intType().defaultValue(5081
 }

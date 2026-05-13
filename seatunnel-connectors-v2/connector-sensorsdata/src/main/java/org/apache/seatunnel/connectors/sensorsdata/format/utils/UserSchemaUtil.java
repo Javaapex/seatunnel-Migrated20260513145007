@@ -36,6 +36,8 @@ import static com.sensorsdata.analytics.javasdk.SensorsConst.PROJECT_SYSTEM_ATTR
 public class UserSchemaUtil {
 
     public UserSchema buildUnsetUserSchema(UserSchema userSchema, Set<String> allProperties) {
+        Objects.requireNonNull(allProperties, "allProperties cannot be null");
+        Objects.requireNonNull(userSchema, "userSchema cannot be null");
         try {
             Map<String, Object> propertyMap =
                     buildUnsetPropertyMap(userSchema.getPropertyMap(), allProperties);
@@ -43,7 +45,7 @@ public class UserSchemaUtil {
             // Because if there are no properties in userSchema, it means that there is no need to
             // perform unset operation
             if (MapUtils.isEmpty(propertyMap)) {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
             return UserSchema.init()
                     .setDistinctId(userSchema.getDistinctId())

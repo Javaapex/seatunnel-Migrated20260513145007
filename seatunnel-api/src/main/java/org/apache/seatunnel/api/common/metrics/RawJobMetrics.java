@@ -50,11 +50,12 @@ public final class RawJobMetrics implements Serializable {
 
     @Override
     public int hashCode() {
-        return (int) timestamp * 31 + Arrays.hashCode(blob);
+        return (int) timestamp * 31
     }
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }

@@ -40,7 +40,7 @@ public class RowKindConverter {
             case INSERT:
                 return org.apache.paimon.types.RowKind.INSERT;
             default:
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -63,7 +63,7 @@ public class RowKindConverter {
             case INSERT:
                 return RowKind.INSERT;
             default:
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

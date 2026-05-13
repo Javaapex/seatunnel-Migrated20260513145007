@@ -146,7 +146,7 @@ public class HttpSource extends AbstractSingleSplitSource<SeaTunnelRow> {
                     }
                     break;
                 default:
-                    // TODO: use format SPI
+
                     throw new HttpConnectorException(
                             CommonErrorCodeDeprecated.ILLEGAL_ARGUMENT,
                             String.format(

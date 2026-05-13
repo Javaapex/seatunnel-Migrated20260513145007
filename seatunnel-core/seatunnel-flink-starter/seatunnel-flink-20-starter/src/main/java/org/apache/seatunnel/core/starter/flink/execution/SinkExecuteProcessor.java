@@ -35,7 +35,7 @@ import java.util.List;
 
 import static org.apache.seatunnel.common.constants.JobMode.STREAMING;
 
-/** Sink execute processor for Flink 1.20. */
+/** Sink execute processor for Flink 1.20
 public class SinkExecuteProcessor extends AbstractSinkExecuteProcessor {
 
     protected SinkExecuteProcessor(

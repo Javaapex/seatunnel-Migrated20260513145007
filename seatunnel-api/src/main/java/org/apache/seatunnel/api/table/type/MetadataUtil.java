@@ -96,14 +96,14 @@ public class MetadataUtil {
 
     public static String getDatabase(SeaTunnelRowAccessor row) {
         if (row.getTableId() == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return TablePath.of(row.getTableId()).getDatabaseName();
     }
 
     public static String getTable(SeaTunnelRowAccessor row) {
         if (row.getTableId() == null) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return TablePath.of(row.getTableId()).getTableName();
     }

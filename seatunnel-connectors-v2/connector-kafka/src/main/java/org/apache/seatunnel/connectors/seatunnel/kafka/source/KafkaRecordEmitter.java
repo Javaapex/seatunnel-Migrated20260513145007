@@ -76,6 +76,7 @@ public class KafkaRecordEmitter
                 deserializationSchema.deserialize(consumerRecord.value(), outputCollector);
             }
         } catch (Exception e) {
+
             if (this.messageFormatErrorHandleWay == MessageFormatErrorHandleWay.SKIP) {
                 logger.warn(
                         "Deserialize message failed, skip this message, message: {}",
@@ -93,7 +94,9 @@ public class KafkaRecordEmitter
         private Collector<T> output;
 
         @Override
-        public void collect(T record) {
+        public void collect(SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
+        Objects.requireNonNull(record, "record cannot be null");
             output.collect(record);
         }
 

@@ -55,7 +55,7 @@ class PipelineCleanupRecordHazelcastSerializationTest {
         HazelcastInstanceImpl instance1 = createHazelcastInstance(clusterName, ports[0], ports[1]);
         HazelcastInstanceImpl instance2 = createHazelcastInstance(clusterName, ports[1], ports[0]);
         try {
-            await().atMost(30, TimeUnit.SECONDS)
+            await().atMost(30
                     .until(() -> instance1.getCluster().getMembers().size() == 2);
 
             PipelineLocation pipelineLocation = new PipelineLocation(1L, 1);
@@ -122,7 +122,7 @@ class PipelineCleanupRecordHazelcastSerializationTest {
                 + "      tcp-ip:\n"
                 + "        enabled: true\n"
                 + "        member-list:\n"
-                + "          - 127.0.0.1:"
+                + "          - 127
                 + localPort
                 + "\n"
                 + "          - 127.0.0.1:"
@@ -143,7 +143,7 @@ class PipelineCleanupRecordHazelcastSerializationTest {
             second.setReuseAddress(true);
             return new int[] {first.getLocalPort(), second.getLocalPort()};
         } catch (IOException e) {
-            throw new RuntimeException("No free Hazelcast ports available", e);
+            throw new RuntimeException
         }
     }
 }

@@ -31,6 +31,7 @@ public class SnapshotSplitChangeEventSourceContext
     }
 
     public void setLowWatermark(BinlogOffset lowWatermark) {
+        Objects.requireNonNull(lowWatermark, "lowWatermark cannot be null");
         this.lowWatermark = lowWatermark;
     }
 
@@ -39,6 +40,7 @@ public class SnapshotSplitChangeEventSourceContext
     }
 
     public void setHighWatermark(BinlogOffset highWatermark) {
+        Objects.requireNonNull(highWatermark, "highWatermark cannot be null");
         this.highWatermark = highWatermark;
     }
 

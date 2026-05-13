@@ -53,6 +53,7 @@ public final class TableSchema extends AbstractSchema {
         private final List<ConstraintKey> constraintKeys = new ArrayList<>();
 
         public Builder columns(List<Column> columns) {
+        Objects.requireNonNull(columns, "columns cannot be null");
             this.columns.addAll(columns);
             return this;
         }
@@ -63,11 +64,14 @@ public final class TableSchema extends AbstractSchema {
         }
 
         public Builder primaryKey(PrimaryKey primaryKey) {
+        Objects.requireNonNull(primaryKey, "primaryKey cannot be null");
             this.primaryKey = primaryKey;
             return this;
         }
 
-        public Builder constraintKey(ConstraintKey constraintKey) {
+        public Builder constraintKey(List<ConstraintKey> constraintKeys) {
+        Objects.requireNonNull(constraintKeys, "constraintKeys cannot be null");
+        Objects.requireNonNull(constraintKey, "constraintKey cannot be null");
             this.constraintKeys.add(constraintKey);
             return this;
         }

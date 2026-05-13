@@ -53,7 +53,7 @@ public interface SupportResourceShare<T> {
      */
     default MultiTableResourceManager<T> initMultiTableResourceManager(
             int tableSize, int queueSize) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     /**

@@ -34,6 +34,7 @@ public class DateInjectFunction implements ClickhouseFieldInjectFunction {
 
     @Override
     public boolean isCurrentFieldType(String fieldType) {
+        Objects.requireNonNull(fieldType, "fieldType cannot be null");
         return "Date".equals(fieldType);
     }
 }

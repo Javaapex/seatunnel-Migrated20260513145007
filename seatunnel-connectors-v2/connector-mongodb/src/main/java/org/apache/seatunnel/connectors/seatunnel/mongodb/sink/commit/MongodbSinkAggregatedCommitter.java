@@ -134,6 +134,7 @@ public class MongodbSinkAggregatedCommitter
                                                 collection.getNamespace());
                                         return false;
                                     } catch (Exception e) {
+
                                         log.error("Failed to commit with Mongo transaction.", e);
                                         return true;
                                     }
@@ -143,11 +144,13 @@ public class MongodbSinkAggregatedCommitter
 
     @Override
     public MongodbAggregatedCommitInfo combine(List<MongodbCommitInfo> commitInfos) {
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
         return new MongodbAggregatedCommitInfo(commitInfos);
     }
 
     @Override
-    public void abort(List<MongodbAggregatedCommitInfo> aggregatedCommitInfo) {}
+    public void abort(List<MongodbAggregatedCommitInfo> aggregatedCommitInfo) {
+        Objects.requireNonNull(aggregatedCommitInfo, "aggregatedCommitInfo cannot be null");}
 
     @SneakyThrows
     @Override

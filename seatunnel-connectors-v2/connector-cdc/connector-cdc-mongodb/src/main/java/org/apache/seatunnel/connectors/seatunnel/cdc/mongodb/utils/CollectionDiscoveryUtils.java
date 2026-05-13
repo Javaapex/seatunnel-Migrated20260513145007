@@ -112,7 +112,7 @@ public class CollectionDiscoveryUtils {
     public static Pattern includeListAsFlatPattern(
             List<String> includeList, Function<String, Pattern> conversion) {
         if (includeList == null || includeList.isEmpty()) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         String flatPatternLiteral =
                 includeList.stream()

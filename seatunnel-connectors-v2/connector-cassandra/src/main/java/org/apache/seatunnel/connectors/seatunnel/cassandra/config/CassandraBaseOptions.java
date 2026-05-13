@@ -22,7 +22,7 @@ import org.apache.seatunnel.api.configuration.Options;
 
 public class CassandraBaseOptions {
 
-    public static final Integer DEFAULT_BATCH_SIZE = 5000;
+    public static final Integer DEFAULT_BATCH_SIZE = 5000
 
     public static final Option<String> HOST =
             Options.key("host").stringType().noDefaultValue().withDescription("");

@@ -52,6 +52,7 @@ public class CoordinatedEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void assignSplit(int subtaskId, List<SplitT> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         coordinatedSource.addSplits(subtaskId, splits);
     }
 
@@ -62,6 +63,7 @@ public class CoordinatedEnumeratorContext<SplitT extends SourceSplit>
 
     @Override
     public void sendEventToSourceReader(int subtaskId, SourceEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         coordinatedSource.handleEnumeratorEvent(subtaskId, event);
     }
 

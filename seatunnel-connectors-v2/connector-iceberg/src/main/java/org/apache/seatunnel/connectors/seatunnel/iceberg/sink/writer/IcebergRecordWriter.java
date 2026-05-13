@@ -74,6 +74,8 @@ public class IcebergRecordWriter implements RecordWriter {
 
     @Override
     public void write(SeaTunnelRow seaTunnelRow, SeaTunnelRowType rowType) {
+        Objects.requireNonNull(rowType, "rowType cannot be null");
+        Objects.requireNonNull(seaTunnelRow, "seaTunnelRow cannot be null");
         if (writer == null) {
             resetWriter();
         }
@@ -89,12 +91,14 @@ public class IcebergRecordWriter implements RecordWriter {
         try {
             this.writer.write(icebergRecord);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
     @Override
     public void applySchemaChange(SeaTunnelRowType afterRowType, SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
+        Objects.requireNonNull(afterRowType, "afterRowType cannot be null");
         log.info("Apply schema change start. Event type: {}", event.getEventType());
         SchemaChangeWrapper updates = new SchemaChangeWrapper();
         // get the latest schema in case another process updated it

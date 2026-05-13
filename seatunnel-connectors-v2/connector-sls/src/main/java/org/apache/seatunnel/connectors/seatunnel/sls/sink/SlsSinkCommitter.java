@@ -27,7 +27,7 @@ public class SlsSinkCommitter implements SinkCommitter<SlsCommitInfo> {
     @Override
     public List<SlsCommitInfo> commit(List<SlsCommitInfo> commitInfos) throws IOException {
         // nothing to do, when write function, data had sended
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

@@ -33,12 +33,17 @@ public class BoolTypeWriter extends BaseTypeWriter {
             Object value,
             int rowIndex,
             BufferAllocator allocator) {
+        Objects.requireNonNull(allocator, "allocator cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(arrowType, "arrowType cannot be null");
+        Objects.requireNonNull(vector, "vector cannot be null");
         ((BitVector) vector).setSafe(rowIndex, toBoolean(value) ? 1 : 0);
     }
 
     @Override
     public void writeToListWriter(
             UnionListWriter writer, ArrowType arrowType, Object value, BufferAllocator allocator) {
+        Objects.requireNonNull(writer, "writer cannot be null");
         writer.writeBit(toBoolean(value) ? 1 : 0);
     }
 

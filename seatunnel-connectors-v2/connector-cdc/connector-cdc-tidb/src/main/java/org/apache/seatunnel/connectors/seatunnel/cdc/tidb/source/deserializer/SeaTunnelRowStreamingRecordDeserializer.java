@@ -72,7 +72,7 @@ public class SeaTunnelRowStreamingRecordDeserializer
                     }
                     break;
                 } catch (final RuntimeException e) {
-                    throw new RuntimeException(
+                    throw new RuntimeException
                             String.format(
                                     "Fail to deserialize row: %s, table: %s",
                                     row, tableInfo.getId()),

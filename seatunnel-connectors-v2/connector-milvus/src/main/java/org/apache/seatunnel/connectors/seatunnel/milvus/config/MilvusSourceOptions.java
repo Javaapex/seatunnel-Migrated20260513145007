@@ -37,6 +37,6 @@ public class MilvusSourceOptions extends MilvusBaseOptions {
     public static final Option<Integer> RATE_LIMIT =
             Options.key("rate_limit")
                     .intType()
-                    .defaultValue(1000000)
+                    .defaultValue(1000000
                     .withDescription("writer rate limit");
 }

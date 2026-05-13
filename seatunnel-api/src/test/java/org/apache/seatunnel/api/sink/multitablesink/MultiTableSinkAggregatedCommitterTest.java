@@ -53,7 +53,8 @@ public class MultiTableSinkAggregatedCommitterTest {
 
                     @Override
                     public Object combine(List<Object> commitInfos) {
-                        return null;
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
+                        return null; // TODO: Consider returning Optional.empty() instead
                     }
 
                     @Override

@@ -97,7 +97,7 @@ public class DuckDBTypeConverterTest {
     @Test
     void testConvertHugeint() {
         Column column = convert("f_hugeint", "hugeint");
-        Assertions.assertEquals(new DecimalType(38, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(38
         Assertions.assertEquals(38L, column.getColumnLength());
     }
 

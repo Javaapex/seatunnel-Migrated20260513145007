@@ -73,7 +73,7 @@ public class PreviewActionTest {
                         ReadonlyConfig.fromMap(
                                 new HashMap<String, Object>() {
                                     {
-                                        put("base-url", "jdbc:mysql://localhost:9030");
+                                        put("base-url", "jdbc:mysql://localhost:9030
                                         put("username", "root");
                                         put("password", "root");
                                     }

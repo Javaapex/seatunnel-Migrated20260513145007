@@ -34,7 +34,7 @@ public class KuduSourceOptions extends KuduBaseOptions {
     public static final Option<Integer> SCAN_BATCH_SIZE_BYTES =
             Options.key("scan_token_batch_size_bytes")
                     .intType()
-                    .defaultValue(1024 * 1024)
+                    .defaultValue(1024
                     .withDescription(
                             "Kudu scan bytes. The maximum number of bytes read at a time, the default is 1MB");
 

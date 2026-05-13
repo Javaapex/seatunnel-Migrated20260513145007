@@ -73,6 +73,7 @@ public class SqlServerDialect implements JdbcDataSourceDialect {
 
     @Override
     public boolean isDataCollectionIdCaseSensitive(JdbcSourceConfig sourceConfig) {
+        Objects.requireNonNull(sourceConfig, "sourceConfig cannot be null");
         // todo: need to check the case sensitive of the database
         return true;
     }
@@ -134,6 +135,8 @@ public class SqlServerDialect implements JdbcDataSourceDialect {
     @Override
     public SqlServerSourceFetchTaskContext createFetchTaskContext(
             SourceSplitBase sourceSplitBase, JdbcSourceConfig taskSourceConfig) {
+        Objects.requireNonNull(taskSourceConfig, "taskSourceConfig cannot be null");
+        Objects.requireNonNull(sourceSplitBase, "sourceSplitBase cannot be null");
 
         return new SqlServerSourceFetchTaskContext((SqlServerSourceConfig) taskSourceConfig, this);
     }

@@ -52,7 +52,7 @@ public class NotifyTaskStartOperation extends TaskOperation {
                 () -> {
                     AbstractTask task = server.getTaskExecutionService().getTask(taskLocation);
                     task.startCall();
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

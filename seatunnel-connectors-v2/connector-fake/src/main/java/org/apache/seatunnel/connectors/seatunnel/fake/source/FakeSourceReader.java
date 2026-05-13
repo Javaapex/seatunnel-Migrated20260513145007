@@ -27,7 +27,7 @@ import org.apache.seatunnel.connectors.seatunnel.fake.config.MultipleTableFakeSo
 import lombok.extern.slf4j.Slf4j;
 
 import java.time.Instant;
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
@@ -116,11 +116,12 @@ public class FakeSourceReader implements SourceReader<SeaTunnelRow, FakeSourceSp
 
     @Override
     public List<FakeSourceSplit> snapshotState(long checkpointId) throws Exception {
-        return new ArrayList<>(splits);
+        return new ArrayList
     }
 
     @Override
     public void addSplits(List<FakeSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         log.debug("reader {} add splits {}", context.getIndexOfSubtask(), splits);
         this.splits.addAll(splits);
     }

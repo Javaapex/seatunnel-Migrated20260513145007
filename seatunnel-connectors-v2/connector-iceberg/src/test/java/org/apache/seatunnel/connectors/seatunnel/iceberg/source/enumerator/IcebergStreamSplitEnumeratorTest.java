@@ -96,6 +96,7 @@ class IcebergStreamSplitEnumeratorTest {
                 new EventListener() {
                     @Override
                     public void onEvent(Event event) {
+        Objects.requireNonNull(event, "event cannot be null");
                         // no-op
                     }
                 };
@@ -112,6 +113,7 @@ class IcebergStreamSplitEnumeratorTest {
 
         @Override
         public void assignSplit(int subtaskId, java.util.List<IcebergFileScanTaskSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
             // no-op
         }
 

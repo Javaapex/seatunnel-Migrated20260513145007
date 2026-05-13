@@ -94,7 +94,7 @@ public abstract class CatalogUtil {
                         .collect(Collectors.joining(",\n"));
 
         if (template.contains(SaveModePlaceHolder.TABLE_NAME.getPlaceHolder())) {
-            // TODO: Remove this compatibility config
+
             template =
                     template.replaceAll(
                             SaveModePlaceHolder.TABLE_NAME.getReplacePlaceHolder(),

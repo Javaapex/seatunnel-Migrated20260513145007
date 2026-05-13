@@ -36,6 +36,7 @@ public class MongoKeyExtractor implements SerializableFunction<BsonDocument, Bso
 
     @Override
     public BsonDocument apply(BsonDocument bsonDocument) {
+        Objects.requireNonNull(bsonDocument, "bsonDocument cannot be null");
         return Arrays.stream(primaryKey)
                 .filter(bsonDocument::containsKey)
                 .collect(

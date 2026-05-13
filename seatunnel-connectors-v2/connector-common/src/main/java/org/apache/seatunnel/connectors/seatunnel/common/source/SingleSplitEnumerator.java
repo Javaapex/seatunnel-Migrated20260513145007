@@ -55,6 +55,7 @@ public class SingleSplitEnumerator
 
     @Override
     public void addSplitsBack(List<SingleSplit> splits, int subtaskId) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         pendingSplit = splits.get(0);
         assignSplit();
     }

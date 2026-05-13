@@ -44,6 +44,7 @@ public class IntermediateExecutionFlow<F extends FlowConfig> extends Flow {
     }
 
     public void setConfig(F config) {
+        Objects.requireNonNull(config, "config cannot be null");
         this.config = config;
     }
 

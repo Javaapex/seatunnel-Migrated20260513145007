@@ -81,6 +81,7 @@ public class EmbeddingTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new EmbeddingMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

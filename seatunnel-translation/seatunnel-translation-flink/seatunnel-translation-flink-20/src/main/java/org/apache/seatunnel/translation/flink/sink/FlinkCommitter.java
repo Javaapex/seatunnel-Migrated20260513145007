@@ -63,7 +63,7 @@ public class FlinkCommitter<CommT> implements Committer<CommitWrapper<CommT>> {
 
             if (reCommittable != null && !reCommittable.isEmpty()) {
                 log.warn(
-                        "SeaTunnel committer returned {} items for re-commit, but Flink 1.20 sink2 API doesn't support re-commit. These will be ignored.",
+                        "SeaTunnel committer returned {} items for re-commit, but Flink 1.20
                         reCommittable.size());
                 // In Flink 1.20 sink2 API, we can't return failed commits for retry
                 // We mark them as failed with known reason

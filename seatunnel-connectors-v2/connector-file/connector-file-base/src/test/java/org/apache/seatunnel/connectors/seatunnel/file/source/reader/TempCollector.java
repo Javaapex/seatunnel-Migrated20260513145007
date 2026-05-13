@@ -33,11 +33,12 @@ public class TempCollector implements Collector<SeaTunnelRow> {
 
     @Override
     public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
         rows.add(record);
     }
 
     @Override
     public Object getCheckpointLock() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

@@ -28,6 +28,7 @@ public class SourceConfig implements FlowConfig {
     }
 
     public void setEnumeratorTask(TaskLocation enumeratorTask) {
+        Objects.requireNonNull(enumeratorTask, "enumeratorTask cannot be null");
         this.enumeratorTask = enumeratorTask;
     }
 }

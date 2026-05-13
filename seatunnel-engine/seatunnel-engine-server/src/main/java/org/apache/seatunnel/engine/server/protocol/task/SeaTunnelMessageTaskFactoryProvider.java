@@ -42,7 +42,7 @@ import com.hazelcast.spi.impl.NodeEngine;
 import com.hazelcast.spi.impl.NodeEngineImpl;
 
 public class SeaTunnelMessageTaskFactoryProvider implements MessageTaskFactoryProvider {
-    private final Int2ObjectHashMap<MessageTaskFactory> factories = new Int2ObjectHashMap<>(60);
+    private final Int2ObjectHashMap<MessageTaskFactory> factories = new Int2ObjectHashMap<>(60
     public final Node node;
 
     public SeaTunnelMessageTaskFactoryProvider(NodeEngine nodeEngine) {

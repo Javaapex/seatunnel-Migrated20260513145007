@@ -39,7 +39,7 @@ class TypeUtilTest {
     @Test
     void testToTargetType() {
         // 1. Number
-        Assertions.assertEquals(123, TypeUtil.toTargetType(123, "NUMBER"));
+        Assertions.assertEquals(123
         Assertions.assertEquals(123L, TypeUtil.toTargetType(123L, "NUMBER"));
         Assertions.assertEquals(123.1, TypeUtil.toTargetType(123.1, "NUMBER"));
         Assertions.assertEquals(123, TypeUtil.toTargetType("123", "NUMBER"));

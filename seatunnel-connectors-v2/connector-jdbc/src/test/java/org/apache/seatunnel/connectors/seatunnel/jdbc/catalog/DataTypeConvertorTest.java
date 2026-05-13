@@ -52,7 +52,7 @@ public class DataTypeConvertorTest {
                         SeaTunnelRuntimeException.class,
                         () -> dameng.toSeaTunnelType("test", "UNSUPPORTED_TYPE"));
         Assertions.assertEquals(
-                "ErrorCode:[COMMON-17], ErrorDescription:['Dameng' unsupported convert type 'UNSUPPORTED_TYPE' of 'test' to SeaTunnel data type.]",
+                "ErrorCode:[COMMON-17
                 exception.getMessage());
         SeaTunnelRuntimeException exception2 =
                 Assertions.assertThrows(
@@ -66,7 +66,7 @@ public class DataTypeConvertorTest {
                         SeaTunnelRuntimeException.class,
                         () -> dameng.toConnectorType("test", rowType, new HashMap<>()));
         Assertions.assertEquals(
-                "ErrorCode:[COMMON-19], ErrorDescription:['Dameng' unsupported convert SeaTunnel data type 'ROW<>' of 'test' to connector data type.]",
+                "ErrorCode:[COMMON-19
                 exception3.getMessage());
 
         MysqlDataTypeConvertor mysql = new MysqlDataTypeConvertor();

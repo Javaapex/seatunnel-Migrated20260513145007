@@ -58,6 +58,7 @@ public class StarRocksSource
 
     @Override
     public SourceReader createReader(SourceReader.Context readerContext) {
+        Objects.requireNonNull(readerContext, "readerContext cannot be null");
         return new StarRocksSourceReader(readerContext, sourceConfig);
     }
 
@@ -72,6 +73,7 @@ public class StarRocksSource
 
     @Override
     public SourceSplitEnumerator createEnumerator(SourceSplitEnumerator.Context enumeratorContext) {
+        Objects.requireNonNull(enumeratorContext, "enumeratorContext cannot be null");
         return new StartRocksSourceSplitEnumerator(enumeratorContext, sourceConfig);
     }
 }

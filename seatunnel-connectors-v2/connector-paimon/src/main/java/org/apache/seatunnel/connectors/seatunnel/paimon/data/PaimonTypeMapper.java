@@ -40,6 +40,7 @@ public class PaimonTypeMapper implements TypeConverter<BasicTypeDefine<DataType>
 
     @Override
     public Column convert(BasicTypeDefine<DataType> typeDefine) {
+        Objects.requireNonNull(typeDefine, "typeDefine cannot be null");
         return RowTypeConverter.convert(typeDefine);
     }
 

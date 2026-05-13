@@ -77,6 +77,7 @@ public abstract class IoTDBv2AbstractSourceReader
 
     @Override
     public void addSplits(List<IoTDBv2SourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         pendingSplits.addAll(splits);
     }
 

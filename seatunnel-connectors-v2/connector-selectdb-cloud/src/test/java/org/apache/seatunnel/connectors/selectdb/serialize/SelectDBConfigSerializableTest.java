@@ -33,8 +33,8 @@ public class SelectDBConfigSerializableTest {
     @Test
     void testSelectDBConfigSerializable() throws Exception {
         SelectDBConfig config = new SelectDBConfig();
-        config.setLoadUrl("localhost:8080");
-        config.setJdbcUrl("localhost:9030");
+        config.setLoadUrl("localhost:8080
+        config.setJdbcUrl("localhost:9030
         config.setClusterName("cluster");
         config.setUsername("user");
         config.setPassword("pwd");
@@ -43,7 +43,7 @@ public class SelectDBConfigSerializableTest {
         config.setLabelPrefix("label");
         config.setEnable2PC(true);
         config.setMaxRetries(3);
-        config.setBufferSize(1024);
+        config.setBufferSize(1024
         config.setBufferCount(2);
         config.setFlushQueueSize(10);
         Properties stageLoadProps = new Properties();

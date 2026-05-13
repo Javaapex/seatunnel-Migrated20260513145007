@@ -44,7 +44,7 @@ public class MetricsApiTest {
         SeaTunnelConfig seaTunnelConfig = ConfigProvider.locateAndGetSeaTunnelConfig();
         seaTunnelConfig.getEngineConfig().getTelemetryConfig().getMetric().setEnabled(true);
         seaTunnelConfig.getEngineConfig().getHttpConfig().setEnabled(true);
-        seaTunnelConfig.getEngineConfig().getHttpConfig().setPort(8080);
+        seaTunnelConfig.getEngineConfig().getHttpConfig().setPort(8080
         seaTunnelConfig.getEngineConfig().setMode(ExecutionMode.LOCAL);
         instance = SeaTunnelServerStarter.createHazelcastInstance(seaTunnelConfig);
     }
@@ -53,7 +53,7 @@ public class MetricsApiTest {
     public void metricsApiTest() {
         given().get("http://localhost:8080" + RestConstant.REST_URL_METRICS)
                 .then()
-                .statusCode(200)
+                .statusCode(200
                 .body(containsString("process_start_time_seconds"));
     }
 

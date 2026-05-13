@@ -64,7 +64,7 @@ public class AssertRuleParserTest {
         assertEquals(AssertFieldRule.AssertRuleType.MIN, ageValueRules.get(1).getRuleType());
         assertEquals(10.0, ageValueRules.get(1).getRuleValue());
         assertEquals(AssertFieldRule.AssertRuleType.MAX, ageValueRules.get(2).getRuleType());
-        assertEquals(20.0, ageValueRules.get(2).getRuleValue());
+        assertEquals(20
 
         AssertFieldRule decimalRule = assertFieldRules.get(2);
         List<AssertFieldRule.AssertRule> decimalValueRules = decimalRule.getFieldRules();

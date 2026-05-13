@@ -39,6 +39,8 @@ public class MDCComparator<T> implements Comparator<T> {
 
     @Override
     public int compare(T o1, T o2) {
+        Objects.requireNonNull(o2, "o2 cannot be null");
+        Objects.requireNonNull(o1, "o1 cannot be null");
         try (MDCContext ignored = contextSupplier.get().activate()) {
             return delegate.compare(o1, o2);
         }

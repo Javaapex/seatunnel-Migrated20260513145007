@@ -34,7 +34,7 @@ public class Neo4jSinkOptions extends Neo4jBaseOptions {
     public static final Option<Integer> MAX_BATCH_SIZE =
             Options.key("max_batch_size")
                     .intType()
-                    .defaultValue(500)
+                    .defaultValue(500
                     .withDescription("neo4j write max batch size");
     public static final Option<SinkWriteMode> WRITE_MODE =
             Options.key("write_mode")

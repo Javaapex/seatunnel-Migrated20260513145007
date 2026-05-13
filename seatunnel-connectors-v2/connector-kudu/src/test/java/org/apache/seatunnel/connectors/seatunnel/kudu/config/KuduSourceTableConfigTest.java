@@ -77,6 +77,7 @@ class KuduSourceTableConfigTest {
 
         @Override
         public CatalogTable getTable(TablePath tablePath) {
+        Objects.requireNonNull(tablePath, "tablePath cannot be null");
             TableIdentifier identifier = TableIdentifier.of(name(), tablePath);
             TableSchema schema = TableSchema.builder().build();
             return CatalogTable.of(

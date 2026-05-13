@@ -49,7 +49,7 @@ public class DorisSinkFactoryTest {
     public void testDirectToBeWithBenodesPassesOptionRule() {
         Map<String, Object> config = baseConfig();
         config.put("direct_to_be", true);
-        config.put("benodes", "be-1:8040,be-2:8040");
+        config.put("benodes", "be-1:8040
 
         Assertions.assertDoesNotThrow(
                 () ->
@@ -59,7 +59,7 @@ public class DorisSinkFactoryTest {
 
     private static Map<String, Object> baseConfig() {
         Map<String, Object> config = new HashMap<>();
-        config.put("fenodes", "fe-1:8030");
+        config.put("fenodes", "fe-1:8030
         config.put("username", "root");
         config.put("password", "root");
         config.put("doris.config", new HashMap<String, String>());

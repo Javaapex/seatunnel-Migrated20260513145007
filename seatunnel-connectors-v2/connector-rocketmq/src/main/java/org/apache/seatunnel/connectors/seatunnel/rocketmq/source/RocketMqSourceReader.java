@@ -221,6 +221,7 @@ public class RocketMqSourceReader implements SourceReader<SeaTunnelRow, RocketMq
 
     @Override
     public void addSplits(List<RocketMqSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         running = true;
         splits.forEach(
                 s -> {

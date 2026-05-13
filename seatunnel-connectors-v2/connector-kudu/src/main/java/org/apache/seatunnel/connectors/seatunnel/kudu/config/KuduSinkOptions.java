@@ -39,7 +39,7 @@ public class KuduSinkOptions extends KuduBaseOptions {
     public static final Option<Integer> BATCH_SIZE =
             Options.key("batch_size")
                     .intType()
-                    .defaultValue(1024)
+                    .defaultValue(1024
                     .withDescription(
                             "the flush max size (includes all append, upsert and delete records), over this number"
                                     + " of records, will flush data. The default value is 100.");
@@ -47,7 +47,7 @@ public class KuduSinkOptions extends KuduBaseOptions {
     public static final Option<Integer> BUFFER_FLUSH_INTERVAL =
             Options.key("buffer_flush_interval")
                     .intType()
-                    .defaultValue(10000)
+                    .defaultValue(10000
                     .withDescription(
                             "the flush interval mills, over this time, asynchronous threads will flush data. The "
                                     + "default value is 1s.");

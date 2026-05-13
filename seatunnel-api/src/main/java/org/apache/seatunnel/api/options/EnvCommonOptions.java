@@ -134,5 +134,5 @@ public class EnvCommonOptions {
                     .stringType()
                     .noDefaultValue()
                     .withDescription(
-                            "The http path of the metadata lake, for example: http://localhost:8090/api/metalakes/laowang_test/catalogs/");
+                            "The http path of the metadata lake, for example: http://localhost:8090
 }

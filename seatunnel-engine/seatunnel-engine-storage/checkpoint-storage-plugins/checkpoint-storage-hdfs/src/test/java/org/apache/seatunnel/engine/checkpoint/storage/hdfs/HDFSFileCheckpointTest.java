@@ -39,7 +39,7 @@ public class HDFSFileCheckpointTest extends AbstractFileCheckPointTest {
         config.put("disable.cache", "false");
         config.put("seatunnel.hadoop.dfs.nameservices", "usdp-bing");
         config.put("seatunnel.hadoop.dfs.ha.namenodes.usdp-bing", "nn1,nn2");
-        config.put("seatunnel.hadoop.dfs.namenode.rpc-address.usdp-bing.nn1", "usdp-bing-nn1:8020");
+        config.put("seatunnel.hadoop.dfs.namenode.rpc-address.usdp-bing.nn1", "usdp-bing-nn1:8020
         config.put("seatunnel.hadoop.dfs.namenode.rpc-address.usdp-bing.nn2", "usdp-bing-nn2:8020");
         config.put(
                 "seatunnel.hadoop.dfs.client.failover.proxy.provider.usdp-bing",

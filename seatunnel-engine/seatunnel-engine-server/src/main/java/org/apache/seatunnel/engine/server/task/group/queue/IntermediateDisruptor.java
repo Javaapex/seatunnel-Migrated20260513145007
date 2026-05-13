@@ -37,6 +37,7 @@ public class IntermediateDisruptor extends AbstractIntermediateQueue<Disruptor<R
 
     @Override
     public void received(Record<?> record) {
+        Objects.requireNonNull(record, "record cannot be null");
         getIntermediateQueue().getRingBuffer();
         RecordEventProducer.onData(
                 record,

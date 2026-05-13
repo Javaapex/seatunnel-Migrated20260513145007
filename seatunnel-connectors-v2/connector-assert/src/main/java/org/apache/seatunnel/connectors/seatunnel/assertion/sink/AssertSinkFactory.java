@@ -43,6 +43,7 @@ public class AssertSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new AssertSink(context.getOptions(), context.getCatalogTable());
     }
 }

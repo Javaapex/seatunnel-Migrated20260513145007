@@ -29,7 +29,7 @@ public class EasysearchSinkCommonOptions {
                     .listType()
                     .noDefaultValue()
                     .withDescription(
-                            "Easysearch cluster http address, the format is host:port, allowing multiple hosts to be specified. Such as [\"host1:9200\", \"host2:9200\"]");
+                            "Easysearch cluster http address, the format is host:port, allowing multiple hosts to be specified. Such as [\"host1:9200
 
     public static final Option<String> INDEX =
             Options.key("index")

@@ -59,6 +59,7 @@ public class Web3jSource extends AbstractSingleSplitSource<SeaTunnelRow> {
 
     @Override
     public void setJobContext(JobContext jobContext) {
+        Objects.requireNonNull(jobContext, "jobContext cannot be null");
         this.jobContext = jobContext;
     }
 

@@ -39,7 +39,7 @@ public class MongodbIncrementalSourceOptions extends SourceOptions implements Ta
                     .noDefaultValue()
                     .withDescription(
                             "The comma-separated list of hostname and port pairs of the MongoDB servers. "
-                                    + "eg. localhost:27017,localhost:27018");
+                                    + "eg. localhost:27017
 
     public static final Option<String> USERNAME =
             Options.key("username")
@@ -76,7 +76,7 @@ public class MongodbIncrementalSourceOptions extends SourceOptions implements Ta
                     .noDefaultValue()
                     .withDescription(
                             "The ampersand-separated MongoDB connection options. "
-                                    + "eg. replicaSet=test&connectTimeoutMS=300000");
+                                    + "eg. replicaSet=test&connectTimeoutMS=300000
 
     public static final Option<Integer> BATCH_SIZE =
             Options.key("batch.size")

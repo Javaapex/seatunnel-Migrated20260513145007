@@ -115,6 +115,8 @@ public class PostgresChunkSplitter extends AbstractJdbcSourceChunkSplitter {
     @Override
     public String buildSplitScanQuery(
             Table table, SeaTunnelRowType splitKeyType, boolean isFirstSplit, boolean isLastSplit) {
+        Objects.requireNonNull(splitKeyType, "splitKeyType cannot be null");
+        Objects.requireNonNull(table, "table cannot be null");
         return PostgresUtils.buildSplitScanQuery(table, splitKeyType, isFirstSplit, isLastSplit);
     }
 

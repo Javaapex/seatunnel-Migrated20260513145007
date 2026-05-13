@@ -23,11 +23,13 @@ import org.apache.seatunnel.shade.org.apache.arrow.vector.types.Types;
 public class NullConverter implements Converter<NullVector> {
     @Override
     public Object convert(int rowIndex, NullVector fieldVector) {
-        return null;
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.NULL == type;
     }
 }

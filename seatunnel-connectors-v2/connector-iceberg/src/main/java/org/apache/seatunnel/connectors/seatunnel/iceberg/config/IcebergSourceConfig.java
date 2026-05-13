@@ -73,6 +73,7 @@ public class IcebergSourceConfig extends IcebergCommonConfig {
     }
 
     public SourceTableConfig getTableConfig(TablePath tablePath) {
+        Objects.requireNonNull(tablePath, "tablePath cannot be null");
         return tableList.stream()
                 .filter(tableConfig -> tableConfig.getTablePath().equals(tablePath))
                 .findFirst()

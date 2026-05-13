@@ -60,6 +60,7 @@ public class InMemoryAggregatedCommitter
     public void setMultiTableResourceManager(
             MultiTableResourceManager<InMemoryConnection> multiTableResourceManager,
             int queueIndex) {
+        Objects.requireNonNull(multiTableResourceManager, "multiTableResourceManager cannot be null");
         events.add("setMultiTableResourceManager" + queueIndex);
         this.resourceManager = (InMemoryMultiTableResourceManager) multiTableResourceManager;
         resourceManagers.add(this.resourceManager);
@@ -76,6 +77,7 @@ public class InMemoryAggregatedCommitter
 
     @Override
     public InMemoryAggregatedCommitInfo combine(List<InMemoryCommitInfo> commitInfos) {
+        Objects.requireNonNull(commitInfos, "commitInfos cannot be null");
         return new InMemoryAggregatedCommitInfo();
     }
 

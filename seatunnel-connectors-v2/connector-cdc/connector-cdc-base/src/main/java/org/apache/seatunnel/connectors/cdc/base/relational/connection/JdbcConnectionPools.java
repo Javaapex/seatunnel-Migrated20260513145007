@@ -50,6 +50,8 @@ public class JdbcConnectionPools implements ConnectionPools<HikariDataSource, Jd
     @Override
     public HikariDataSource getOrCreateConnectionPool(
             ConnectionPoolId poolId, JdbcSourceConfig sourceConfig) {
+        Objects.requireNonNull(sourceConfig, "sourceConfig cannot be null");
+        Objects.requireNonNull(poolId, "poolId cannot be null");
         synchronized (pools) {
             if (!pools.containsKey(poolId)) {
                 LOG.debug("Create and register connection pool {}", poolId);

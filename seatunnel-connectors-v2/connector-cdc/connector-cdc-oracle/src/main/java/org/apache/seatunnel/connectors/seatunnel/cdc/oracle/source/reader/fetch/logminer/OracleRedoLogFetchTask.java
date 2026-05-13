@@ -143,6 +143,9 @@ public class OracleRedoLogFetchTask implements FetchTask<SourceSplitBase> {
                 ChangeEventSourceContext context,
                 OraclePartition oraclePartition,
                 OracleOffsetContext offsetContext) {
+        Objects.requireNonNull(offsetContext, "offsetContext cannot be null");
+        Objects.requireNonNull(oraclePartition, "oraclePartition cannot be null");
+        Objects.requireNonNull(context, "context cannot be null");
             this.context = context;
             super.execute(context, oraclePartition, offsetContext);
         }

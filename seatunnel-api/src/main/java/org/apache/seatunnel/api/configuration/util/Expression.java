@@ -39,6 +39,7 @@ public class Expression {
     }
 
     public Expression and(Expression next) {
+        Objects.requireNonNull(next, "next cannot be null");
         addExpression(true, next);
         return this;
     }
@@ -76,6 +77,7 @@ public class Expression {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (this == obj) {
             return true;
         }

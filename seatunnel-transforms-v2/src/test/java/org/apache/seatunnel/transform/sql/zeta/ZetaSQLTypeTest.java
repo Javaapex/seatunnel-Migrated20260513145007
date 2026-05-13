@@ -247,7 +247,7 @@ public class ZetaSQLTypeTest {
         parseDateTime.setParameters(
                 new ExpressionList<>(
                         Arrays.asList(
-                                new StringValue("2025-05-21 12:00:00"),
+                                new StringValue("2025
                                 new StringValue("yyyy-MM-dd HH:mm:ss"))));
         Assertions.assertEquals(
                 LocalTimeType.LOCAL_DATE_TIME_TYPE, type.getExpressionType(parseDateTime));

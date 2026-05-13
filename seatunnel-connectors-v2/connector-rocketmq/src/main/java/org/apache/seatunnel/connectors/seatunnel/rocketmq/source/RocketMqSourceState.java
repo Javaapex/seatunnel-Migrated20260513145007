@@ -34,6 +34,7 @@ public class RocketMqSourceState implements Serializable {
     }
 
     public void setAssignSplits(Set<RocketMqSourceSplit> assignSplits) {
+        Objects.requireNonNull(assignSplits, "assignSplits cannot be null");
         this.assignSplits = assignSplits;
     }
 }

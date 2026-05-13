@@ -50,6 +50,7 @@ public class WeChatSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new WeChatSink(context.getOptions(), context.getCatalogTable());
     }
 }

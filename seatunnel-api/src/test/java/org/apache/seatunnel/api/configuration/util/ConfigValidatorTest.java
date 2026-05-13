@@ -87,9 +87,9 @@ public class ConfigValidatorTest {
         Executable executable = () -> validate(config, rule);
 
         // absent
-        config.put(TEST_PORTS.key(), "[9090]");
+        config.put(TEST_PORTS.key(), "[9090
         assertEquals(
-                "ErrorCode:[API-02], ErrorDescription:[Option item validate failed] - There are unconfigured options, the options('username', 'password') are required.",
+                "ErrorCode:[API-02
                 assertThrows(OptionValidationException.class, executable).getMessage());
 
         config.put(KEY_USERNAME.key(), "asuka");

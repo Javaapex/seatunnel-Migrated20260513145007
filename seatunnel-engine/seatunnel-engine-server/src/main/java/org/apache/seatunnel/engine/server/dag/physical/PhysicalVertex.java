@@ -92,7 +92,7 @@ public class PhysicalVertex {
     // file,
     // which contains more information about the Jar package file, including the name of the
     // connector plugin using the current Jar, the type of the current Jar package, and so on.
-    // TODO: Only use List<Set<ConnectorJarIdentifier>>to save more information about the Jar
+
     // package,
     // including the storage path of the Jar package on the server.
     private final List<Set<ConnectorJarIdentifier>> connectorJarIdentifiers;

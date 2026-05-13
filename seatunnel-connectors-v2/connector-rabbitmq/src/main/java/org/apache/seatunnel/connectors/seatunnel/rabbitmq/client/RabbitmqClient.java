@@ -96,6 +96,8 @@ public class RabbitmqClient implements AutoCloseable {
      */
     public DefaultConsumer getQueueingConsumer(
             BlockingQueue<DeliveryMessage> queue, String splitId) {
+        Objects.requireNonNull(splitId, "splitId cannot be null");
+        Objects.requireNonNull(queue, "queue cannot be null");
         return new QueueingConsumer(channel, queue, splitId);
     }
 
@@ -153,6 +155,7 @@ public class RabbitmqClient implements AutoCloseable {
      * @param msg message body
      */
     public void write(byte[] msg) {
+        Objects.requireNonNull(msg, "msg cannot be null");
         try {
             if (StringUtils.isEmpty(config.getRoutingKey())) {
                 channel.basicPublish("", config.getQueueName(), null, msg);

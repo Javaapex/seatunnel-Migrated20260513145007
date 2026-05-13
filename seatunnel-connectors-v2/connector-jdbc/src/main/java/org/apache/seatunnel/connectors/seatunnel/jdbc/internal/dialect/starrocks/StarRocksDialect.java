@@ -29,6 +29,7 @@ public class StarRocksDialect extends MysqlDialect {
 
     @Override
     public String hashModForField(String fieldName, int mod) {
+        Objects.requireNonNull(fieldName, "fieldName cannot be null");
         return "ABS(murmur_hash3_32(" + quoteIdentifier(fieldName) + ") % " + mod + ")";
     }
 }

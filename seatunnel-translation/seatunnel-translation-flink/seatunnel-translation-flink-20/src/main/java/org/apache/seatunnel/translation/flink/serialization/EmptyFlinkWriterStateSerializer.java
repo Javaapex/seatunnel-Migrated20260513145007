@@ -25,7 +25,7 @@ import java.io.IOException;
 
 /**
  * Empty serializer for FlinkWriterState when the SeaTunnel sink doesn't support state management.
- * This serializer is used to satisfy Flink 1.20's requirement that
+ * This serializer is used to satisfy Flink 1.20
  * SupportsWriterState.getWriterStateSerializer() must return a non-null value.
  *
  * @param <T> The generic type of writer state (unused in this implementation)

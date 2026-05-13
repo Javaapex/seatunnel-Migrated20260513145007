@@ -39,6 +39,6 @@ public class SparkConfValidateCommand implements Command<SparkCommandArgs> {
     @Override
     public void execute() throws ConfigCheckException {
         Path configPath = FileUtils.getConfigPath(sparkCommandArgs);
-        // TODO: validate the config by new api
+
     }
 }

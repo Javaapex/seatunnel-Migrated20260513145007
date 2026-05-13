@@ -30,7 +30,12 @@ import java.util.stream.Collectors;
 
 public class FixedSizeListConverter implements Converter<FixedSizeListVector> {
     @Override
-    public Object convert(int rowIndex, FixedSizeListVector fieldVector) {
+    public Object convert(
+            int rowIndex,
+            FixedSizeListVector fieldVector,
+            Map<String, Function> genericsConverters) {
+        Objects.requireNonNull(genericsConverters, "genericsConverters cannot be null");
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         return fieldVector.isNull(rowIndex) ? null : fieldVector.getObject(rowIndex);
     }
 
@@ -40,7 +45,7 @@ public class FixedSizeListConverter implements Converter<FixedSizeListVector> {
             FixedSizeListVector fieldVector,
             Map<String, Function> genericsConverters) {
         if (fieldVector.isNull(rowIndex)) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         List<?> listData = fieldVector.getObject(rowIndex);
         Function converter = genericsConverters.get(ARRAY_KEY);
@@ -63,6 +68,7 @@ public class FixedSizeListConverter implements Converter<FixedSizeListVector> {
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.FIXED_SIZE_LIST == type;
     }
 }

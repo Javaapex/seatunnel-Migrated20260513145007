@@ -59,7 +59,9 @@ public class FlinkRowCollector implements Collector<SeaTunnelRow> {
     }
 
     @Override
-    public void collect(SeaTunnelRow record) {
+    public void collect(SchemaChangeEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
+        Objects.requireNonNull(record, "record cannot be null");
         flowControlGate.audit(record);
         try {
             readerOutput.collect(record);
@@ -68,7 +70,7 @@ public class FlinkRowCollector implements Collector<SeaTunnelRow> {
             sourceReadQPS.markEvent();
             emptyThisPollNext = false;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 
@@ -98,6 +100,7 @@ public class FlinkRowCollector implements Collector<SeaTunnelRow> {
     }
 
     public FlinkRowCollector withReaderOutput(ReaderOutput<SeaTunnelRow> readerOutput) {
+        Objects.requireNonNull(readerOutput, "readerOutput cannot be null");
         this.readerOutput = readerOutput;
         this.emptyThisPollNext = true;
         return this;

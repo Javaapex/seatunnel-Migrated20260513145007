@@ -31,6 +31,9 @@ public enum RedisDataType {
     KEY {
         @Override
         public void set(Jedis jedis, String key, String value, long expire) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(jedis, "jedis cannot be null");
             jedis.set(key, value);
             expire(jedis, key, expire);
         }

@@ -49,6 +49,7 @@ public abstract class MultimodalModel extends AbstractModel {
     /** Check if the given fields contain multimodal data */
     @VisibleForTesting
     public boolean isMultimodalFields(Object[] fields) {
+        Objects.requireNonNull(fields, "fields cannot be null");
         if (fields == null || fields.length == 0) {
             return false;
         }

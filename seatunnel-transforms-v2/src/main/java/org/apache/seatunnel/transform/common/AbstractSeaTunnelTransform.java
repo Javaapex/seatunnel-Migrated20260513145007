@@ -78,6 +78,7 @@ public abstract class AbstractSeaTunnelTransform<T, R> implements SeaTunnelTrans
     }
 
     public R transform(SeaTunnelRow row) {
+        Objects.requireNonNull(row, "row cannot be null");
         try {
             return transformRow(row);
         } catch (ErrorDataTransformException e) {
@@ -85,13 +86,13 @@ public abstract class AbstractSeaTunnelTransform<T, R> implements SeaTunnelTrans
                 ErrorHandleWay errorHandleWay = e.getErrorHandleWay();
                 if (errorHandleWay.allowSkipThisRow()) {
                     log.debug("Skip row due to error", e);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 }
                 throw e;
             }
             if (rowErrorHandleWay.allowSkip()) {
                 log.debug("Skip row due to error", e);
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
             throw e;
         }

@@ -41,7 +41,7 @@ public class Flink13Container extends AbstractTestFlinkContainer {
 
     @Override
     protected String getDockerImage() {
-        return "tyrantlucifer/flink:1.13.6-scala_2.11_hadoop27";
+        return "tyrantlucifer/flink:1.13
     }
 
     @Override

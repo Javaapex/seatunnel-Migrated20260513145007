@@ -31,7 +31,10 @@ import java.util.stream.Collectors;
 
 public class LargeListConverter implements Converter<LargeListVector> {
     @Override
-    public Object convert(int rowIndex, LargeListVector fieldVector) {
+    public Object convert(
+            int rowIndex, LargeListVector fieldVector, Map<String, Function> genericsConverters) {
+        Objects.requireNonNull(genericsConverters, "genericsConverters cannot be null");
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         return fieldVector.isNull(rowIndex) ? null : fieldVector.getObject(rowIndex);
     }
 
@@ -39,7 +42,7 @@ public class LargeListConverter implements Converter<LargeListVector> {
     public Object convert(
             int rowIndex, LargeListVector fieldVector, Map<String, Function> genericsConverters) {
         if (fieldVector.isNull(rowIndex)) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         if (fieldVector.isEmpty(rowIndex)) {
             return Collections.emptyList();
@@ -65,6 +68,7 @@ public class LargeListConverter implements Converter<LargeListVector> {
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.LARGELIST == type;
     }
 }

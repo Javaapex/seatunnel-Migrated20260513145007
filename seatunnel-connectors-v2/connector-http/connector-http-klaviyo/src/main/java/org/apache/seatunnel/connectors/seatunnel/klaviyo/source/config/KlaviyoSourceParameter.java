@@ -26,6 +26,7 @@ public class KlaviyoSourceParameter extends HttpParameter {
 
     @Override
     public void buildWithConfig(ReadonlyConfig pluginConfig) {
+        Objects.requireNonNull(pluginConfig, "pluginConfig cannot be null");
         super.buildWithConfig(pluginConfig);
         // put authorization in headers
         this.headers = this.getHeaders() == null ? new HashMap<>() : this.getHeaders();

@@ -26,6 +26,7 @@ import lombok.experimental.UtilityClass;
 public class HiveMetaStoreProxyUtils {
 
     public boolean enableKerberos(ReadonlyConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
         boolean kerberosPrincipalEmpty =
                 config.getOptional(FileBaseSourceOptions.KERBEROS_PRINCIPAL).isPresent();
         boolean kerberosKeytabPathEmpty =

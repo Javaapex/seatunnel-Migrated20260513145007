@@ -24,6 +24,8 @@ import java.util.HashMap;
 
 public class LemlistSourceParameter extends HttpParameter {
     public void buildWithConfig(ReadonlyConfig pluginConfig, String accessToken) {
+        Objects.requireNonNull(accessToken, "accessToken cannot be null");
+        Objects.requireNonNull(pluginConfig, "pluginConfig cannot be null");
         super.buildWithConfig(pluginConfig);
         // put authorization in headers
         this.headers = this.getHeaders() == null ? new HashMap<>() : this.getHeaders();

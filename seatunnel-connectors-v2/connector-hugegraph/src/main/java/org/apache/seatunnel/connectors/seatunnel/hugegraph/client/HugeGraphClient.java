@@ -40,7 +40,7 @@ import java.util.List;
 
 public final class HugeGraphClient {
 
-    // TODO: Add handling for schema fetch failures.
+
     private static final Logger LOG = LoggerFactory.getLogger(HugeGraphClient.class);
 
     private HugeClient client;

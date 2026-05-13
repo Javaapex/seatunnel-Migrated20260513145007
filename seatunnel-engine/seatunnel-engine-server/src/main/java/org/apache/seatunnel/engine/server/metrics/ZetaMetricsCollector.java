@@ -48,6 +48,7 @@ public class ZetaMetricsCollector implements MetricsCollector {
 
     @Override
     public void collectLong(MetricDescriptor descriptor, long value) {
+        Objects.requireNonNull(descriptor, "descriptor cannot be null");
         if (metricDescriptorPredicate.test(descriptor)) {
             compressor.addLong(addPrefixFn.apply(descriptor), value);
         }
@@ -62,6 +63,7 @@ public class ZetaMetricsCollector implements MetricsCollector {
 
     @Override
     public void collectException(MetricDescriptor descriptor, Exception e) {
+        Objects.requireNonNull(e, "e cannot be null");
         if (metricDescriptorPredicate.test(descriptor)) {
             logger.warning("Exception when rendering job metrics: " + e, e);
         }

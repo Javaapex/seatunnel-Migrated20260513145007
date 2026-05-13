@@ -57,7 +57,7 @@ public class SinkRegisterOperation extends TracingOperation implements Identifie
                     SinkAggregatedCommitterTask<?, ?> task =
                             server.getTaskExecutionService().getTask(committerTaskID);
                     task.receivedWriterRegister(writerTaskID, readerAddress);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

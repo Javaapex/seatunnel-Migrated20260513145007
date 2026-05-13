@@ -49,6 +49,7 @@ public class FieldEncryptTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new FieldEncryptMultiCatalogTransform(
                         context.getCatalogTables(), context.getOptions());

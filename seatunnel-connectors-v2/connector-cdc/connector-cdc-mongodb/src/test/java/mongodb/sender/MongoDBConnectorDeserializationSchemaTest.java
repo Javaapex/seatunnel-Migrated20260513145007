@@ -132,7 +132,7 @@ public class MongoDBConnectorDeserializationSchemaTest {
 
         // Build SourceRecord
         Map<String, String> partitionMap =
-                MongodbRecordUtils.createPartitionMap("localhost:27017", "inventory", "products");
+                MongodbRecordUtils.createPartitionMap("localhost:27017
 
         BsonDocument valueDocument =
                 new BsonDocument()
@@ -171,7 +171,7 @@ public class MongoDBConnectorDeserializationSchemaTest {
                 new MongoDBConnectorDeserializationSchema(Collections.singletonList(catalogTable));
         // check int
         Assertions.assertEquals(
-                123456, schema.convertToObject(getDataType("int"), new BsonInt32(123456)));
+                123456
         Assertions.assertEquals(
                 Integer.MAX_VALUE,
                 schema.convertToObject(getDataType("int"), new BsonInt64(Integer.MAX_VALUE)));
@@ -261,7 +261,7 @@ public class MongoDBConnectorDeserializationSchemaTest {
                             if (fieldName.equals(fieldNames[i])) {
                                 return tableSchema.getColumns().get(i).getDataType();
                             }
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         })
                 .filter(Objects::nonNull)
                 .findFirst()

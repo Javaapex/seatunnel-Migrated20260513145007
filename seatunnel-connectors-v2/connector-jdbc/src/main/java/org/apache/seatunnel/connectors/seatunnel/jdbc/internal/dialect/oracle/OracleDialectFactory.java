@@ -36,11 +36,18 @@ public class OracleDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:oracle:thin:");
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(
+            @Nonnull String compatibleMode,
+            String fieldIde,
+            JdbcConnectionConfig jdbcConnectionConfig) {
+        Objects.requireNonNull(jdbcConnectionConfig, "jdbcConnectionConfig cannot be null");
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         return new OracleDialect();
     }
 

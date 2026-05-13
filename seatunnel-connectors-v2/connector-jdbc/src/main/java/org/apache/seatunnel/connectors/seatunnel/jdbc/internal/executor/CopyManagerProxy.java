@@ -87,6 +87,6 @@ class CopyManagerProxy {
                 }
             }
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

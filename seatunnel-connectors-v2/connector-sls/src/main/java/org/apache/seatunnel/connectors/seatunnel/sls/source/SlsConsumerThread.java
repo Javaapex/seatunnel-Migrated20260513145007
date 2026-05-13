@@ -49,7 +49,7 @@ public class SlsConsumerThread implements Runnable {
                         task.accept(client);
                     }
                 } catch (Exception e) {
-                    throw new RuntimeException(e);
+                    throw new RuntimeException
                 }
             }
         } finally {
@@ -58,7 +58,7 @@ public class SlsConsumerThread implements Runnable {
                     client.shutdown();
                 }
             } catch (Throwable t) {
-                throw new RuntimeException(t);
+                throw new RuntimeException
             }
         }
     }

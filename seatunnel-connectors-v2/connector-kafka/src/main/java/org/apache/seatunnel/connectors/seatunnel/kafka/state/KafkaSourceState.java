@@ -36,6 +36,7 @@ public class KafkaSourceState implements Serializable {
     }
 
     public void setAssignedSplit(Set<KafkaSourceSplit> assignedSplit) {
+        Objects.requireNonNull(assignedSplit, "assignedSplit cannot be null");
         this.assignedSplit = assignedSplit;
     }
 }

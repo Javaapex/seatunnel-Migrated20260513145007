@@ -53,6 +53,7 @@ public class ReadStrategySplitFallbackTest {
 
         @Override
         public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
             rows.add(record);
         }
 

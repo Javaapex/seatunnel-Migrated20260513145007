@@ -63,6 +63,7 @@ public class BasicType<T> implements SeaTunnelDataType<T> {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (this == obj) {
             return true;
         }

@@ -171,7 +171,7 @@ public class SeaTunnelConfValidateCommandTest {
                                     .toURI())
                     .toString();
         } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 }

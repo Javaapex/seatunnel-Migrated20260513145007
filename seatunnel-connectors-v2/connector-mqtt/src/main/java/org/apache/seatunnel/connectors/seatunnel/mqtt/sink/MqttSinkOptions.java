@@ -26,7 +26,7 @@ public class MqttSinkOptions {
             Options.key("url")
                     .stringType()
                     .noDefaultValue()
-                    .withDescription("MQTT broker URL, e.g. tcp://localhost:1883");
+                    .withDescription("MQTT broker URL, e.g. tcp://localhost:1883
 
     public static final Option<String> TOPIC =
             Options.key("topic")
@@ -76,14 +76,14 @@ public class MqttSinkOptions {
     public static final Option<Integer> RETRY_TIMEOUT =
             Options.key("retry_timeout")
                     .intType()
-                    .defaultValue(5000)
+                    .defaultValue(5000
                     .withDescription(
                             "Maximum time in milliseconds to retry publishing on transient failures");
 
     public static final Option<Integer> CONNECTION_TIMEOUT =
             Options.key("connection_timeout")
                     .intType()
-                    .defaultValue(30)
+                    .defaultValue(30
                     .withDescription("MQTT connection timeout in seconds");
 
     public static final Option<Boolean> CLEAN_SESSION =

@@ -120,12 +120,14 @@ public class HybridSplitAssigner<C extends SourceConfig> implements SplitAssigne
 
     @Override
     public void onCompletedSplits(List<SnapshotSplitWatermark> completedSplitWatermarks) {
+        Objects.requireNonNull(completedSplitWatermarks, "completedSplitWatermarks cannot be null");
         snapshotSplitAssigner.onCompletedSplits(completedSplitWatermarks);
         incrementalSplitAssigner.onCompletedSplits(completedSplitWatermarks);
     }
 
     @Override
     public void addSplits(Collection<SourceSplitBase> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         List<SourceSplitBase> snapshotSplits = new ArrayList<>();
         List<SourceSplitBase> incrementalSplits = new ArrayList<>();
         for (SourceSplitBase split : splits) {
@@ -163,6 +165,7 @@ public class HybridSplitAssigner<C extends SourceConfig> implements SplitAssigne
     }
 
     public boolean completedSnapshotPhase(List<TableId> tableIds) {
+        Objects.requireNonNull(tableIds, "tableIds cannot be null");
         return Arrays.asList(
                         snapshotSplitAssigner.completedSnapshotPhase(tableIds),
                         incrementalSplitAssigner.completedSnapshotPhase(tableIds))

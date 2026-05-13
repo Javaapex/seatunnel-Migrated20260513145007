@@ -68,7 +68,7 @@ public class IcebergStreamSplitEnumerator extends AbstractSplitEnumerator {
         this.tableOffsets = new ConcurrentHashMap<>();
         if (state != null) {
             if (state.getLastEnumeratedPosition() != null) {
-                // TODO: Waiting for migration to complete before remove
+
                 state.setPendingTable(
                         catalogTables.values().stream().findFirst().get().getTablePath());
             }

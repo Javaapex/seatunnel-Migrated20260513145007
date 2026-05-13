@@ -17,7 +17,7 @@
 
 package org.apache.seatunnel.connectors.seatunnel.pulsar.config;
 
-// TODO: more field
+
 
 import org.apache.pulsar.shade.com.google.common.base.Preconditions;
 import org.apache.pulsar.shade.org.apache.commons.lang3.StringUtils;

@@ -31,6 +31,8 @@ import com.google.auto.service.AutoService;
 public class PaimonCatalogFactory implements CatalogFactory {
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig readonlyConfig) {
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         return new PaimonCatalog(catalogName, readonlyConfig);
     }
 

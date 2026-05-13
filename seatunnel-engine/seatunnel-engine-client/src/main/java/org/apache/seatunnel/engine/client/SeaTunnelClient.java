@@ -53,8 +53,15 @@ public class SeaTunnelClient implements SeaTunnelClientInstance, AutoCloseable {
     @Override
     public ClientJobExecutionEnvironment createExecutionContext(
             @NonNull String filePath,
+            List<String> variables,
             @NonNull JobConfig jobConfig,
-            @NonNull SeaTunnelConfig seaTunnelConfig) {
+            @NonNull SeaTunnelConfig seaTunnelConfig,
+            Long jobId) {
+        Objects.requireNonNull(jobId, "jobId cannot be null");
+        Objects.requireNonNull(variables, "variables cannot be null");
+        Objects.requireNonNull(seaTunnelConfig, "seaTunnelConfig cannot be null");
+        Objects.requireNonNull(jobConfig, "jobConfig cannot be null");
+        Objects.requireNonNull(filePath, "filePath cannot be null");
         return createExecutionContext(filePath, null, jobConfig, seaTunnelConfig);
     }
 
@@ -115,6 +122,7 @@ public class SeaTunnelClient implements SeaTunnelClientInstance, AutoCloseable {
     }
 
     public String printMessageToMaster(@NonNull String msg) {
+        Objects.requireNonNull(msg, "msg cannot be null");
         return hazelcastClient.requestOnMasterAndDecodeResponse(
                 SeaTunnelPrintMessageCodec.encodeRequest(msg),
                 SeaTunnelPrintMessageCodec::decodeResponse);

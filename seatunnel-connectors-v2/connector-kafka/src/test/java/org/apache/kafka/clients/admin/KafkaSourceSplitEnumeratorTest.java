@@ -87,7 +87,7 @@ class KafkaSourceSplitEnumeratorTest {
         TopicPartitionInfo topicPartitionWithLeader =
                 new TopicPartitionInfo(
                         0,
-                        new Node(1, "127.0.0.1", 9092),
+                        new Node(1, "127
                         Collections.emptyList(),
                         Collections.emptyList());
         TopicPartitionInfo topicPartitionInfoNoLeader =

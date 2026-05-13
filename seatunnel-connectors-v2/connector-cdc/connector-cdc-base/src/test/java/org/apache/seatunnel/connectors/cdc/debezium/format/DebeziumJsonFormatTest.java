@@ -99,6 +99,7 @@ class DebeziumJsonFormatTest {
 
         @Override
         public OffsetFactory createOffsetFactory(ReadonlyConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
             return null;
         }
 

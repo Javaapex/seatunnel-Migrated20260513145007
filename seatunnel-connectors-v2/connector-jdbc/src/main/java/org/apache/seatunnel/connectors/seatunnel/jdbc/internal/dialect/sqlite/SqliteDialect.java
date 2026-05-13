@@ -44,6 +44,7 @@ public class SqliteDialect implements JdbcDialect {
 
     @Override
     public String quoteIdentifier(String identifier) {
+        Objects.requireNonNull(identifier, "identifier cannot be null");
         return "`" + identifier + "`";
     }
 

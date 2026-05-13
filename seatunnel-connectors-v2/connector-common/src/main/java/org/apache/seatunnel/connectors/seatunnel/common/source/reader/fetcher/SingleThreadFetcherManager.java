@@ -51,6 +51,7 @@ public class SingleThreadFetcherManager<E, SplitT extends SourceSplit>
 
     @Override
     public void addSplits(Collection<SplitT> splitsToAdd) {
+        Objects.requireNonNull(splitsToAdd, "splitsToAdd cannot be null");
         SplitFetcher<E, SplitT> fetcher = getRunningFetcher();
         if (fetcher == null) {
             fetcher = createSplitFetcher();

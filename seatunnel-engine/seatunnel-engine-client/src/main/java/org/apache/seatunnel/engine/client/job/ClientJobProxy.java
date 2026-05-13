@@ -100,7 +100,7 @@ public class ClientJobProxy implements Job {
                                 return jobFuture.get();
                             },
                             new RetryUtils.RetryMaterial(
-                                    100000,
+                                    100000
                                     true,
                                     ExceptionUtil::isOperationNeedRetryException,
                                     Constant.OPERATION_RETRY_SLEEP));
@@ -112,7 +112,7 @@ public class ClientJobProxy implements Job {
                     String.format(
                             "Job (%s) end with unknown state, and throw Exception: %s",
                             jobId, ExceptionUtils.getMessage(e)));
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
         LOGGER.info(String.format("Job (%s) end with state %s", jobId, jobResult.getStatus()));
         return jobResult;

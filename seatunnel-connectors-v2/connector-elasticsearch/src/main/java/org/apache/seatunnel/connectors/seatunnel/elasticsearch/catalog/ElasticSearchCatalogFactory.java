@@ -30,6 +30,8 @@ public class ElasticSearchCatalogFactory implements CatalogFactory {
 
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig options) {
+        Objects.requireNonNull(options, "options cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         return new ElasticSearchCatalog(catalogName, "", options);
     }
 

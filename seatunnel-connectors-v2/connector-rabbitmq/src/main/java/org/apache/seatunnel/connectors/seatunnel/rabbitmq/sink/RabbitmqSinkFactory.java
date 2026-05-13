@@ -62,6 +62,7 @@ public class RabbitmqSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new RabbitmqSink(
                         new RabbitmqConfig(context.getOptions()), context.getCatalogTable());

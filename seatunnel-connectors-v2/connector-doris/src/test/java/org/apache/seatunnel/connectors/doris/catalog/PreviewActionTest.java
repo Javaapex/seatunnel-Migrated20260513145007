@@ -75,7 +75,7 @@ public class PreviewActionTest {
                         ReadonlyConfig.fromMap(
                                 new HashMap<String, Object>() {
                                     {
-                                        put("fenodes", "localhost:9300");
+                                        put("fenodes", "localhost:9300
                                         put("username", "root");
                                         put("password", "root");
                                     }

@@ -28,6 +28,6 @@ public class Redis7Test extends RedisTemplateTest {
 
     @Override
     public RedisContainerInfo getRedisContainerInfo() {
-        return new RedisContainerInfo("redis-e2e", 6379, "SeaTunnel", "redis:7");
+        return new RedisContainerInfo("redis-e2e", 6379
     }
 }

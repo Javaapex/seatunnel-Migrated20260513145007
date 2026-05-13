@@ -40,6 +40,9 @@ public class FileMapStore implements MapStore<Object, Object>, MapLoaderLifecycl
 
     @Override
     public void init(HazelcastInstance hazelcastInstance, Properties properties, String mapName) {
+        Objects.requireNonNull(mapName, "mapName cannot be null");
+        Objects.requireNonNull(properties, "properties cannot be null");
+        Objects.requireNonNull(hazelcastInstance, "hazelcastInstance cannot be null");
 
         Map<String, Object> initMap = new HashMap<>(Maps.fromProperties(properties));
         this.mapStorage =
@@ -57,6 +60,8 @@ public class FileMapStore implements MapStore<Object, Object>, MapLoaderLifecycl
 
     @Override
     public void store(Object key, Object value) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(key, "key cannot be null");
         mapStorage.store(key, value);
     }
 
@@ -72,13 +77,14 @@ public class FileMapStore implements MapStore<Object, Object>, MapLoaderLifecycl
 
     @Override
     public void deleteAll(Collection<Object> keys) {
+        Objects.requireNonNull(keys, "keys cannot be null");
         mapStorage.deleteAll(keys);
     }
 
     @SneakyThrows
     @Override
     public Object load(Object key) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @SneakyThrows

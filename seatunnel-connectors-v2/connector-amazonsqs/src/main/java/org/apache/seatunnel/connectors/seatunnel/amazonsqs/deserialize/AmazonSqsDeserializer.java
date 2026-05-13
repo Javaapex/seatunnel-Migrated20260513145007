@@ -32,10 +32,11 @@ public class AmazonSqsDeserializer implements SeaTunnelRowDeserializer {
 
     @Override
     public SeaTunnelRow deserializeRow(String row) {
+        Objects.requireNonNull(row, "row cannot be null");
         try {
             return deserializationSchema.deserialize(row.getBytes());
         } catch (IOException e) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

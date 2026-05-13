@@ -34,7 +34,7 @@ import static org.apache.seatunnel.api.table.type.BasicType.DOUBLE_TYPE;
 
 public class UnsupportedTypeConverterUtils {
     public static Object convertBigDecimal(BigDecimal bigDecimal) {
-        if (bigDecimal.precision() > 38) {
+        if (bigDecimal.precision() > 38
             return bigDecimal.doubleValue();
         }
         return bigDecimal;
@@ -68,7 +68,7 @@ public class UnsupportedTypeConverterUtils {
                                             return PhysicalColumn.of(
                                                     column.getName(),
                                                     DOUBLE_TYPE,
-                                                    22,
+                                                    22
                                                     column.isNullable(),
                                                     null,
                                                     column.getComment(),

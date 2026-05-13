@@ -99,6 +99,7 @@ public class ArrayType<T, E> implements SeaTunnelDataType<T> {
 
     @Override
     public boolean equals(Object obj) {
+        Objects.requireNonNull(obj, "obj cannot be null");
         if (obj == this) {
             return true;
         }

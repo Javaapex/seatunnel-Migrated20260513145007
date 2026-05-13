@@ -57,6 +57,7 @@ public class EasysearchSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new EasysearchSink(context.getOptions(), context.getCatalogTable());
     }
 }

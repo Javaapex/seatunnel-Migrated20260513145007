@@ -52,6 +52,7 @@ public class TDengineSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         TDengineSinkConfig tdengineSinkConfig = TDengineSinkConfig.of(context.getOptions());
         return () -> new TDengineSink(tdengineSinkConfig, context.getCatalogTable());
     }

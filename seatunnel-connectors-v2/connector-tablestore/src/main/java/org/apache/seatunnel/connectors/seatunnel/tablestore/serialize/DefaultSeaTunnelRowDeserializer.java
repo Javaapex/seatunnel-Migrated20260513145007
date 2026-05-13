@@ -27,6 +27,7 @@ public class DefaultSeaTunnelRowDeserializer implements SeaTunnelRowDeserializer
 
     @Override
     public SeaTunnelRow deserialize(StreamRecord r) {
+        Objects.requireNonNull(r, "r cannot be null");
         List<Object> fields = new ArrayList<>();
         r.getColumns()
                 .forEach(

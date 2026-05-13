@@ -39,8 +39,8 @@ import org.w3c.dom.NodeList;
 import groovy.lang.Tuple2;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
+import jakarta.xml.parsers.DocumentBuilder;
+import jakarta.xml.parsers.DocumentBuilderFactory;
 
 import java.io.File;
 import java.io.IOException;

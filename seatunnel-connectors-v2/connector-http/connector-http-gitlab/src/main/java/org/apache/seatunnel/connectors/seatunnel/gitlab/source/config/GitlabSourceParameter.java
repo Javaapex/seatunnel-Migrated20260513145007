@@ -26,6 +26,7 @@ public class GitlabSourceParameter extends HttpParameter {
 
     @Override
     public void buildWithConfig(ReadonlyConfig pluginConfig) {
+        Objects.requireNonNull(pluginConfig, "pluginConfig cannot be null");
         super.buildWithConfig(pluginConfig);
         this.headers = this.getHeaders() == null ? new HashMap<>() : this.getHeaders();
         this.headers.put(

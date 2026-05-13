@@ -43,6 +43,7 @@ public class SocketSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> new SocketSink(context.getOptions(), context.getCatalogTable());
     }
 }

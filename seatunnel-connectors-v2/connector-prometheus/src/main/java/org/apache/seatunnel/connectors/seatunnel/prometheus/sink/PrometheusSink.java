@@ -68,6 +68,7 @@ public class PrometheusSink extends AbstractSimpleSink<SeaTunnelRow, Void>
 
     @Override
     public PrometheusWriter createWriter(SinkWriter.Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return new PrometheusWriter(
                 catalogTable.getSeaTunnelRowType(), httpParameter, pluginConfig);
     }

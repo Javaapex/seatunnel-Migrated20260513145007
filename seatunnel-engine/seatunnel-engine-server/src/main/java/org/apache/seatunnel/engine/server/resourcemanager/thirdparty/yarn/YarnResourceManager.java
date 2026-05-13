@@ -34,11 +34,11 @@ public class YarnResourceManager extends AbstractResourceManager
 
     @Override
     public CompletableFuture<CreateWorkerResult> createNewWorker(ResourceProfile resourceProfile) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override
     public CompletableFuture<Void> releaseWorker(String workerID) {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

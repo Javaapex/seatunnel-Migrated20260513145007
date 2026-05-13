@@ -58,6 +58,7 @@ public class CustomOracleAntlrDdlParserListener extends BaseParserListener
 
     @Override
     public void enterEveryRule(ParserRuleContext ctx) {
+        Objects.requireNonNull(ctx, "ctx cannot be null");
         ProxyParseTreeListenerUtil.delegateEnterRule(ctx, listeners, errors);
     }
 

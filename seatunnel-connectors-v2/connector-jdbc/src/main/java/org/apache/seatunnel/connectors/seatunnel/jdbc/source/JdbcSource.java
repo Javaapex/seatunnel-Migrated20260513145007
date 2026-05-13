@@ -56,6 +56,7 @@ public class JdbcSource
         try {
             Class.forName(jdbcSourceConfig.getJdbcConnectionConfig().getDriverName());
         } catch (Exception e) {
+
             LOG.warn(
                     "Failed to load JDBC driver {}",
                     jdbcSourceConfig.getJdbcConnectionConfig().getDriverName(),
@@ -92,6 +93,7 @@ public class JdbcSource
         try {
             Class.forName(jdbcSourceConfig.getJdbcConnectionConfig().getDriverName());
         } catch (Exception e) {
+
             LOG.warn(
                     "Failed to load JDBC driver {}",
                     jdbcSourceConfig.getJdbcConnectionConfig().getDriverName(),
@@ -116,6 +118,7 @@ public class JdbcSource
         try {
             Class.forName(jdbcSourceConfig.getJdbcConnectionConfig().getDriverName());
         } catch (Exception e) {
+
             LOG.warn(
                     "Failed to load JDBC driver {}",
                     jdbcSourceConfig.getJdbcConnectionConfig().getDriverName(),
@@ -134,6 +137,7 @@ public class JdbcSource
         try {
             Class.forName(jdbcSourceConfig.getJdbcConnectionConfig().getDriverName());
         } catch (Exception e) {
+
             LOG.warn(
                     "Failed to load JDBC driver {}",
                     jdbcSourceConfig.getJdbcConnectionConfig().getDriverName(),

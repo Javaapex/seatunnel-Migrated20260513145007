@@ -65,10 +65,10 @@ public class WorkerTagTest extends AbstractSeaTunnelServerTest<WorkerTagTest> {
                 + "    port:\n"
                 + "      auto-increment: true\n"
                 + "      port-count: 100\n"
-                + "      port: 5801\n"
+                + "      port: 5801
                 + "\n"
                 + "  properties:\n"
-                + "    hazelcast.invocation.max.retry.count: 200\n"
+                + "    hazelcast.invocation.max.retry.count: 200
                 + "    hazelcast.tcp.join.port.try.count: 30\n"
                 + "    hazelcast.invocation.retry.pause.millis: 2000\n"
                 + "    hazelcast.slow.operation.detector.stacktrace.logging.enabled: true\n"

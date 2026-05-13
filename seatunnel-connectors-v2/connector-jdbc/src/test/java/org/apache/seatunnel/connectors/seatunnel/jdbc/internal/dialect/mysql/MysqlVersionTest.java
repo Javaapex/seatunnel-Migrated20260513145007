@@ -26,7 +26,7 @@ public class MysqlVersionTest {
     public void testMysqlVersionParse() {
         Assertions.assertEquals(MySqlVersion.V_5_5, MySqlVersion.parse("5.5.0"));
         Assertions.assertEquals(MySqlVersion.V_5_5, MySqlVersion.parse("5.5.1"));
-        Assertions.assertEquals(MySqlVersion.V_5_5, MySqlVersion.parse("5.5.12"));
+        Assertions.assertEquals(MySqlVersion.V_5_5, MySqlVersion.parse("5.5.12
 
         Assertions.assertEquals(MySqlVersion.V_5_6, MySqlVersion.parse("5.6.0"));
         Assertions.assertEquals(MySqlVersion.V_5_6, MySqlVersion.parse("5.6.1"));

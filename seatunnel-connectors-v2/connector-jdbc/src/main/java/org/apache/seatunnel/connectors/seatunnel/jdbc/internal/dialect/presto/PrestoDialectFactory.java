@@ -34,6 +34,7 @@ public class PrestoDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(@NonNull String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return url.startsWith("jdbc:presto:") || url.startsWith("jdbc:trino:");
     }
 

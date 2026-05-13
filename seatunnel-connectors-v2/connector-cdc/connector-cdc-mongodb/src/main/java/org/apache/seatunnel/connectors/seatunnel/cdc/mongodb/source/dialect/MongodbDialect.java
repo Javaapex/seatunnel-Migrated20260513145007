@@ -70,6 +70,7 @@ public class MongodbDialect implements DataSourceDialect<MongodbSourceConfig> {
 
     @Override
     public boolean isDataCollectionIdCaseSensitive(MongodbSourceConfig sourceConfig) {
+        Objects.requireNonNull(sourceConfig, "sourceConfig cannot be null");
         // MongoDB's database names and collection names are case-sensitive.
         return true;
     }

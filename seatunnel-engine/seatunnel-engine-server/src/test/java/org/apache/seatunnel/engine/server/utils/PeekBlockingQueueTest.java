@@ -68,7 +68,7 @@ public class PeekBlockingQueueTest {
                             try {
                                 Assertions.assertEquals("1", queue.take());
                             } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
                         });
         Thread.sleep(1000);
@@ -90,7 +90,7 @@ public class PeekBlockingQueueTest {
                             try {
                                 Assertions.assertEquals("1", queue.take());
                             } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
                         });
         CompletableFuture<Void> secondPeekFuture =
@@ -104,7 +104,7 @@ public class PeekBlockingQueueTest {
                             try {
                                 Assertions.assertEquals("2", queue.take());
                             } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
                         });
         Thread.sleep(1000);

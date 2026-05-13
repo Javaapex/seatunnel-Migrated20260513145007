@@ -41,6 +41,8 @@ public class OpenGaussCatalog extends PostgresCatalog {
 
     @VisibleForTesting
     public void setConnection(String url, Connection connection) {
+        Objects.requireNonNull(connection, "connection cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
         this.connectionMap.put(url, connection);
     }
 }

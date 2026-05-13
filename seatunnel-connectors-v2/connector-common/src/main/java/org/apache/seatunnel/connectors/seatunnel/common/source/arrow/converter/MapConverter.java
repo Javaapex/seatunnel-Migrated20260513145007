@@ -30,7 +30,10 @@ import java.util.function.Function;
 
 public class MapConverter implements Converter<MapVector> {
     @Override
-    public Object convert(int rowIndex, MapVector fieldVector) {
+    public Object convert(
+            int rowIndex, MapVector fieldVector, Map<String, Function> genericsConverters) {
+        Objects.requireNonNull(genericsConverters, "genericsConverters cannot be null");
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         return fieldVector.isNull(rowIndex) ? null : fieldVector.getObject(rowIndex);
     }
 
@@ -63,6 +66,7 @@ public class MapConverter implements Converter<MapVector> {
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.MAP == type;
     }
 }

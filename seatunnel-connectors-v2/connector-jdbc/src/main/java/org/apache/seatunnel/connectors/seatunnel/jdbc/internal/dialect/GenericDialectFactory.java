@@ -33,11 +33,14 @@ public class GenericDialectFactory implements JdbcDialectFactory {
     // GenericDialect does not have any special requirements.
     @Override
     public boolean acceptsURL(String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         return true;
     }
 
     @Override
-    public JdbcDialect create() {
+    public JdbcDialect create(@Nonnull String compatibleMode, String fieldIde) {
+        Objects.requireNonNull(fieldIde, "fieldIde cannot be null");
+        Objects.requireNonNull(compatibleMode, "compatibleMode cannot be null");
         return new GenericDialect();
     }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2008-2021, Hazelcast, Inc. All Rights Reserved.
+ * Copyright (c) 2008
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -58,7 +58,8 @@ public class YamlSeaTunnelConfigBuilder extends AbstractYamlConfigBuilder {
         return SeaTunnelConfigSections.SEATUNNEL.name;
     }
 
-    public SeaTunnelConfig build() {
+    public SeaTunnelConfig build(SeaTunnelConfig config) {
+        Objects.requireNonNull(config, "config cannot be null");
         return build(new SeaTunnelConfig());
     }
 

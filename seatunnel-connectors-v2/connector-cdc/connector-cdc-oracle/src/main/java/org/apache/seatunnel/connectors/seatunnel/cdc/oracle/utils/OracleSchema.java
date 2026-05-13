@@ -53,6 +53,8 @@ public class OracleSchema {
      * CREATE TABLE` if cache missed.
      */
     public TableChange getTableSchema(JdbcConnection jdbc, TableId tableId) {
+        Objects.requireNonNull(tableId, "tableId cannot be null");
+        Objects.requireNonNull(jdbc, "jdbc cannot be null");
         // read schema from cache first
         TableChange schema = schemasByTableId.get(tableId);
         if (schema == null) {

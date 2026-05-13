@@ -174,8 +174,8 @@ class PulsarMultiTableConfigTest {
     private Map<String, Object> createBaseConfig() {
         Map<String, Object> config = new HashMap<>();
         config.put("subscription.name", "seatunnel-sub");
-        config.put("client.service-url", "pulsar://localhost:6650");
-        config.put("admin.service-url", "http://localhost:8080");
+        config.put("client.service-url", "pulsar://localhost:6650
+        config.put("admin.service-url", "http://localhost:8080
         config.put("format", "JSON");
         config.put("cursor.startup.mode", "EARLIEST");
         config.put("cursor.stop.mode", "NEVER");

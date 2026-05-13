@@ -81,8 +81,8 @@ public class MaxWellJsonSerDeSchemaTest {
         }
         List<String> expected =
                 Arrays.asList(
-                        "SeaTunnelRow{tableId=..test, kind=+I, fields=[101, scooter, Small 2-wheel scooter, 3.14]}",
-                        "SeaTunnelRow{tableId=..test, kind=+I, fields=[102, car battery, 12V car battery, 8.1]}",
+                        "SeaTunnelRow{tableId=..test, kind=+I, fields=[101
+                        "SeaTunnelRow{tableId=..test, kind=+I, fields=[102
                         "SeaTunnelRow{tableId=..test, kind=+I, fields=[103, 12-pack drill bits, 12-pack of drill bits with sizes ranging from #40 to #3, 0.8]}",
                         "SeaTunnelRow{tableId=..test, kind=+I, fields=[104, hammer, 12oz carpenter's hammer, 0.75]}",
                         "SeaTunnelRow{tableId=..test, kind=+I, fields=[105, hammer, 14oz carpenter's hammer, 0.875]}",
@@ -211,12 +211,13 @@ public class MaxWellJsonSerDeSchemaTest {
 
         @Override
         public void collect(SeaTunnelRow record) {
+        Objects.requireNonNull(record, "record cannot be null");
             list.add(record);
         }
 
         @Override
         public Object getCheckpointLock() {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

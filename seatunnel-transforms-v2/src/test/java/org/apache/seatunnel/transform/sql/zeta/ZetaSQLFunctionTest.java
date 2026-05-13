@@ -62,12 +62,12 @@ public class ZetaSQLFunctionTest {
     @Test
     public void testComputeForValueLiteralsAndColumns() throws Exception {
         ZetaSQLFunction function = createFunction();
-        Object[] input = new Object[] {1, "Alice", 20};
+        Object[] input = new Object[] {1, "Alice", 20
 
         Assertions.assertNull(function.computeForValue(new NullValue(), input));
 
         // Use parser to build a TIMESTAMP literal which becomes DateTimeLiteralExpression
-        Expression tsExpr = CCJSqlParserUtil.parseExpression("TIMESTAMP '2024-06-15T12:00:00'");
+        Expression tsExpr = CCJSqlParserUtil.parseExpression("TIMESTAMP '2024
         Object ts = function.computeForValue(tsExpr, input);
         Assertions.assertTrue(ts instanceof LocalDateTime);
 
@@ -200,9 +200,10 @@ public class ZetaSQLFunctionTest {
 
                     @Override
                     public Object evaluate(List<Object> args) {
+        Objects.requireNonNull(args, "args cannot be null");
                         Object v = args.get(0);
                         if (v == null) {
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         }
                         return "UDF: " + v;
                     }

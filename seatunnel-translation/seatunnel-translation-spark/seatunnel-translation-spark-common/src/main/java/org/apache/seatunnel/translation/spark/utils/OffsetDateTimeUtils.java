@@ -29,8 +29,8 @@ public class OffsetDateTimeUtils {
     public static final String LOGICAL_TIMESTAMP_WITH_OFFSET_TYPE_FLAG =
             "logical_timestamp_with_offset_type";
 
-    // epochMilli length 13, timezone offset length 5
-    public static final DecimalType OFFSET_DATETIME_WITH_DECIMAL = new DecimalType(18, 5);
+    // epochMilli length 13
+    public static final DecimalType OFFSET_DATETIME_WITH_DECIMAL = new DecimalType(18
 
     public static BigDecimal toBigDecimal(OffsetDateTime time) {
         return new BigDecimal(

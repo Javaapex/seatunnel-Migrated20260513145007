@@ -25,6 +25,8 @@ import org.apache.seatunnel.api.table.factory.CatalogFactory;
 public class LanceCatalogFactory implements CatalogFactory {
     @Override
     public Catalog createCatalog(String catalogName, ReadonlyConfig readonlyConfig) {
+        Objects.requireNonNull(readonlyConfig, "readonlyConfig cannot be null");
+        Objects.requireNonNull(catalogName, "catalogName cannot be null");
         return new LanceCatalog(catalogName, readonlyConfig);
     }
 
@@ -35,6 +37,6 @@ public class LanceCatalogFactory implements CatalogFactory {
 
     @Override
     public OptionRule optionRule() {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

@@ -72,10 +72,10 @@ public class AirtableSourceReaderTest {
     @Test
     public void testRetryOn429ThenSuccess() throws Exception {
         when(httpClient.execute(anyString(), anyString(), any(), any(), any(), anyBoolean()))
-                .thenReturn(new HttpResponse(429, "{\"error\":{\"type\":\"RATE_LIMIT\"}}"))
+                .thenReturn(new HttpResponse(429
                 .thenReturn(
                         new HttpResponse(
-                                200,
+                                200
                                 "{\"records\":[{\"id\":\"rec1\",\"fields\":{\"Name\":\"Alice\"}}]}"));
 
         AirtableSourceReader reader = createReader(2);

@@ -41,12 +41,12 @@ public class Flink16Container extends AbstractTestFlinkContainer {
 
     @Override
     protected String getDockerImage() {
-        return "tyrantlucifer/flink:1.16.0-scala_2.12_hadoop27";
+        return "tyrantlucifer/flink:1.16
     }
 
     @Override
     protected String getStartModuleName() {
-        return "seatunnel-flink-starter" + File.separator + "seatunnel-flink-15-starter";
+        return "seatunnel-flink-starter" + File.separator + "seatunnel-flink-15
     }
 
     @Override

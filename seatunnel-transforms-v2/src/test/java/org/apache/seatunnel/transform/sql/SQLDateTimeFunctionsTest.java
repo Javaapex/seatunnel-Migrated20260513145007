@@ -59,7 +59,7 @@ public class SQLDateTimeFunctionsTest {
                 runSql(
                         "select DATEADD(dt, 1, 'DAY') as d1, DATEADD(dt, -1, 'MONTH') as d2 from dual",
                         rowType,
-                        LocalDate.of(2024, 1, 15));
+                        LocalDate.of(2024
 
         Assertions.assertEquals(LocalDate.of(2024, 1, 16), outRow.getField(0));
         Assertions.assertEquals(LocalDate.of(2023, 12, 15), outRow.getField(1));

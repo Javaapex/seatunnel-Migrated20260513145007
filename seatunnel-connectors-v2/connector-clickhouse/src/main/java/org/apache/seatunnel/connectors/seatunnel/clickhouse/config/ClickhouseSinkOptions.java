@@ -29,7 +29,7 @@ public class ClickhouseSinkOptions {
     public static final Option<Integer> BULK_SIZE =
             Options.key("bulk_size")
                     .intType()
-                    .defaultValue(20000)
+                    .defaultValue(20000
                     .withDescription("Bulk size of clickhouse jdbc");
 
     /** Clickhouse table name */
@@ -114,7 +114,7 @@ public class ClickhouseSinkOptions {
                                     + SaveModePlaceHolder.ROWTYPE_PRIMARY_KEY.getPlaceHolder()
                                     + ")\n"
                                     + "SETTINGS\n"
-                                    + "    index_granularity = 8192"
+                                    + "    index_granularity = 8192
                                     + "\n"
                                     + "COMMENT '"
                                     + SaveModePlaceHolder.COMMENT.getPlaceHolder()

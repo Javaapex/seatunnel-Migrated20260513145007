@@ -107,6 +107,7 @@ public class MongodbStreamFetchTask implements FetchTask<SourceSplitBase> {
 
     @Override
     public void execute(Context context) {
+        Objects.requireNonNull(context, "context cannot be null");
         MongodbFetchTaskContext taskContext = (MongodbFetchTaskContext) context;
         this.sourceConfig = taskContext.getSourceConfig();
 

@@ -45,6 +45,7 @@ public class SeaTunnelNodeContext extends DefaultNodeContext {
 
     @Override
     public NodeExtension createNodeExtension(@NonNull Node node) {
+        Objects.requireNonNull(node, "node cannot be null");
         return new org.apache.seatunnel.engine.server.NodeExtension(node, seaTunnelConfig);
     }
 
@@ -68,7 +69,7 @@ public class SeaTunnelNodeContext extends DefaultNodeContext {
             log.info("Using LiteNodeDropOutDiscoveryJoiner Discovery SPI");
             return new LiteNodeDropOutDiscoveryJoiner(node);
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private boolean isAnyAliasedConfigEnabled(JoinConfig join) {

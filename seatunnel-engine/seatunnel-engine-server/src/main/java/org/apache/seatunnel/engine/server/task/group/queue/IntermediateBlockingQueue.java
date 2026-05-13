@@ -40,11 +40,12 @@ public class IntermediateBlockingQueue extends AbstractIntermediateQueue<Blockin
 
     @Override
     public void received(Record<?> record) {
+        Objects.requireNonNull(record, "record cannot be null");
         try {
             handleRecord(record, getIntermediateQueue()::put);
             intermediateQueueSize.inc();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException
         }
     }
 

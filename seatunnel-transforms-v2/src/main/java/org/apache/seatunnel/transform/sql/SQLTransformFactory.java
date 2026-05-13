@@ -46,6 +46,7 @@ public class SQLTransformFactory implements TableTransformFactory {
 
     @Override
     public TableTransform createTransform(TableTransformFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () ->
                 new SQLMultiCatalogFlatMapTransform(
                         context.getCatalogTables(), context.getOptions());

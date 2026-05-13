@@ -43,6 +43,7 @@ public class MessageIdStopCursor implements StopCursor {
 
     @Override
     public boolean shouldStop(Message<?> message) {
+        Objects.requireNonNull(message, "message cannot be null");
         MessageId id = message.getMessageId();
         if (exclusive) {
             return id.compareTo(messageId) > 0;

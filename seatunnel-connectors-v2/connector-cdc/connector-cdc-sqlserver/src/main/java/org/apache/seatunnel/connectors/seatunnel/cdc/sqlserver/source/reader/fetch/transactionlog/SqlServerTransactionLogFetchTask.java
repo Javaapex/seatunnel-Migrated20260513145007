@@ -129,6 +129,8 @@ public class SqlServerTransactionLogFetchTask implements FetchTask<SourceSplitBa
 
         @Override
         public void afterHandleLsn(SqlServerPartition partition, Map<String, ?> offset) {
+        Objects.requireNonNull(offset, "offset cannot be null");
+        Objects.requireNonNull(partition, "partition cannot be null");
             // check do we need to stop for fetch binlog for snapshot split.
             if (isBoundedRead()) {
                 final LsnOffset currentRedoLogOffset = getLsnPosition(offset);

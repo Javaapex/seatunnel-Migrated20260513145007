@@ -35,6 +35,7 @@ public class GreenplumDialectFactory implements JdbcDialectFactory {
 
     @Override
     public boolean acceptsURL(@NonNull String url) {
+        Objects.requireNonNull(url, "url cannot be null");
         // Support greenplum native driver: com.pivotal.jdbc.GreenplumDriver
         return url.startsWith("jdbc:pivotal:greenplum:");
     }

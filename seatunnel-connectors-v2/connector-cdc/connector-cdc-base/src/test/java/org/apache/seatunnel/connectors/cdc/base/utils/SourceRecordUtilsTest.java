@@ -91,7 +91,7 @@ public class SourceRecordUtilsTest {
         Schema sourceSchema = buildMysqlSourceSchema(false);
         Struct source =
                 new Struct(sourceSchema)
-                        .put("file", "mysql-bin-changelog.000123")
+                        .put("file", "mysql-bin-changelog.000123
                         .put("pos", 4521L)
                         .put("row", 0);
 

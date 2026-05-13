@@ -42,6 +42,7 @@ public class S3Loader implements FileIOLoader {
 
     @Override
     public FileIO load(Path path) {
+        Objects.requireNonNull(path, "path cannot be null");
         return new S3FileIO();
     }
 }

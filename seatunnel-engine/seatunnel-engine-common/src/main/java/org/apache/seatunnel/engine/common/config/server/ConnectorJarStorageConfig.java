@@ -45,6 +45,7 @@ public class ConnectorJarStorageConfig {
                     .defaultValue();
 
     public ConnectorJarStorageConfig setStorageMode(ConnectorJarStorageMode storageMode) {
+        Objects.requireNonNull(storageMode, "storageMode cannot be null");
         checkNotNull(storageMode);
         this.storageMode = storageMode;
         return this;

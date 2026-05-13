@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import javax.transaction.xa.Xid;
+import jakarta.transaction.xa.Xid;
 
 class SemanticXidGeneratorTest {
     private SemanticXidGenerator xidGenerator;

@@ -69,7 +69,7 @@ public class CheckpointService {
                                 return serializer.deserialize(
                                         pipelineState.getStates(), CompletedCheckpoint.class);
                             } catch (IOException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
                         })
                 .sorted(Comparator.comparingInt(CompletedCheckpoint::getPipelineId))
@@ -98,7 +98,7 @@ public class CheckpointService {
                                                 .map(
                                                         state -> {
                                                             if (state == null) {
-                                                                return null;
+                                                                return null; // TODO: Consider returning Optional.empty() instead
                                                             }
                                                             return new JobPipelineCheckpointData
                                                                     .ActionSubtaskState(

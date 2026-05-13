@@ -105,7 +105,7 @@ public class IrisTypeConverterTest {
         BasicTypeDefine<Object> typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("numeric(38,2)")
+                        .columnType("numeric(38
                         .dataType("numeric")
                         .precision(38L)
                         .scale(2)
@@ -123,7 +123,7 @@ public class IrisTypeConverterTest {
                         .build();
         column = IrisTypeConverter.INSTANCE.convert(typeDefine);
         Assertions.assertEquals(typeDefine.getName(), column.getName());
-        Assertions.assertEquals(new DecimalType(15, 0), column.getDataType());
+        Assertions.assertEquals(new DecimalType(15
         Assertions.assertEquals(typeDefine.getColumnType(), column.getSourceType());
     }
 

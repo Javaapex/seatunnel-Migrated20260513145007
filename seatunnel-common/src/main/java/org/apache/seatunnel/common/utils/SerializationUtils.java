@@ -35,18 +35,18 @@ public class SerializationUtils {
         if (obj != null) {
             return Base64.encodeBase64String(serialize(obj));
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static <T extends Serializable> T stringToObject(String str) {
         if (StringUtils.isNotEmpty(str)) {
             return deserialize(Base64.decodeBase64(str));
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public static <T extends Serializable> byte[] serialize(T obj) {
-        try (ByteArrayOutputStream b = new ByteArrayOutputStream(512);
+        try (ByteArrayOutputStream b = new ByteArrayOutputStream(512
                 ObjectOutputStream out = new ObjectOutputStream(b)) {
             out.writeObject(obj);
             return b.toByteArray();

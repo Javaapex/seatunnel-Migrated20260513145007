@@ -89,6 +89,7 @@ public class MongodbReader implements SourceReader<SeaTunnelRow, MongoSplit> {
 
     @Override
     public void pollNext(Collector<SeaTunnelRow> output) {
+        Objects.requireNonNull(output, "output cannot be null");
         synchronized (output.getCheckpointLock()) {
             MongoSplit currentSplit = pendingSplits.poll();
             if (currentSplit != null) {
@@ -136,6 +137,7 @@ public class MongodbReader implements SourceReader<SeaTunnelRow, MongoSplit> {
 
     @Override
     public void addSplits(List<MongoSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         log.info("Adding split(s) to reader: {}", splits);
         pendingSplits.addAll(splits);
     }

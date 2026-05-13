@@ -50,6 +50,7 @@ public class PaimonBucketAssigner {
     }
 
     public int assign(InternalRow rowData) {
+        Objects.requireNonNull(rowData, "rowData cannot be null");
         extractor.setRecord(rowData);
         return hashBucketAssigner.assign(
                 extractor.partition(), extractor.trimmedPrimaryKey().hashCode());

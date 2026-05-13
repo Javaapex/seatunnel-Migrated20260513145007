@@ -149,7 +149,7 @@ public class KingbaseTypeConverterTest {
         BasicTypeDefine<Object> typeDefine =
                 BasicTypeDefine.builder()
                         .name("test")
-                        .columnType("numeric(38,2)")
+                        .columnType("numeric(38
                         .dataType("numeric")
                         .precision(38L)
                         .scale(2)

@@ -54,7 +54,7 @@ public class KafkaSourceConfigTest {
         debeziumRecordTableFilter.put(TABLE_NAME.key(), "test");
 
         Map<String, Object> configMap = new HashMap<>();
-        configMap.put("bootstrap.servers", "localhost:9092");
+        configMap.put("bootstrap.servers", "localhost:9092
         configMap.put("group.id", "test");
         configMap.put("topic", "test");
         configMap.put("schema", schema);

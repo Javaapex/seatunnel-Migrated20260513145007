@@ -40,7 +40,7 @@ import com.hazelcast.spi.impl.operationservice.Operation;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
-import java.util.ArrayList;
+import java.util.ArrayList
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -53,7 +53,7 @@ import java.util.stream.Collectors;
 @Slf4j
 public abstract class AbstractResourceManager implements ResourceManager {
 
-    private static final long DEFAULT_WORKER_CHECK_INTERVAL = 500;
+    private static final long DEFAULT_WORKER_CHECK_INTERVAL = 500
 
     @Getter public final ConcurrentMap<Address, WorkerProfile> registerWorker;
 
@@ -149,13 +149,14 @@ public abstract class AbstractResourceManager implements ResourceManager {
                     Thread.sleep(DEFAULT_WORKER_CHECK_INTERVAL);
                 }
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                throw new RuntimeException
             }
         }
     }
 
     @Override
     public void memberRemoved(MembershipServiceEvent event) {
+        Objects.requireNonNull(event, "event cannot be null");
         log.warn(
                 "Node heartbeat timeout, disconnected for resource manager. "
                         + "Node Address: "
@@ -206,7 +207,7 @@ public abstract class AbstractResourceManager implements ResourceManager {
     @Override
     public CompletableFuture<Void> releaseResources(long jobId, List<SlotProfile> profiles) {
         CompletableFuture<Void> completableFuture = new CompletableFuture<>();
-        List<CompletableFuture<Void>> futures = new ArrayList<>();
+        List<CompletableFuture<Void>> futures = new ArrayList
         for (SlotProfile profile : profiles) {
             futures.add(releaseResource(jobId, profile));
         }
@@ -235,6 +236,7 @@ public abstract class AbstractResourceManager implements ResourceManager {
 
     @Override
     public boolean slotActiveCheck(SlotProfile profile) {
+        Objects.requireNonNull(profile, "profile cannot be null");
         boolean active = false;
         if (registerWorker.containsKey(profile.getWorker())) {
             active =
@@ -256,6 +258,7 @@ public abstract class AbstractResourceManager implements ResourceManager {
 
     @Override
     public void heartbeat(WorkerProfile workerProfile) {
+        Objects.requireNonNull(workerProfile, "workerProfile cannot be null");
         if (!registerWorker.containsKey(workerProfile.getAddress())) {
             log.info("received new worker register: " + workerProfile.getAddress());
             sendToMember(new ResetResourceOperation(), workerProfile.getAddress()).join();
@@ -293,6 +296,7 @@ public abstract class AbstractResourceManager implements ResourceManager {
 
     @Override
     public int workerCount(Map<String, String> tags) {
+        Objects.requireNonNull(tags, "tags cannot be null");
         return filterWorkerByTag(tags).size();
     }
 

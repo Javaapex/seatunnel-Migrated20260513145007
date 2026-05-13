@@ -337,6 +337,7 @@ public class PhysicalColumn extends Column {
 
     @Override
     public Column copy(SeaTunnelDataType<?> newType) {
+        Objects.requireNonNull(newType, "newType cannot be null");
         return new PhysicalColumn(
                 name,
                 newType,
@@ -375,6 +376,7 @@ public class PhysicalColumn extends Column {
 
     @Override
     public Column rename(String newColumnName) {
+        Objects.requireNonNull(newColumnName, "newColumnName cannot be null");
         return new PhysicalColumn(
                 newColumnName,
                 dataType,
@@ -394,6 +396,7 @@ public class PhysicalColumn extends Column {
 
     @Override
     public Column reSourceType(String newSourceType) {
+        Objects.requireNonNull(newSourceType, "newSourceType cannot be null");
         return new PhysicalColumn(
                 name,
                 dataType,

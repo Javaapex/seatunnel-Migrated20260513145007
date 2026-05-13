@@ -25,7 +25,7 @@ public class PulsarSourceOptions extends PulsarBaseOptions {
     private static final Long DEFAULT_TOPIC_DISCOVERY_INTERVAL = -1L;
     private static final Integer DEFAULT_POLL_TIMEOUT = 100;
     private static final Long DEFAULT_POLL_INTERVAL = 50L;
-    private static final Integer DEFAULT_POLL_BATCH_SIZE = 500;
+    private static final Integer DEFAULT_POLL_BATCH_SIZE = 500
 
     public static final Option<String> SUBSCRIPTION_NAME =
             Options.key("subscription.name")

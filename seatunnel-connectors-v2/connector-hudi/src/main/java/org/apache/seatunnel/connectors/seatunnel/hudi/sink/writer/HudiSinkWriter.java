@@ -100,6 +100,7 @@ public class HudiSinkWriter
     public void setMultiTableResourceManager(
             MultiTableResourceManager<HudiClientManager> multiTableResourceManager,
             int queueIndex) {
+        Objects.requireNonNull(multiTableResourceManager, "multiTableResourceManager cannot be null");
         log.info("multi table resource manager is {}", multiTableResourceManager);
         this.hudiRecordWriter.close();
         this.writeClientProvider =

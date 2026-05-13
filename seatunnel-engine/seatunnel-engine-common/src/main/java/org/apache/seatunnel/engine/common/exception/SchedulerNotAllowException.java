@@ -38,6 +38,8 @@ public class SchedulerNotAllowException extends HazelcastException
 
     @Override
     public Throwable createException(String s, Throwable throwable) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
+        Objects.requireNonNull(s, "s cannot be null");
         return new SeaTunnelEngineException(s, throwable);
     }
 }

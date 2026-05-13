@@ -59,9 +59,9 @@ public class CompletableFutureTest {
                                     try {
                                         Thread.sleep(1000);
                                     } catch (InterruptedException e) {
-                                        throw new RuntimeException(e);
+                                        throw new RuntimeException
                                     }
-                                    return null;
+                                    return null; // TODO: Consider returning Optional.empty() instead
                                 }),
                         CompletableFuture.supplyAsync(value::getAndIncrement))
                 .join();
@@ -92,7 +92,7 @@ public class CompletableFutureTest {
                             try {
                                 Thread.sleep(1000);
                             } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
                         });
     }
@@ -105,9 +105,9 @@ public class CompletableFutureTest {
                             try {
                                 Thread.sleep(1000);
                             } catch (InterruptedException e) {
-                                throw new RuntimeException(e);
+                                throw new RuntimeException
                             }
-                            return null;
+                            return null; // TODO: Consider returning Optional.empty() instead
                         });
     }
 

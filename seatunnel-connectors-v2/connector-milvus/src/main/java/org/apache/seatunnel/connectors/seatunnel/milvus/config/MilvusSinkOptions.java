@@ -86,7 +86,7 @@ public class MilvusSinkOptions extends MilvusBaseOptions {
     public static final Option<Integer> RATE_LIMIT =
             Options.key("rate_limit")
                     .intType()
-                    .defaultValue(100000)
+                    .defaultValue(100000
                     .withDescription("writer rate limit");
     public static final Option<Boolean> LOAD_COLLECTION =
             Options.key("load_collection")

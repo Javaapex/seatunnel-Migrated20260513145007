@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
-import javax.transaction.xa.Xid;
+import jakarta.transaction.xa.Xid;
 
 import java.lang.reflect.Field;
 import java.util.Collections;
@@ -314,13 +314,13 @@ class JdbcExactlyOnceSinkWriterTest {
 
         @Override
         public int getFormatId() {
-            return 201;
+            return 201
         }
 
         @Override
         public byte[] getGlobalTransactionId() {
             return new byte[] {
-                (byte) txId, (byte) (txId >>> 8), (byte) (txId >>> 16), (byte) (txId >>> 24)
+                (byte) txId, (byte) (txId >>> 8), (byte) (txId >>> 16
             };
         }
 

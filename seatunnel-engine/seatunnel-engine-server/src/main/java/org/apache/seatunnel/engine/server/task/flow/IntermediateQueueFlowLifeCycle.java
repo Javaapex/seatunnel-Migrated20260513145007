@@ -43,6 +43,7 @@ public class IntermediateQueueFlowLifeCycle<T extends AbstractIntermediateQueue<
 
     @Override
     public void received(Record<?> record) {
+        Objects.requireNonNull(record, "record cannot be null");
         queue.received(record);
     }
 

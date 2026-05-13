@@ -46,6 +46,7 @@ public class ConsoleSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         ReadonlyConfig options = context.getOptions();
         return () -> new ConsoleSink(context.getCatalogTable(), options);
     }

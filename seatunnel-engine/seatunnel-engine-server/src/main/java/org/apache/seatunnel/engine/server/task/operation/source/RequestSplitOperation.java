@@ -61,7 +61,7 @@ public class RequestSplitOperation extends TracingOperation implements Identifie
                             server.getTaskExecutionService().getTask(enumeratorTaskID);
                     task.requestSplit(taskLocation.getTaskIndex());
                     Thread.currentThread().setContextClassLoader(oldClassLoader);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

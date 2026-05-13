@@ -99,7 +99,7 @@ public class HiveFormatUtils {
 
     /** Validate if the format is supported */
     public static void validateFormat(String format) {
-        if (format == null || format.trim().isEmpty()) {
+        if (format == null || format.isBlank()) {
             throw new IllegalArgumentException("Table format cannot be null or empty");
         }
 

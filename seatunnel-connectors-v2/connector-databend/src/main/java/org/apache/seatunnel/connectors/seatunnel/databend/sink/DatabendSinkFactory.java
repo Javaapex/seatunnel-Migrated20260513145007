@@ -55,6 +55,7 @@ public class DatabendSinkFactory implements TableSinkFactory {
 
     @Override
     public TableSink createSink(TableSinkFactoryContext context) {
+        Objects.requireNonNull(context, "context cannot be null");
         return () -> {
             CatalogTable catalogTable = context.getCatalogTable();
             return new DatabendSink(catalogTable, context.getOptions());

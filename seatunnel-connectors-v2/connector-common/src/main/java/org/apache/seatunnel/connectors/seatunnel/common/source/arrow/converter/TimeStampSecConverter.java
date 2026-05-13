@@ -27,8 +27,9 @@ import java.time.ZoneOffset;
 public class TimeStampSecConverter implements Converter<TimeStampSecVector> {
     @Override
     public Object convert(int rowIndex, TimeStampSecVector fieldVector) {
+        Objects.requireNonNull(fieldVector, "fieldVector cannot be null");
         if (fieldVector == null || fieldVector.isNull(rowIndex)) {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         LocalDateTime localDateTime = fieldVector.getObject(rowIndex);
         return localDateTime
@@ -39,6 +40,7 @@ public class TimeStampSecConverter implements Converter<TimeStampSecVector> {
 
     @Override
     public boolean support(Types.MinorType type) {
+        Objects.requireNonNull(type, "type cannot be null");
         return Types.MinorType.TIMESTAMPSEC == type;
     }
 }

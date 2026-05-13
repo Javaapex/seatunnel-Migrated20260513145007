@@ -94,7 +94,7 @@ public class SparkSinkTest {
         GenericRow row1 =
                 new GenericRow(
                         new Object[] {
-                            42,
+                            42
                             "string1",
                             true,
                             1.1f,

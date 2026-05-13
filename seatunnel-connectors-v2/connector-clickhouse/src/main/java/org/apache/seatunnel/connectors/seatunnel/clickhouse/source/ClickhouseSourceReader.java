@@ -115,6 +115,7 @@ public class ClickhouseSourceReader implements SourceReader<SeaTunnelRow, Clickh
 
     @Override
     public void addSplits(List<ClickhouseSourceSplit> splits) {
+        Objects.requireNonNull(splits, "splits cannot be null");
         this.splitQueue.addAll(splits);
     }
 

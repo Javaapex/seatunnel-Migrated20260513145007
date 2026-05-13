@@ -78,7 +78,7 @@ public class TaskReportStatusOperation extends TracingOperation
                             .getJobMaster(location.getJobId())
                             .getCheckpointManager()
                             .reportedTask(this);
-                    return null;
+                    return null; // TODO: Consider returning Optional.empty() instead
                 },
                 new RetryUtils.RetryMaterial(
                         Constant.OPERATION_RETRY_TIME,

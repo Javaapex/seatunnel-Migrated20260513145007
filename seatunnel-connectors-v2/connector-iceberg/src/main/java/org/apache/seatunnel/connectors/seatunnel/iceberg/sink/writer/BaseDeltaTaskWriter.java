@@ -77,7 +77,7 @@ abstract class BaseDeltaTaskWriter extends BaseTaskWriter<Record> {
     public void write(Record record) throws IOException {
 
         if (!(record instanceof IcebergRecord)) {
-            throw new RuntimeException();
+            throw new RuntimeException
         }
         IcebergRecord row = (IcebergRecord) record;
         RowDataDeltaWriter writer = route(row);
